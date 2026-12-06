@@ -8,7 +8,11 @@ Everything here was measured, not guessed: KL-divergence against a Q8/BF16 refer
 
 > Notes and raw reports are in French (`docs/fr/`); this README is the English summary.
 
-## TL;DR — the config we kept
+## Current setup — Splash + DFlash2
+
+**Splash 1.7.7 is now my default for Qwen4 UD-IQ2_M on the 24 GB M5 MacBook.** With a 128K window and vision loaded, the 98,304-token request went from **255.5 s to 104.27 s**. Prefill rose from **394 to 976 tok/s**. See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
+
+## Original llama.cpp baseline
 
 | | Choice |
 |---|---|
@@ -139,6 +143,25 @@ Night of 2026-12-06 on the Mac (UD-IQ2_M + MTP, 128K, temp 0.6, effort high): Pi
 
 A short `AGENTS.md` (2.9K characters, one line per observed failure) cut tokens by 37 % and time by 25 % on a repeated game-building session, and removed the failures seen the day before. See [pi/](pi/), which also has a small Pi extension showing MTP acceptance live.
 
+## 7. Splash + DFlash2 vs llama.cpp + MTP
+
+Same 24 GB M5 MacBook, Unsloth UD-IQ2_M trunk, and 11.5 GB IQ4_NL engram streamed from SSD. Both had a 131,072-token context window and the F16 vision projector loaded. Speed requests were text-only, used the same corpus with no prompt cache reuse, and generated 256 tokens at temperature 0.6, top-p 0.95 and top-k 20.
+
+| Input tokens | Prefill, llama.cpp → Splash (tok/s) | Decode, llama.cpp → Splash (tok/s) | Wall time, llama.cpp → Splash |
+|---|---:|---:|---:|
+| 2,048 (2 runs each) | 496–497 → 1,032–1,204 | 39.2–41.0 → 52.6–57.0 | 10.3–10.7 s → 6.47–6.57 s |
+| 49,152 (1 run each) | 418 → 1,020 | 40.9 → 43.2 | 123.8 s → 54.12 s |
+| 98,304 (1 run each) | 394 → 976 | 44.1 → 72.2 | 255.5 s → 104.27 s |
+
+- **llama.cpp b13005 (Metal)** used native MTP depth 1, a `q4_0` KV cache, lazy engram loading and the vision projector on CPU. [Launch command](#original-llamacpp-baseline)
+- **Splash 1.7.7 (Metal)** used the [RadixArk Qwen4 DFlash2 draft](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2), its default int8 KV cache, automatic expert residency and a 4 GiB SSD cache budget. Splash reported 74% of experts resident at startup. Observed swap usage stayed at about 436 MiB across the speed runs.
+
+The 98K passage is repetitive and favorable to speculative decoding. At 49K, the decode rates were close and Splash still saved about 70 seconds end to end. The engines report prefill over slightly different intervals. Wall time is the most directly comparable number.
+
+**Pi 1.8 on `mdfix`.** One Splash run scored **29/29 in 6 min 44 s** at **67.7 decode tok/s**, with 23 requests and 15,428 output tokens. The three earlier llama.cpp runs scored **29/29** with a median of **9 min 41 s**, 36 requests and 21,528 output tokens. Both used high reasoning effort, with vision and code mode off. Pi consulted upstream Python-Markdown sources in the Splash and llama.cpp runs. The diff exposed the injected bug edits, so the scores show the patches passed the grader and the elapsed times include each run's own tool use.
+
+[Raw speed measurements](results/splash/mac-speed.csv) · [Qwen discussion #96](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96) · [Unsloth discussion #44](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/44#6b155bb993520a3c6db4e5a3)
+
 ## Repository layout
 
 ```
@@ -147,6 +170,7 @@ bench/agents/    agent-harness runner: isolated HOME, sandbox profile, logging p
 tasks/           what the agent sees (smoke, agenda, bugfix, clickfix, tomlfix, mdfix)
 graders/         what the agent never sees: hidden tests and grading scripts
 results/quants/  KLD + benchmark tables, Mac speed CSV, dashboard
+results/splash/   paired Mac engine speed measurements
 results/codemode/ per-run metadata, grades, patches, server logs
 docs/fr/         reports (French), proposals, multi-model analyses of the results
 docs/community-posts/  what was posted to the Unsloth HF discussions and llama.cpp Show and tell
@@ -154,11 +178,15 @@ docs/community-posts/  what was posted to the Unsloth HF discussions and llama.c
 
 ## Reproducing
 
+For the original llama.cpp benchmark:
+
 1. Get llama.cpp b13005 and the three files above (`hf download unsloth/Qwen4-35B-A3B-GGUF --revision 85a51187… --include …`, ~27.5 GB).
 2. Start the server with the command above.
 3. Agent runs: `bench/agents/run-one.sh ID TASK HARNESS TEMP EFFORT MINUTES` (Mac, one at a time) or `bench/agents/run-par.sh` (GPU, parallel slots through an SSH tunnel). Templates for each harness are in `bench/agents/templates/`.
    The scripts contain absolute paths (`/Users/you/...`): adjust them for your machine.
 4. Grade: `graders/<task>/grade.sh <workdir>`.
+
+For the Splash comparison, use [Splash 1.7.7](https://github.com/incoai/splash/releases/tag/1.7.7), the local two-part UD-IQ2_M GGUF, the F16 projector and the RadixArk draft. Use the IQ2_M filename for both shards in the local model directory. The corresponding IQ3_XXS part 2 has the same content hash. Serve with `--max-context 131072 --max-cache-disk 4G` and set temperature, top-p and top-k as in section 7.
 
 ## Caveats
 
