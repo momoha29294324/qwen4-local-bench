@@ -135,6 +135,10 @@ Night of 2026-12-06 on the Mac (UD-IQ2_M + MTP, 128K, temp 0.6, effort high): Pi
 - **Code mode lost here.** The medians were 36 turns and 21.5K output tokens for `off`, against 32 turns and 33.5K tokens for `only` (+56 % tokens, +30 % time). When every ticket needs careful reading and a small edit, scripts add reasoning without saving round-trips.
 - **Real-session speed: 43–46 tok/s** generation during the agent runs, up to 78K context, with zero errors.
 
+## 6. Rules file for the agent
+
+A short `AGENTS.md` (2.9K characters, one line per observed failure) cut tokens by 37 % and time by 25 % on a repeated game-building session, and removed the failures seen the day before. See [pi/](pi/), which also has a small Pi extension showing MTP acceptance live.
+
 ## Repository layout
 
 ```
