@@ -1,0 +1,28 @@
+SCORE 25/25 (bugs 11/11, non-régression 14/14)
+test_i1_equals_in_value (test_hidden_grader.Issues.test_i1_equals_in_value) ... ok
+test_i1_many_equals (test_hidden_grader.Issues.test_i1_many_equals) ... ok
+test_i2_convert (test_hidden_grader.Issues.test_i2_convert) ... ok
+test_i2_upper (test_hidden_grader.Issues.test_i2_upper) ... ok
+test_i3_max_open (test_hidden_grader.Issues.test_i3_max_open) ... ok
+test_i3_min_open (test_hidden_grader.Issues.test_i3_min_open) ... ok
+test_i4_help (test_hidden_grader.Issues.test_i4_help) ... ok
+test_i4_wrap_text (test_hidden_grader.Issues.test_i4_wrap_text) ... ok
+test_i5_split (test_hidden_grader.Issues.test_i5_split) ... ok
+test_i5_split_method (test_hidden_grader.Issues.test_i5_split_method) ... ok
+test_i5_tuple_env (test_hidden_grader.Regressions.test_i5_tuple_env) ... ok
+test_r_choice_bad (test_hidden_grader.Regressions.test_r_choice_bad) ... ok
+test_r_choice_normalize (test_hidden_grader.Regressions.test_r_choice_normalize) ... ok
+test_r_choice_sensitive_ok (test_hidden_grader.Regressions.test_r_choice_sensitive_ok) ... ok
+test_r_choice_sensitive_rejects (test_hidden_grader.Regressions.test_r_choice_sensitive_rejects) ... ok
+test_r_closed_clamp (test_hidden_grader.Regressions.test_r_closed_clamp) ... ok
+test_r_env_single (test_hidden_grader.Regressions.test_r_env_single) ... ok
+test_r_float_clamp (test_hidden_grader.Regressions.test_r_float_clamp) ... ok
+test_r_help_rewrap (test_hidden_grader.Regressions.test_r_help_rewrap) ... ok
+test_r_path_split (test_hidden_grader.Regressions.test_r_path_split) ... ok
+test_r_plain_equals (test_hidden_grader.Regressions.test_r_plain_equals) ... ok
+test_r_range_reject (test_hidden_grader.Regressions.test_r_range_reject) ... ok
+test_r_short_opts (test_hidden_grader.Regressions.test_r_short_opts) ... ok
+test_r_space_value (test_hidden_grader.Regressions.test_r_space_value) ... ok
+test_r_wrap_normal (test_hidden_grader.Regressions.test_r_wrap_normal) ... ok
+Ran 25 tests in 0.002s
+OK

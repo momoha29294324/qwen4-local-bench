@@ -1,0 +1,32 @@
+# Réglage de l'utilisateur : 128K de contexte → cache 4 bits (-ctk q4_0 -ctv q4_0) sur toutes les versions ; iq3xxs_kv_f16 / iq3xxs_kv_q8 mesurent ce que ce cache coûte.
+# Étage 1 : nom<TAB>modèle (chemin dans models/)<TAB>options llama (--ple, cache, experts…)   — {X} = fichier « table PLE » de la ligne ple_X
+# Le cœur seul de UD-IQ3_XXS est mis à part (lien dans models/_trunks/) pour que llama.cpp ne charge pas sa table IQ4_NL d'office.
+ref	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {ref}
+# --- courbe de la table PLE, avec le cœur Q8_0 (presque sans perte) : isole l'effet de la table ---
+q8trunk_ple_q8	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {q8} -ctk q4_0 -ctv q4_0
+q8trunk_ple_q5_1	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {q5_1} -ctk q4_0 -ctv q4_0
+q8trunk_ple_iq4nl	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+q8trunk_ple_mxfp4	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {mxfp4} -ctk q4_0 -ctv q4_0
+q8trunk_ple_sq2	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {sq2} -ctk q4_0 -ctv q4_0
+q8trunk_ple_q1	ref_q8/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {q1} -ctk q4_0 -ctv q4_0
+# --- cœurs, chacun avec la table IQ4_NL (celle d'aujourd'hui) sauf ceux qui ont la leur ---
+ud_iq3_xxs	ud_iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf	-ctk q4_0 -ctv q4_0
+ud_iq2_m	_trunks/ud_iq2_m-00001-of-00002.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+ud_q2_k_xl	_trunks/ud_q2_k_xl-00001-of-00002.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+ud_iq3_s	_trunks/ud_iq3_s-00001-of-00002.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+ud_iq4_xs	_trunks/ud_iq4_xs-00001-of-00002.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+klx_iq1_m	klx_iq1_m/Qwen4-35B-A3B-KLX-IQ1_M.gguf	-ctk q4_0 -ctv q4_0
+klx_iq2_s	klx_iq2_s/Qwen4-35B-A3B-KLX-IQ2_S.gguf	-ctk q4_0 -ctv q4_0
+ggml_q2_k	ggml_q2_k/Qwen4-35B-A3B-Q2_K-00001-of-00003.gguf	-ctk q4_0 -ctv q4_0
+ad_iq2_q2	ad_iq2_q2/Qwen4-35B-A3B-AD-IQ2-Quality-v2.gguf	-ctk q4_0 -ctv q4_0
+apex_mini	apex_mini/Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-00001-of-00002.gguf	-ctk q4_0 -ctv q4_0
+apex_nano	apex_nano/Qwen4-35B-A3B-VAL-APEX-NanoPlus-V3-00001-of-00002.gguf	-ctk q4_0 -ctv q4_0
+maxq16_sq2	maxq16/Synchopate-Qwen4-35B-A3B-MaxQ-16GB.gguf	--ple {sq2} -ctk q4_0 -ctv q4_0
+maxq16_iq4nl	maxq16/Synchopate-Qwen4-35B-A3B-MaxQ-16GB.gguf	--ple {iq4nl} -ctk q4_0 -ctv q4_0
+aretaic19	aretaic19/w3c_t2_1900_zero_iq2_bal.gguf	-ctk q4_0 -ctv q4_0
+# --- le cœur d'aujourd'hui avec d'autres tables, cache de contexte et nombre d'experts ---
+iq3xxs_ple_sq2	_trunks/ud_iq3_xxs-00001-of-00002.gguf	--ple {sq2} -ctk q4_0 -ctv q4_0
+iq3xxs_ple_q8	_trunks/ud_iq3_xxs-00001-of-00002.gguf	--ple {q8} -ctk q4_0 -ctv q4_0
+iq3xxs_kv_f16	ud_iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf	
+iq3xxs_kv_q8	ud_iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf	-ctk q8_0 -ctv q8_0
+iq3xxs_experts6	ud_iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf	--override-kv qwen4exp.expert_used_count=int:6 -ctk q4_0 -ctv q4_0

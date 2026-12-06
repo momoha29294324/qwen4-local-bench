@@ -1,0 +1,23 @@
+[
+  {
+    "id": "b-101",
+    "start": "2027-06-15T06:00:00Z",
+    "zone": "S",
+    "job_type": "repair",
+    "status": "confirmed"
+  },
+  {
+    "id": "b-102",
+    "start": "2027-06-15T11:30:00Z",
+    "zone": "C",
+    "job_type": "quote",
+    "status": "cancelled"
+  },
+  {
+    "id": "b-103",
+    "start": "2027-06-16T11:30:00Z",
+    "zone": "E",
+    "job_type": "install",
+    "status": "confirmed"
+  }
+]

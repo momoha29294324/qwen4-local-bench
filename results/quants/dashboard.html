@@ -1,0 +1,3304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Benchmark — Qwen4-35B-A3B</title>
+<style>
+  :root {
+    --bg: #0e0f11;
+    --bg-subtle: #121417;
+    --surface: #16181c;
+    --surface-2: #1c1f25;
+    --surface-3: #22262e;
+    --border: rgba(255, 255, 255, 0.06);
+    --border-strong: rgba(255, 255, 255, 0.12);
+    --text: #f3f4f6;
+    --text-2: #a1a7b3;
+    --text-3: #6b7280;
+    --accent: #34d399;
+    --accent-dim: rgba(52, 211, 153, 0.12);
+    --accent-border: rgba(52, 211, 153, 0.28);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.12);
+    --rose: #fb7185;
+    --rose-dim: rgba(251, 113, 133, 0.12);
+    --radius: 14px;
+    --radius-sm: 9px;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.22);
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    background:
+      radial-gradient(ellipse 80% 420px at 50% -120px, rgba(52, 211, 153, 0.075), transparent 72%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular { font-variant-numeric: tabular-nums; }
+  .mono { font-family: var(--font-mono); }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14, 15, 17, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-link {
+    text-decoration: none;
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 11px;
+    border-radius: 7px;
+    white-space: nowrap;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  .nav-link:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+  .nav-link.active { color: var(--accent); background: var(--accent-dim); }
+
+  /* Main Container */
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+  }
+
+  /* Section Header */
+  section {
+    scroll-margin-top: 74px;
+    margin-bottom: 64px;
+  }
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .sec-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 6px;
+  }
+  .sec-num {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .sec-sub {
+    margin: 6px 0 0;
+    color: var(--text-2);
+    font-size: 13.5px;
+    max-width: 780px;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .card-hover:hover {
+    border-color: var(--border-strong);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .card-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  /* Hero */
+  .hero-title {
+    margin: 0 0 14px;
+    font-size: clamp(24px, 2.8vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+    background: linear-gradient(180deg, #ffffff 0%, #c9ced8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .context-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .context-pill {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.45;
+  }
+  .context-pill svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--text-3);
+  }
+  .context-pill strong {
+    color: var(--text);
+    font-weight: 600;
+    margin-right: 4px;
+  }
+
+  /* Recommendation Banner */
+  .rec-banner {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(600px 260px at 0% 0%, rgba(52, 211, 153, 0.11), transparent 65%),
+      linear-gradient(180deg, #181c20 0%, #15171b 100%);
+    border: 1px solid var(--accent-border);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .rec-title {
+    margin: 0 0 22px;
+    font-size: clamp(19px, 2vw, 24px);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    color: #fff;
+  }
+
+  /* Giant KPIs */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: rgba(14, 15, 17, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.085em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .kpi-val-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .kpi-val {
+    font-size: clamp(26px, 2.5vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .kpi-unit {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-2);
+  }
+  .kpi-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+  .kpi-delta.neutral {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-2);
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--text-2);
+  }
+
+  /* Recommendation Body + Journey */
+  .rec-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+  .rec-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .rec-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #dde1e8;
+    line-height: 1.5;
+  }
+  .rec-points li .ico {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    color: var(--accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rec-caveats {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(251, 191, 36, 0.07);
+    border: 1px solid rgba(251, 191, 36, 0.2);
+    font-size: 12.5px;
+    color: #e7d4a3;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rec-caveat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .rec-caveat-item svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--amber);
+  }
+  .journey-box {
+    background: rgba(14, 15, 17, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .journey-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .journey-note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--text-3);
+  }
+
+  /* Version Comparator Cards */
+  .versions-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .ver-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    overflow: hidden;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+  .ver-card:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+  .ver-card.is-rec {
+    border-color: var(--accent-border);
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.055) 0%, var(--surface) 45%);
+  }
+  .ver-accent-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+  .ver-head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ver-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ver-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ver-name {
+    font-size: 14px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .ver-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    min-height: 20px;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-2);
+  }
+  .tag.rec { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); }
+  .tag.cur { background: rgba(96, 165, 250, 0.13); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.25); }
+  .tag.best { background: rgba(52, 211, 153, 0.11); color: #6ee7b7; }
+
+  .ver-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .ver-metric {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  }
+  .ver-metric:last-child { border-bottom: none; padding-bottom: 0; }
+  .ver-m-label {
+    font-size: 11.5px;
+    color: var(--text-3);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .ver-m-val {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .ver-m-sub {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--text-3);
+  }
+  .ver-best-pill {
+    display: inline-block;
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    background: var(--accent-dim);
+    padding: 1px 5px;
+    border-radius: 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+  .ver-repo {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-3);
+    font-family: var(--font-mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Legend Strip */
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--text-2);
+  }
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .legend-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .legend-line {
+    width: 22px;
+    height: 0;
+    border-top: 2px solid currentColor;
+    display: inline-block;
+  }
+
+  /* Small Multiples Grid */
+  .multiples-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .mult-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 15px 12px;
+    transition: border-color 0.16s ease;
+  }
+  .mult-card:hover { border-color: var(--border-strong); }
+  .mult-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mult-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .mult-n {
+    font-size: 11px;
+    font-family: var(--font-mono);
+    color: var(--text-3);
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  thead th {
+    background: var(--surface-2);
+    color: var(--text-2);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  thead th.sortable {
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+  thead th.sortable:hover { color: var(--text); background: var(--surface-3); }
+  thead th.num, tbody td.num { text-align: right; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  tbody tr.sep-row td {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-3);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 7px 12px;
+  }
+  .cell-best {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cell-best-bg {
+    background: rgba(52, 211, 153, 0.065);
+  }
+  .cell-ci {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-weight: 400;
+  }
+  .sort-arrow {
+    display: inline-block;
+    margin-left: 4px;
+    opacity: 0.45;
+    font-size: 10px;
+  }
+  th.sorted .sort-arrow { opacity: 1; color: var(--accent); }
+
+  /* Pedagogical Box */
+  .info-box {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 11px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 22px;
+  }
+  .info-box h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+  .info-box p {
+    margin: 0;
+    font-size: 12.8px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Two-column layouts */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .grid-speed {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  /* Segmented Filter Controls */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 3px;
+  }
+  .btn-seg {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-seg:hover { color: var(--text); }
+  .btn-seg.active {
+    background: var(--surface-3);
+    color: var(--text);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+  .btn-seg.active.accent {
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  /* Heatmap */
+  .heatmap-wrap {
+    overflow-x: auto;
+  }
+  .hm-legend {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .hm-grad {
+    width: 140px;
+    height: 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .hm-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 3px;
+    font-size: 12px;
+  }
+  .hm-table th {
+    background: transparent;
+    border: none;
+    padding: 6px 6px 8px;
+    color: var(--text-3);
+    font-size: 10.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+  .hm-table th:first-child { text-align: left; padding-left: 8px; }
+  .hm-table th:last-child { text-align: left; padding-left: 12px; }
+  .hm-table td {
+    border: none;
+    padding: 0;
+  }
+  .hm-row-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-2);
+    min-width: 195px;
+  }
+  .hm-row-label.finalist {
+    background: rgba(255, 255, 255, 0.055);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--row-color, var(--accent));
+  }
+  .hm-fin-tag {
+    margin-left: auto;
+    font-family: var(--font-sans);
+    font-size: 9.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-2);
+  }
+  .hm-cell {
+    height: 30px;
+    min-width: 64px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: default;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .hm-cell:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+    position: relative;
+    z-index: 2;
+  }
+  .hm-bar-cell {
+    padding-left: 10px !important;
+    min-width: 190px;
+  }
+  .hm-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hm-bar-track {
+    flex: 1;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .hm-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .hm-bar-val {
+    width: 48px;
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text);
+  }
+
+  /* Collapsible details */
+  details.speed-details {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  details.speed-details summary {
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    list-style: none;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.speed-details summary::-webkit-details-marker { display: none; }
+  details.speed-details summary:hover { background: rgba(255, 255, 255, 0.025); }
+  details.speed-details summary .chev {
+    transition: transform 0.2s ease;
+    color: var(--text-3);
+  }
+  details.speed-details[open] summary .chev { transform: rotate(180deg); }
+  details.speed-details .table-wrap {
+    border: none;
+    border-top: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  /* Interactive speed legend */
+  .speed-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .speed-leg-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .speed-leg-pill:hover, .speed-leg-pill.highlighted {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+  .speed-leg-pill.dimmed { opacity: 0.35; }
+
+  /* Findings Grid */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .finding-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .finding-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .finding-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text);
+    flex-shrink: 0;
+  }
+  .finding-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .finding-list li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+  .finding-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--bullet-color, var(--text-3));
+  }
+
+  /* Footer Method */
+  footer.method-footer {
+    margin-top: 24px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 24px;
+    margin-top: 18px;
+  }
+  .method-item h4 {
+    margin: 0 0 6px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+  .method-item p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Tooltip */
+  #tooltip {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    background: rgba(24, 27, 33, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 10px 13px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    max-width: 320px;
+    font-size: 12px;
+    color: var(--text);
+  }
+  #tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .tt-title {
+    font-weight: 650;
+    font-size: 12.5px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+  }
+  .tt-sub {
+    font-size: 11px;
+    color: var(--text-3);
+    margin: -3px 0 7px;
+  }
+  .tt-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .tt-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .tt-k { color: var(--text-2); font-size: 11.5px; }
+  .tt-v { font-family: var(--font-mono); font-weight: 600; color: #fff; font-size: 11.5px; text-align: right; }
+
+  /* SVG Helpers */
+  svg { display: block; overflow: visible; }
+  .svg-axis-text { fill: #6b7280; font-size: 11px; font-family: var(--font-mono); }
+  .svg-label { fill: #d1d5db; font-size: 11.5px; font-family: var(--font-sans); }
+  .svg-grid { stroke: rgba(255, 255, 255, 0.055); stroke-width: 1; }
+  .svg-axis { stroke: rgba(255, 255, 255, 0.12); stroke-width: 1; }
+
+  .empty-state {
+    max-width: 620px;
+    margin: 90px auto;
+    padding: 32px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .empty-state h1 { font-size: 20px; margin: 0 0 10px; }
+  .empty-state p { color: var(--text-2); margin: 0; }
+  .empty-state code {
+    font-family: var(--font-mono);
+    background: var(--surface-2);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--accent);
+  }
+
+  /* Responsive */
+  @media (max-width: 1220px) {
+    .versions-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .multiples-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .findings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 1024px) {
+    .container { padding: 26px 20px 64px; }
+    .topbar-inner { padding: 0 20px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rec-body { grid-template-columns: 1fr; }
+    .grid-2, .grid-speed { grid-template-columns: 1fr; }
+    .info-box { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .context-strip { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .versions-grid { grid-template-columns: 1fr; }
+    .multiples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .findings-grid { grid-template-columns: 1fr; }
+    .method-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span id="nav-brand">Benchmark Qwen4-35B-A3B</span>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a class="nav-link active" href="#hero">Synthèse</a>
+      <a class="nav-link" href="#comparateur">Versions</a>
+      <a class="nav-link" href="#intelligence">Intelligence</a>
+      <a class="nav-link" href="#reflexion">Réflexion</a>
+      <a class="nav-link" href="#fidelite">Fidélité</a>
+      <a class="nav-link" href="#vitesse">Vitesse Mac</a>
+      <a class="nav-link" href="#enseignements">Enseignements</a>
+      <a class="nav-link" href="#methode">Méthode</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+<div id="tooltip" role="tooltip"></div>
+
+<script>
+const DATA = {"title":"Qwen4-35B-A3B sur MacBook M5 24 Go — bench GPU + Mac du 2026-12-05","context":{"mac":"MacBook M5, 24 Go de mémoire unifiée, SSD interne 4,8 Go/s ; llama.cpp b13005 (Metal) ; usage réel : 128K de contexte, cache KV q4_0 ; Qwen utilisé en anglais de préférence","gpu":"2 × Verda RTX PRO 6000 96 Go (~3,15 €/h chacune), ~6 h au total, environ 20–25 € ; référence de fidélité : cœur Q8_0 + table PLE BF16, cache f16","stage1":"Fidélité (KLD, plus bas = mieux) contre la référence, sur 7 types de texte : wiki FR, texte pro FR, code Python, code web, trafic d'agent (réflexion + outils), long FR 32K, long code 32K. Toutes les versions avec cache q4 (sauf mention).","stage2":"Benchmarks réels avec réflexion (effort high, température 0,6 sauf variantes) : longctx = 16 documents de 99–111K tokens avec pièges (5 questions chacun, score partiel) ; MMLU-Pro EN 280 ; MMLU-ProX FR 280 (mêmes questions traduites) ; AIME 2024+2025 60 (probablement en partie mémorisé) ; HumanEval+ 164 ; IFEval 300 ; vision pages web 120 (VisualWebBench) ; vision générale 60 (MMStar). Intervalle de confiance 95 % de Wilson donné.","variants":"Variantes de réglage sur UD-IQ3_XXS (MMLU-Pro EN, HumanEval+, IFEval) : @low = effort de réflexion low ; @xhigh = effort xhigh ; @t1.0 = température 1,0 (recommandée par Qwen) ; la référence ud_iq3_xxs = effort high, température 0,6.","mac_speed":"Vitesse sur le Mac : génération de 256 tokens après un prompt de N tokens (ctx), prefill et génération en tok/s, Mo lus sur le SSD (table PLE), % de RAM libre après. MTP = prédiction anticipée intégrée (--spec-type draft-mtp, profondeur 1 sauf mention)."},"versions":{"ud_iq3_xxs":{"label":"UD-IQ3_XXS (version actuelle)","trunk_gb":17.2,"table_gb":11.5,"repo":"unsloth/Qwen4-35B-A3B-GGUF"},"ud_iq3_s":{"label":"UD-IQ3_S","trunk_gb":18.3,"table_gb":11.5,"repo":"unsloth/Qwen4-35B-A3B-GGUF"},"ud_q2_k_xl":{"label":"UD-Q2_K_XL","trunk_gb":16.2,"table_gb":11.5,"repo":"unsloth/Qwen4-35B-A3B-GGUF"},"ud_iq2_m":{"label":"UD-IQ2_M","trunk_gb":15.1,"table_gb":11.5,"repo":"unsloth/Qwen4-35B-A3B-GGUF"},"iq3xxs_ple_sq2":{"label":"UD-IQ3_XXS + table PLE SignedQ2_0","trunk_gb":17.2,"table_gb":5.8,"repo":"unsloth + Synchopate (table)"}},"stage1_kld":[{"name":"q8trunk_ple_q8","kld_by_text":{"fr_wiki":{"kld_mean":0.02649,"same_top1_pct":92.802,"ppl":8.09831,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.023115,"same_top1_pct":95.699,"ppl":2.594041,"ppl_ref":2.569525},"code_py":{"kld_mean":0.020207,"same_top1_pct":97.541,"ppl":1.522375,"ppl_ref":1.506754},"code_web":{"kld_mean":0.007165,"same_top1_pct":98.498,"ppl":1.267058,"ppl_ref":1.265673},"agent":{"kld_mean":0.127362,"same_top1_pct":94.928,"ppl":2.114228,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.02374,"same_top1_pct":93.933,"ppl":6.688722,"ppl_ref":6.695576},"long_code":{"kld_mean":0.017023,"same_top1_pct":97.607,"ppl":1.515089,"ppl_ref":1.514376}},"kld_mean_avg":0.035,"same_top1_avg_pct":95.86},{"name":"q8trunk_ple_q5_1","kld_by_text":{"fr_wiki":{"kld_mean":0.028631,"same_top1_pct":93.079,"ppl":8.081865,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.026806,"same_top1_pct":95.145,"ppl":2.584551,"ppl_ref":2.569525},"code_py":{"kld_mean":0.023121,"same_top1_pct":97.427,"ppl":1.517056,"ppl_ref":1.506754},"code_web":{"kld_mean":0.0071,"same_top1_pct":98.437,"ppl":1.266719,"ppl_ref":1.265673},"agent":{"kld_mean":0.12049,"same_top1_pct":95.392,"ppl":2.101032,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.024994,"same_top1_pct":94.073,"ppl":6.703892,"ppl_ref":6.695576},"long_code":{"kld_mean":0.020239,"same_top1_pct":97.372,"ppl":1.522187,"ppl_ref":1.514376}},"kld_mean_avg":0.0359,"same_top1_avg_pct":95.85},{"name":"q8trunk_ple_iq4nl","kld_by_text":{"fr_wiki":{"kld_mean":0.030584,"same_top1_pct":92.395,"ppl":8.061752,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.028501,"same_top1_pct":95.601,"ppl":2.582101,"ppl_ref":2.569525},"code_py":{"kld_mean":0.035193,"same_top1_pct":96.678,"ppl":1.517741,"ppl_ref":1.506754},"code_web":{"kld_mean":0.007076,"same_top1_pct":98.425,"ppl":1.265022,"ppl_ref":1.265673},"agent":{"kld_mean":0.127899,"same_top1_pct":94.96,"ppl":2.080592,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.027805,"same_top1_pct":93.606,"ppl":6.698146,"ppl_ref":6.695576},"long_code":{"kld_mean":0.028768,"same_top1_pct":96.988,"ppl":1.522153,"ppl_ref":1.514376}},"kld_mean_avg":0.0408,"same_top1_avg_pct":95.52},{"name":"q8trunk_ple_mxfp4","kld_by_text":{"fr_wiki":{"kld_mean":0.032133,"same_top1_pct":92.298,"ppl":8.108359,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.027741,"same_top1_pct":95.275,"ppl":2.591901,"ppl_ref":2.569525},"code_py":{"kld_mean":0.041342,"same_top1_pct":96.548,"ppl":1.516745,"ppl_ref":1.506754},"code_web":{"kld_mean":0.007962,"same_top1_pct":98.156,"ppl":1.266636,"ppl_ref":1.265673},"agent":{"kld_mean":0.128618,"same_top1_pct":94.814,"ppl":2.051119,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.030431,"same_top1_pct":93.389,"ppl":6.720464,"ppl_ref":6.695576},"long_code":{"kld_mean":0.04002,"same_top1_pct":96.564,"ppl":1.532525,"ppl_ref":1.514376}},"kld_mean_avg":0.044,"same_top1_avg_pct":95.29},{"name":"ud_iq4_xs","kld_by_text":{"fr_wiki":{"kld_mean":0.06012,"same_top1_pct":89.301,"ppl":8.118513,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.049044,"same_top1_pct":93.418,"ppl":2.588074,"ppl_ref":2.569525},"code_py":{"kld_mean":0.064835,"same_top1_pct":95.554,"ppl":1.532416,"ppl_ref":1.506754},"code_web":{"kld_mean":0.014288,"same_top1_pct":97.692,"ppl":1.269092,"ppl_ref":1.265673},"agent":{"kld_mean":0.152811,"same_top1_pct":94.17,"ppl":2.080251,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.057965,"same_top1_pct":90.548,"ppl":6.708834,"ppl_ref":6.695576},"long_code":{"kld_mean":0.050958,"same_top1_pct":96.039,"ppl":1.531701,"ppl_ref":1.514376}},"kld_mean_avg":0.0643,"same_top1_avg_pct":93.82},{"name":"ud_iq3_s","kld_by_text":{"fr_wiki":{"kld_mean":0.079295,"same_top1_pct":87.754,"ppl":7.689298,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.065232,"same_top1_pct":92.082,"ppl":2.569518,"ppl_ref":2.569525},"code_py":{"kld_mean":0.067977,"same_top1_pct":95.571,"ppl":1.462395,"ppl_ref":1.506754},"code_web":{"kld_mean":0.017841,"same_top1_pct":97.655,"ppl":1.254578,"ppl_ref":1.265673},"agent":{"kld_mean":0.15772,"same_top1_pct":93.356,"ppl":1.979312,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.073655,"same_top1_pct":89.199,"ppl":6.36685,"ppl_ref":6.695576},"long_code":{"kld_mean":0.05582,"same_top1_pct":95.624,"ppl":1.494004,"ppl_ref":1.514376}},"kld_mean_avg":0.0739,"same_top1_avg_pct":93.03},{"name":"iq3xxs_kv_f16","kld_by_text":{"fr_wiki":{"kld_mean":0.085594,"same_top1_pct":87.624,"ppl":7.674859,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.065899,"same_top1_pct":92.18,"ppl":2.513416,"ppl_ref":2.569525},"code_py":{"kld_mean":0.070616,"same_top1_pct":95.538,"ppl":1.454736,"ppl_ref":1.506754},"code_web":{"kld_mean":0.02146,"same_top1_pct":97.35,"ppl":1.250493,"ppl_ref":1.265673},"agent":{"kld_mean":0.164509,"same_top1_pct":93.372,"ppl":1.901484,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.082536,"same_top1_pct":88.592,"ppl":6.346674,"ppl_ref":6.695576},"long_code":{"kld_mean":0.056629,"same_top1_pct":95.62,"ppl":1.488708,"ppl_ref":1.514376}},"kld_mean_avg":0.0782,"same_top1_avg_pct":92.9},{"name":"iq3xxs_kv_q8","kld_by_text":{"fr_wiki":{"kld_mean":0.085005,"same_top1_pct":87.543,"ppl":7.666692,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.067163,"same_top1_pct":92.147,"ppl":2.504316,"ppl_ref":2.569525},"code_py":{"kld_mean":0.070557,"same_top1_pct":95.522,"ppl":1.452906,"ppl_ref":1.506754},"code_web":{"kld_mean":0.021343,"same_top1_pct":97.24,"ppl":1.249372,"ppl_ref":1.265673},"agent":{"kld_mean":0.168336,"same_top1_pct":93.258,"ppl":1.883942,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.082899,"same_top1_pct":88.567,"ppl":6.340018,"ppl_ref":6.695576},"long_code":{"kld_mean":0.05697,"same_top1_pct":95.535,"ppl":1.487451,"ppl_ref":1.514376}},"kld_mean_avg":0.0789,"same_top1_avg_pct":92.83},{"name":"iq3xxs_ple_q8","kld_by_text":{"fr_wiki":{"kld_mean":0.087953,"same_top1_pct":87.412,"ppl":7.629473,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.070237,"same_top1_pct":92.017,"ppl":2.528995,"ppl_ref":2.569525},"code_py":{"kld_mean":0.064352,"same_top1_pct":95.848,"ppl":1.453219,"ppl_ref":1.506754},"code_web":{"kld_mean":0.02167,"same_top1_pct":97.435,"ppl":1.249881,"ppl_ref":1.265673},"agent":{"kld_mean":0.173955,"same_top1_pct":92.99,"ppl":1.920913,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.083442,"same_top1_pct":88.454,"ppl":6.337088,"ppl_ref":6.695576},"long_code":{"kld_mean":0.051806,"same_top1_pct":95.804,"ppl":1.485313,"ppl_ref":1.514376}},"kld_mean_avg":0.0791,"same_top1_avg_pct":92.85},{"name":"ud_iq3_xxs","kld_by_text":{"fr_wiki":{"kld_mean":0.08933,"same_top1_pct":87.396,"ppl":7.653499,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.069464,"same_top1_pct":92.212,"ppl":2.5268,"ppl_ref":2.569525},"code_py":{"kld_mean":0.073995,"same_top1_pct":95.457,"ppl":1.458551,"ppl_ref":1.506754},"code_web":{"kld_mean":0.021617,"same_top1_pct":97.423,"ppl":1.250491,"ppl_ref":1.265673},"agent":{"kld_mean":0.170701,"same_top1_pct":93.014,"ppl":1.934559,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.084991,"same_top1_pct":88.287,"ppl":6.343076,"ppl_ref":6.695576},"long_code":{"kld_mean":0.058856,"same_top1_pct":95.465,"ppl":1.487299,"ppl_ref":1.514376}},"kld_mean_avg":0.0813,"same_top1_avg_pct":92.75},{"name":"q8trunk_ple_sq2","kld_by_text":{"fr_wiki":{"kld_mean":0.066806,"same_top1_pct":90.034,"ppl":8.201685,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.041245,"same_top1_pct":94.102,"ppl":2.581159,"ppl_ref":2.569525},"code_py":{"kld_mean":0.151155,"same_top1_pct":93.861,"ppl":1.591248,"ppl_ref":1.506754},"code_web":{"kld_mean":0.011258,"same_top1_pct":98.107,"ppl":1.26808,"ppl_ref":1.265673},"agent":{"kld_mean":0.141755,"same_top1_pct":94.634,"ppl":2.094317,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.06582,"same_top1_pct":90.701,"ppl":6.783712,"ppl_ref":6.695576},"long_code":{"kld_mean":0.187707,"same_top1_pct":92.239,"ppl":1.686087,"ppl_ref":1.514376}},"kld_mean_avg":0.0951,"same_top1_avg_pct":93.38},{"name":"ud_q2_k_xl","kld_by_text":{"fr_wiki":{"kld_mean":0.111216,"same_top1_pct":85.8,"ppl":7.635108,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.082891,"same_top1_pct":90.453,"ppl":2.557931,"ppl_ref":2.569525},"code_py":{"kld_mean":0.09607,"same_top1_pct":94.675,"ppl":1.467269,"ppl_ref":1.506754},"code_web":{"kld_mean":0.029906,"same_top1_pct":96.788,"ppl":1.257184,"ppl_ref":1.265673},"agent":{"kld_mean":0.188259,"same_top1_pct":92.786,"ppl":1.874768,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.107923,"same_top1_pct":87.115,"ppl":6.285259,"ppl_ref":6.695576},"long_code":{"kld_mean":0.078765,"same_top1_pct":94.766,"ppl":1.493382,"ppl_ref":1.514376}},"kld_mean_avg":0.0993,"same_top1_avg_pct":91.77},{"name":"ud_iq2_m","kld_by_text":{"fr_wiki":{"kld_mean":0.125989,"same_top1_pct":84.97,"ppl":7.656074,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.091329,"same_top1_pct":90.029,"ppl":2.581696,"ppl_ref":2.569525},"code_py":{"kld_mean":0.100871,"same_top1_pct":94.219,"ppl":1.463341,"ppl_ref":1.506754},"code_web":{"kld_mean":0.033677,"same_top1_pct":96.299,"ppl":1.261114,"ppl_ref":1.265673},"agent":{"kld_mean":0.201461,"same_top1_pct":92.534,"ppl":1.884648,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.12545,"same_top1_pct":85.934,"ppl":6.28479,"ppl_ref":6.695576},"long_code":{"kld_mean":0.088834,"same_top1_pct":94.433,"ppl":1.502298,"ppl_ref":1.514376}},"kld_mean_avg":0.1097,"same_top1_avg_pct":91.2},{"name":"iq3xxs_ple_sq2","kld_by_text":{"fr_wiki":{"kld_mean":0.111357,"same_top1_pct":86.387,"ppl":7.769409,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.076962,"same_top1_pct":91.659,"ppl":2.516171,"ppl_ref":2.569525},"code_py":{"kld_mean":0.152909,"same_top1_pct":92.868,"ppl":1.530143,"ppl_ref":1.506754},"code_web":{"kld_mean":0.023496,"same_top1_pct":97.154,"ppl":1.248999,"ppl_ref":1.265673},"agent":{"kld_mean":0.175223,"same_top1_pct":92.99,"ppl":1.938231,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.109908,"same_top1_pct":87.081,"ppl":6.412381,"ppl_ref":6.695576},"long_code":{"kld_mean":0.184149,"same_top1_pct":91.641,"ppl":1.640814,"ppl_ref":1.514376}},"kld_mean_avg":0.1191,"same_top1_avg_pct":91.4},{"name":"klx_iq2_s","kld_by_text":{"fr_wiki":{"kld_mean":0.114907,"same_top1_pct":86.012,"ppl":8.410024,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.074736,"same_top1_pct":91.789,"ppl":2.649941,"ppl_ref":2.569525},"code_py":{"kld_mean":0.175401,"same_top1_pct":92.916,"ppl":1.629014,"ppl_ref":1.506754},"code_web":{"kld_mean":0.022315,"same_top1_pct":97.203,"ppl":1.2772,"ppl_ref":1.265673},"agent":{"kld_mean":0.171174,"same_top1_pct":93.56,"ppl":2.07626,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.107765,"same_top1_pct":87.783,"ppl":6.857137,"ppl_ref":6.695576},"long_code":{"kld_mean":0.207708,"same_top1_pct":91.497,"ppl":1.714716,"ppl_ref":1.514376}},"kld_mean_avg":0.1249,"same_top1_avg_pct":91.54},{"name":"apex_mini","kld_by_text":{"fr_wiki":{"kld_mean":0.165884,"same_top1_pct":82.723,"ppl":8.540557,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.131105,"same_top1_pct":88.172,"ppl":2.683702,"ppl_ref":2.569525},"code_py":{"kld_mean":0.143962,"same_top1_pct":93.438,"ppl":1.577833,"ppl_ref":1.506754},"code_web":{"kld_mean":0.039585,"same_top1_pct":96.043,"ppl":1.284478,"ppl_ref":1.265673},"agent":{"kld_mean":0.19937,"same_top1_pct":92.037,"ppl":2.118769,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.161061,"same_top1_pct":84.203,"ppl":7.039624,"ppl_ref":6.695576},"long_code":{"kld_mean":0.11799,"same_top1_pct":93.542,"ppl":1.594281,"ppl_ref":1.514376}},"kld_mean_avg":0.137,"same_top1_avg_pct":90.02},{"name":"iq3xxs_experts6","kld_by_text":{"fr_wiki":{"kld_mean":0.179106,"same_top1_pct":82.088,"ppl":8.331544,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.141763,"same_top1_pct":88.205,"ppl":2.723997,"ppl_ref":2.569525},"code_py":{"kld_mean":0.12141,"same_top1_pct":93.649,"ppl":1.512808,"ppl_ref":1.506754},"code_web":{"kld_mean":0.039704,"same_top1_pct":96.299,"ppl":1.27706,"ppl_ref":1.265673},"agent":{"kld_mean":0.213574,"same_top1_pct":91.451,"ppl":2.074486,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.164346,"same_top1_pct":84.023,"ppl":6.875098,"ppl_ref":6.695576},"long_code":{"kld_mean":0.099826,"same_top1_pct":93.994,"ppl":1.546203,"ppl_ref":1.514376}},"kld_mean_avg":0.1371,"same_top1_avg_pct":89.96},{"name":"ad_iq2_q2","kld_by_text":{"fr_wiki":{"kld_mean":0.140043,"same_top1_pct":84.498,"ppl":8.335365,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.110654,"same_top1_pct":89.932,"ppl":2.644357,"ppl_ref":2.569525},"code_py":{"kld_mean":0.187114,"same_top1_pct":92.461,"ppl":1.603839,"ppl_ref":1.506754},"code_web":{"kld_mean":0.029618,"same_top1_pct":96.91,"ppl":1.28158,"ppl_ref":1.265673},"agent":{"kld_mean":0.2046,"same_top1_pct":92.2,"ppl":1.980678,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.141832,"same_top1_pct":85.244,"ppl":6.946961,"ppl_ref":6.695576},"long_code":{"kld_mean":0.220866,"same_top1_pct":90.914,"ppl":1.720012,"ppl_ref":1.514376}},"kld_mean_avg":0.1478,"same_top1_avg_pct":90.31},{"name":"q8trunk_ple_q1","kld_by_text":{"fr_wiki":{"kld_mean":0.140425,"same_top1_pct":85.002,"ppl":8.308862,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.079828,"same_top1_pct":92.05,"ppl":2.686598,"ppl_ref":2.569525},"code_py":{"kld_mean":0.270827,"same_top1_pct":90.392,"ppl":1.70687,"ppl_ref":1.506754},"code_web":{"kld_mean":0.020649,"same_top1_pct":97.57,"ppl":1.269373,"ppl_ref":1.265673},"agent":{"kld_mean":0.18681,"same_top1_pct":93.258,"ppl":1.992462,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.148661,"same_top1_pct":86.669,"ppl":6.983057,"ppl_ref":6.695576},"long_code":{"kld_mean":0.365792,"same_top1_pct":87.637,"ppl":1.948346,"ppl_ref":1.514376}},"kld_mean_avg":0.1733,"same_top1_avg_pct":90.37},{"name":"ggml_q2_k","kld_by_text":{"fr_wiki":{"kld_mean":0.22481,"same_top1_pct":80.264,"ppl":8.667829,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.181533,"same_top1_pct":87.488,"ppl":2.858669,"ppl_ref":2.569525},"code_py":{"kld_mean":0.179497,"same_top1_pct":92.851,"ppl":1.611121,"ppl_ref":1.506754},"code_web":{"kld_mean":0.059308,"same_top1_pct":95.261,"ppl":1.307606,"ppl_ref":1.265673},"agent":{"kld_mean":0.2355,"same_top1_pct":91.207,"ppl":2.042659,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.219766,"same_top1_pct":81.951,"ppl":7.051536,"ppl_ref":6.695576},"long_code":{"kld_mean":0.147325,"same_top1_pct":93.17,"ppl":1.613757,"ppl_ref":1.514376}},"kld_mean_avg":0.1782,"same_top1_avg_pct":88.88},{"name":"klx_iq1_m","kld_by_text":{"fr_wiki":{"kld_mean":0.201948,"same_top1_pct":81.404,"ppl":8.702134,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.15445,"same_top1_pct":88.139,"ppl":2.768357,"ppl_ref":2.569525},"code_py":{"kld_mean":0.229243,"same_top1_pct":91.239,"ppl":1.666432,"ppl_ref":1.506754},"code_web":{"kld_mean":0.048815,"same_top1_pct":95.652,"ppl":1.295632,"ppl_ref":1.265673},"agent":{"kld_mean":0.229284,"same_top1_pct":91.72,"ppl":1.98654,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.205353,"same_top1_pct":82.714,"ppl":7.143741,"ppl_ref":6.695576},"long_code":{"kld_mean":0.256925,"same_top1_pct":90.142,"ppl":1.768066,"ppl_ref":1.514376}},"kld_mean_avg":0.1894,"same_top1_avg_pct":88.72},{"name":"aretaic19","kld_by_text":{"fr_wiki":{"kld_mean":0.218869,"same_top1_pct":81.143,"ppl":8.8345,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.135577,"same_top1_pct":88.596,"ppl":2.79766,"ppl_ref":2.569525},"code_py":{"kld_mean":0.325287,"same_top1_pct":88.845,"ppl":1.766437,"ppl_ref":1.506754},"code_web":{"kld_mean":0.04073,"same_top1_pct":96.116,"ppl":1.287852,"ppl_ref":1.265673},"agent":{"kld_mean":0.213317,"same_top1_pct":92.07,"ppl":2.030164,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.229369,"same_top1_pct":82.134,"ppl":7.286219,"ppl_ref":6.695576},"long_code":{"kld_mean":0.390853,"same_top1_pct":86.791,"ppl":1.995125,"ppl_ref":1.514376}},"kld_mean_avg":0.222,"same_top1_avg_pct":87.96},{"name":"apex_nano","kld_by_text":{"fr_wiki":{"kld_mean":0.325655,"same_top1_pct":76.991,"ppl":9.088027,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.265809,"same_top1_pct":84.62,"ppl":2.991296,"ppl_ref":2.569525},"code_py":{"kld_mean":0.241858,"same_top1_pct":91.076,"ppl":1.675421,"ppl_ref":1.506754},"code_web":{"kld_mean":0.091184,"same_top1_pct":93.991,"ppl":1.328864,"ppl_ref":1.265673},"agent":{"kld_mean":0.273718,"same_top1_pct":89.847,"ppl":2.182946,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.325612,"same_top1_pct":78.575,"ppl":7.448801,"ppl_ref":6.695576},"long_code":{"kld_mean":0.204495,"same_top1_pct":91.571,"ppl":1.687202,"ppl_ref":1.514376}},"kld_mean_avg":0.2469,"same_top1_avg_pct":86.67},{"name":"maxq16_iq4nl","kld_by_text":{"fr_wiki":{"kld_mean":0.401787,"same_top1_pct":75.199,"ppl":9.291909,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.320192,"same_top1_pct":83.317,"ppl":3.121115,"ppl_ref":2.569525},"code_py":{"kld_mean":0.302045,"same_top1_pct":90.132,"ppl":1.773417,"ppl_ref":1.506754},"code_web":{"kld_mean":0.10983,"same_top1_pct":93.319,"ppl":1.352034,"ppl_ref":1.265673},"agent":{"kld_mean":0.325397,"same_top1_pct":89.187,"ppl":2.109653,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.376344,"same_top1_pct":76.888,"ppl":7.515078,"ppl_ref":6.695576},"long_code":{"kld_mean":0.241477,"same_top1_pct":90.673,"ppl":1.724067,"ppl_ref":1.514376}},"kld_mean_avg":0.2967,"same_top1_avg_pct":85.53},{"name":"maxq16_sq2","kld_by_text":{"fr_wiki":{"kld_mean":0.413119,"same_top1_pct":74.809,"ppl":9.403717,"ppl_ref":8.059634},"fr_pro":{"kld_mean":0.327474,"same_top1_pct":82.535,"ppl":3.139771,"ppl_ref":2.569525},"code_py":{"kld_mean":0.339423,"same_top1_pct":89.09,"ppl":1.814244,"ppl_ref":1.506754},"code_web":{"kld_mean":0.111458,"same_top1_pct":93.393,"ppl":1.352836,"ppl_ref":1.265673},"agent":{"kld_mean":0.310367,"same_top1_pct":89.187,"ppl":2.084487,"ppl_ref":2.076167},"long_fr":{"kld_mean":0.396057,"same_top1_pct":76.158,"ppl":7.633225,"ppl_ref":6.695576},"long_code":{"kld_mean":0.350127,"same_top1_pct":87.814,"ppl":1.904622,"ppl_ref":1.514376}},"kld_mean_avg":0.3211,"same_top1_avg_pct":84.71}],"stage2_benchmarks":[{"name":"iq3xxs_ple_sq2","suites":{"aime":{"pct":83.3,"ci95":[72,90.7],"n":60,"avg_generated_tokens":5710,"cut_at_max_tokens":7},"humanevalplus":{"pct":90.9,"ci95":[85.5,94.4],"n":164,"avg_generated_tokens":627,"cut_at_max_tokens":1},"ifeval":{"pct":78,"ci95":[73,82.3],"n":300,"avg_generated_tokens":1877,"cut_at_max_tokens":1},"longctx":{"pct":100,"ci95":[80.6,100],"n":16,"avg_generated_tokens":1917,"cut_at_max_tokens":0},"mmlu_pro_en":{"pct":82.1,"ci95":[77.2,86.2],"n":280,"avg_generated_tokens":1479,"cut_at_max_tokens":8},"mmlu_prox_fr":{"pct":78.9,"ci95":[73.8,83.3],"n":280,"avg_generated_tokens":1697,"cut_at_max_tokens":10},"vision_mmstar":{"pct":86.7,"ci95":[75.8,93.1],"n":60,"avg_generated_tokens":643,"cut_at_max_tokens":0},"vision_web":{"pct":94.2,"ci95":[88.4,97.1],"n":120,"avg_generated_tokens":187,"cut_at_max_tokens":0}}},{"name":"ud_iq2_m","suites":{"aime":{"pct":78.3,"ci95":[66.4,86.9],"n":60,"avg_generated_tokens":6109,"cut_at_max_tokens":12},"humanevalplus":{"pct":92.1,"ci95":[86.9,95.3],"n":164,"avg_generated_tokens":635,"cut_at_max_tokens":1},"ifeval":{"pct":80,"ci95":[75.1,84.1],"n":300,"avg_generated_tokens":2013,"cut_at_max_tokens":4},"longctx":{"pct":100,"ci95":[80.6,100],"n":16,"avg_generated_tokens":2333,"cut_at_max_tokens":0},"mmlu_pro_en":{"pct":82.9,"ci95":[78,86.8],"n":280,"avg_generated_tokens":1515,"cut_at_max_tokens":7},"mmlu_prox_fr":{"pct":80.4,"ci95":[75.3,84.6],"n":280,"avg_generated_tokens":1844,"cut_at_max_tokens":9},"vision_mmstar":{"pct":86.7,"ci95":[75.8,93.1],"n":60,"avg_generated_tokens":708,"cut_at_max_tokens":0},"vision_web":{"pct":95.8,"ci95":[90.6,98.2],"n":120,"avg_generated_tokens":184,"cut_at_max_tokens":0}}},{"name":"ud_iq3_s","suites":{"aime":{"pct":81.7,"ci95":[70.1,89.4],"n":60,"avg_generated_tokens":5590,"cut_at_max_tokens":7},"humanevalplus":{"pct":90.9,"ci95":[85.5,94.4],"n":164,"avg_generated_tokens":506,"cut_at_max_tokens":0},"ifeval":{"pct":78.7,"ci95":[73.7,82.9],"n":300,"avg_generated_tokens":1980,"cut_at_max_tokens":1},"longctx":{"pct":100,"ci95":[80.6,100],"n":16,"avg_generated_tokens":1992,"cut_at_max_tokens":0},"mmlu_pro_en":{"pct":82.1,"ci95":[77.2,86.2],"n":280,"avg_generated_tokens":1340,"cut_at_max_tokens":3},"mmlu_prox_fr":{"pct":80.7,"ci95":[75.7,84.9],"n":280,"avg_generated_tokens":1512,"cut_at_max_tokens":7},"vision_mmstar":{"pct":86.7,"ci95":[75.8,93.1],"n":60,"avg_generated_tokens":631,"cut_at_max_tokens":0},"vision_web":{"pct":95,"ci95":[89.5,97.7],"n":120,"avg_generated_tokens":194,"cut_at_max_tokens":0}}},{"name":"ud_iq3_xxs","suites":{"aime":{"pct":81.7,"ci95":[70.1,89.4],"n":60,"avg_generated_tokens":5958,"cut_at_max_tokens":9},"humanevalplus":{"pct":90.2,"ci95":[84.7,93.9],"n":164,"avg_generated_tokens":548,"cut_at_max_tokens":1},"ifeval":{"pct":83,"ci95":[78.3,86.8],"n":300,"avg_generated_tokens":1906,"cut_at_max_tokens":4},"longctx":{"pct":98.8,"ci95":[78.7,99.9],"n":16,"avg_generated_tokens":1893,"cut_at_max_tokens":0},"mmlu_pro_en":{"pct":85,"ci95":[80.3,88.7],"n":280,"avg_generated_tokens":1474,"cut_at_max_tokens":3},"mmlu_prox_fr":{"pct":79.6,"ci95":[74.5,83.9],"n":280,"avg_generated_tokens":1696,"cut_at_max_tokens":9},"vision_mmstar":{"pct":88.3,"ci95":[77.8,94.2],"n":60,"avg_generated_tokens":827,"cut_at_max_tokens":0},"vision_web":{"pct":94.2,"ci95":[88.4,97.1],"n":120,"avg_generated_tokens":214,"cut_at_max_tokens":0}}},{"name":"ud_iq3_xxs@low","suites":{"humanevalplus":{"pct":89,"ci95":[83.3,92.9],"n":164,"avg_generated_tokens":512,"cut_at_max_tokens":1},"ifeval":{"pct":80,"ci95":[75.1,84.1],"n":300,"avg_generated_tokens":1017,"cut_at_max_tokens":1},"mmlu_pro_en":{"pct":81.4,"ci95":[76.5,85.5],"n":280,"avg_generated_tokens":676,"cut_at_max_tokens":2}}},{"name":"ud_iq3_xxs@t1.0","suites":{"humanevalplus":{"pct":91.5,"ci95":[86.2,94.8],"n":164,"avg_generated_tokens":564,"cut_at_max_tokens":0},"ifeval":{"pct":76.7,"ci95":[71.6,81.1],"n":300,"avg_generated_tokens":2220,"cut_at_max_tokens":4},"mmlu_pro_en":{"pct":79.3,"ci95":[74.2,83.6],"n":280,"avg_generated_tokens":1511,"cut_at_max_tokens":10}}},{"name":"ud_iq3_xxs@xhigh","suites":{"humanevalplus":{"pct":93.9,"ci95":[89.1,96.7],"n":164,"avg_generated_tokens":629,"cut_at_max_tokens":0},"ifeval":{"pct":81.7,"ci95":[76.9,85.6],"n":300,"avg_generated_tokens":2006,"cut_at_max_tokens":1},"mmlu_pro_en":{"pct":82.9,"ci95":[78,86.8],"n":280,"avg_generated_tokens":1648,"cut_at_max_tokens":6}}},{"name":"ud_q2_k_xl","suites":{"aime":{"pct":83.3,"ci95":[72,90.7],"n":60,"avg_generated_tokens":5687,"cut_at_max_tokens":7},"humanevalplus":{"pct":91.5,"ci95":[86.2,94.8],"n":164,"avg_generated_tokens":546,"cut_at_max_tokens":0},"ifeval":{"pct":81.7,"ci95":[76.9,85.6],"n":300,"avg_generated_tokens":1982,"cut_at_max_tokens":2},"longctx":{"pct":100,"ci95":[80.6,100],"n":16,"avg_generated_tokens":1810,"cut_at_max_tokens":0},"mmlu_pro_en":{"pct":81.4,"ci95":[76.5,85.5],"n":280,"avg_generated_tokens":1461,"cut_at_max_tokens":7},"mmlu_prox_fr":{"pct":81.8,"ci95":[76.8,85.9],"n":280,"avg_generated_tokens":1711,"cut_at_max_tokens":11},"vision_mmstar":{"pct":85,"ci95":[73.9,91.9],"n":60,"avg_generated_tokens":750,"cut_at_max_tokens":0},"vision_web":{"pct":96.7,"ci95":[91.7,98.7],"n":120,"avg_generated_tokens":208,"cut_at_max_tokens":0}}}],"mac_speed_runs":[{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":538.4,"gen_n":256,"gen_tps":32.43,"pagein_mb":750,"free_pct_after":11,"seconds":11.7,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":539.9,"gen_n":256,"gen_tps":33.13,"pagein_mb":356,"free_pct_after":11,"seconds":11.5,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":2048,"rep":2,"prompt_n":2048,"prompt_tps":544.7,"gen_n":256,"gen_tps":32.68,"pagein_mb":314,"free_pct_after":11,"seconds":11.6,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":457,"gen_n":256,"gen_tps":31.87,"pagein_mb":3794,"free_pct_after":11,"seconds":43.9,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":450.6,"gen_n":256,"gen_tps":32.21,"pagein_mb":3269,"free_pct_after":11,"seconds":44.3,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":16384,"rep":2,"prompt_n":16384,"prompt_tps":465.5,"gen_n":256,"gen_tps":32.43,"pagein_mb":2972,"free_pct_after":11,"seconds":43.1,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":447.4,"gen_n":256,"gen_tps":31.08,"pagein_mb":8081,"free_pct_after":11,"seconds":118.1,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":446.2,"gen_n":256,"gen_tps":31.06,"pagein_mb":7250,"free_pct_after":11,"seconds":118.4,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8","ctx":49152,"rep":2,"prompt_n":49152,"prompt_tps":418.6,"gen_n":256,"gen_tps":31.32,"pagein_mb":6678,"free_pct_after":12,"seconds":125.6,"description":"UD-IQ3_XXS, llama.cpp b12977, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":529.3,"gen_n":256,"gen_tps":33.01,"pagein_mb":482,"free_pct_after":12,"seconds":11.6,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":536.1,"gen_n":256,"gen_tps":32.87,"pagein_mb":338,"free_pct_after":12,"seconds":11.6,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":2048,"rep":2,"prompt_n":2048,"prompt_tps":530.7,"gen_n":256,"gen_tps":32.97,"pagein_mb":318,"free_pct_after":12,"seconds":11.6,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":445.3,"gen_n":256,"gen_tps":26.95,"pagein_mb":2911,"free_pct_after":12,"seconds":46.3,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":456.1,"gen_n":256,"gen_tps":32.24,"pagein_mb":3009,"free_pct_after":12,"seconds":43.8,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":16384,"rep":2,"prompt_n":16384,"prompt_tps":460.6,"gen_n":256,"gen_tps":32.42,"pagein_mb":2870,"free_pct_after":11,"seconds":43.5,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":413.9,"gen_n":256,"gen_tps":27.54,"pagein_mb":8142,"free_pct_after":11,"seconds":128.1,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":409.2,"gen_n":256,"gen_tps":31.89,"pagein_mb":7464,"free_pct_after":12,"seconds":128.1,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 64K cache q8","ctx":49152,"rep":2,"prompt_n":49152,"prompt_tps":445.3,"gen_n":256,"gen_tps":31.38,"pagein_mb":9329,"free_pct_after":12,"seconds":118.5,"description":"UD-IQ3_XXS, b13005, 64K cache q8"},{"label":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":507.6,"gen_n":256,"gen_tps":32.98,"pagein_mb":512,"free_pct_after":11,"seconds":11.8,"description":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)"},{"label":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":532.4,"gen_n":256,"gen_tps":32.64,"pagein_mb":356,"free_pct_after":11,"seconds":11.7,"description":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)"},{"label":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":434.2,"gen_n":256,"gen_tps":30.93,"pagein_mb":8224,"free_pct_after":10,"seconds":121.5,"description":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)"},{"label":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":441.6,"gen_n":256,"gen_tps":30.86,"pagein_mb":7235,"free_pct_after":10,"seconds":119.6,"description":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)"},{"label":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)","ctx":98304,"rep":0,"prompt_n":98304,"prompt_tps":427.6,"gen_n":256,"gen_tps":29.39,"pagein_mb":16239,"free_pct_after":10,"seconds":238.6,"description":"UD-IQ3_XXS, b13005, 128K cache q4 (session du midi)"},{"label":"UD-IQ3_XXS, 32K q8","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":541,"gen_n":256,"gen_tps":33.05,"pagein_mb":474,"free_pct_after":13,"seconds":11.5,"description":"UD-IQ3_XXS, 32K q8"},{"label":"UD-IQ3_XXS, 32K q8","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":541.6,"gen_n":256,"gen_tps":31.92,"pagein_mb":680,"free_pct_after":14,"seconds":11.8,"description":"UD-IQ3_XXS, 32K q8"},{"label":"UD-IQ3_XXS, 32K q8","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":477,"gen_n":256,"gen_tps":32.01,"pagein_mb":2878,"free_pct_after":13,"seconds":42.3,"description":"UD-IQ3_XXS, 32K q8"},{"label":"UD-IQ3_XXS, 32K q8","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":463.8,"gen_n":256,"gen_tps":32.48,"pagein_mb":2018,"free_pct_after":13,"seconds":43.2,"description":"UD-IQ3_XXS, 32K q8"},{"label":"UD-IQ3_XXS, 32K q8, MTP profondeur 1","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":482.5,"gen_n":256,"gen_tps":39.83,"pagein_mb":651,"free_pct_after":10,"seconds":10.7,"description":"UD-IQ3_XXS, 32K q8, MTP profondeur 1"},{"label":"UD-IQ3_XXS, 32K q8, MTP profondeur 1","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":515.1,"gen_n":256,"gen_tps":42.41,"pagein_mb":377,"free_pct_after":10,"seconds":10,"description":"UD-IQ3_XXS, 32K q8, MTP profondeur 1"},{"label":"UD-IQ3_XXS, 32K q8, MTP profondeur 1","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":443.5,"gen_n":256,"gen_tps":37.14,"pagein_mb":3016,"free_pct_after":11,"seconds":43.8,"description":"UD-IQ3_XXS, 32K q8, MTP profondeur 1"},{"label":"UD-IQ3_XXS, 32K q8, MTP profondeur 1","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":440.7,"gen_n":256,"gen_tps":37.75,"pagein_mb":3455,"free_pct_after":11,"seconds":43.9,"description":"UD-IQ3_XXS, 32K q8, MTP profondeur 1"},{"label":"UD-IQ3_XXS, 32K q8, MTP 2","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":503.4,"gen_n":256,"gen_tps":35.78,"pagein_mb":544,"free_pct_after":11,"seconds":11.2,"description":"UD-IQ3_XXS, 32K q8, MTP 2"},{"label":"UD-IQ3_XXS, 32K q8, MTP 2","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":503.4,"gen_n":256,"gen_tps":39.73,"pagein_mb":455,"free_pct_after":11,"seconds":10.5,"description":"UD-IQ3_XXS, 32K q8, MTP 2"},{"label":"UD-IQ3_XXS, 32K q8, MTP 2","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":443.8,"gen_n":256,"gen_tps":37.61,"pagein_mb":3416,"free_pct_after":10,"seconds":43.7,"description":"UD-IQ3_XXS, 32K q8, MTP 2"},{"label":"UD-IQ3_XXS, 32K q8, MTP 2","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":437.4,"gen_n":256,"gen_tps":33.05,"pagein_mb":3284,"free_pct_after":10,"seconds":45.2,"description":"UD-IQ3_XXS, 32K q8, MTP 2"},{"label":"UD-IQ3_XXS, 32K q8, MTP 3","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":493.9,"gen_n":256,"gen_tps":32.1,"pagein_mb":595,"free_pct_after":11,"seconds":12.1,"description":"UD-IQ3_XXS, 32K q8, MTP 3"},{"label":"UD-IQ3_XXS, 32K q8, MTP 3","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":503.2,"gen_n":256,"gen_tps":35.55,"pagein_mb":401,"free_pct_after":11,"seconds":11.3,"description":"UD-IQ3_XXS, 32K q8, MTP 3"},{"label":"UD-IQ3_XXS, 32K q8, MTP 3","ctx":16384,"rep":0,"prompt_n":16384,"prompt_tps":439.9,"gen_n":256,"gen_tps":33.58,"pagein_mb":3114,"free_pct_after":11,"seconds":44.8,"description":"UD-IQ3_XXS, 32K q8, MTP 3"},{"label":"UD-IQ3_XXS, 32K q8, MTP 3","ctx":16384,"rep":1,"prompt_n":16384,"prompt_tps":442,"gen_n":256,"gen_tps":28.89,"pagein_mb":3204,"free_pct_after":10,"seconds":45.9,"description":"UD-IQ3_XXS, 32K q8, MTP 3"},{"label":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":524.9,"gen_n":256,"gen_tps":32.89,"pagein_mb":654,"free_pct_after":7,"seconds":11.7,"description":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)"},{"label":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":528.2,"gen_n":256,"gen_tps":32.54,"pagein_mb":821,"free_pct_after":8,"seconds":11.7,"description":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)"},{"label":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":445.9,"gen_n":256,"gen_tps":31.43,"pagein_mb":11976,"free_pct_after":7,"seconds":118.4,"description":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)"},{"label":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":448.8,"gen_n":256,"gen_tps":30.99,"pagein_mb":11094,"free_pct_after":9,"seconds":117.8,"description":"UD-IQ3_XXS (actuelle), 128K q4 (session du soir)"},{"label":"UD-IQ2_M, 128K q4","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":513.8,"gen_n":256,"gen_tps":38.01,"pagein_mb":485,"free_pct_after":19,"seconds":10.7,"description":"UD-IQ2_M, 128K q4"},{"label":"UD-IQ2_M, 128K q4","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":537.1,"gen_n":256,"gen_tps":38.45,"pagein_mb":343,"free_pct_after":19,"seconds":10.5,"description":"UD-IQ2_M, 128K q4"},{"label":"UD-IQ2_M, 128K q4","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":453.9,"gen_n":256,"gen_tps":34.77,"pagein_mb":7610,"free_pct_after":18,"seconds":115.7,"description":"UD-IQ2_M, 128K q4"},{"label":"UD-IQ2_M, 128K q4","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":448.3,"gen_n":256,"gen_tps":35.54,"pagein_mb":7425,"free_pct_after":18,"seconds":116.9,"description":"UD-IQ2_M, 128K q4"},{"label":"UD-IQ2_M, 128K q4","ctx":98304,"rep":0,"prompt_n":98304,"prompt_tps":432.5,"gen_n":256,"gen_tps":33.19,"pagein_mb":12990,"free_pct_after":18,"seconds":235,"description":"UD-IQ2_M, 128K q4"},{"label":"UD-IQ2_M, 128K q4, MTP 1","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":496.2,"gen_n":256,"gen_tps":39.75,"pagein_mb":502,"free_pct_after":14,"seconds":10.6,"description":"UD-IQ2_M, 128K q4, MTP 1"},{"label":"UD-IQ2_M, 128K q4, MTP 1","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":424.2,"gen_n":256,"gen_tps":42.81,"pagein_mb":8228,"free_pct_after":12,"seconds":121.9,"description":"UD-IQ2_M, 128K q4, MTP 1"},{"label":"UD-IQ2_M, 128K q4, MTP 1","ctx":98304,"rep":0,"prompt_n":98304,"prompt_tps":391.5,"gen_n":256,"gen_tps":41.62,"pagein_mb":15851,"free_pct_after":13,"seconds":257.3,"description":"UD-IQ2_M, 128K q4, MTP 1"},{"label":"UD-Q2_K_XL, 128K q4","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":524.6,"gen_n":256,"gen_tps":30.07,"pagein_mb":534,"free_pct_after":14,"seconds":12.4,"description":"UD-Q2_K_XL, 128K q4"},{"label":"UD-Q2_K_XL, 128K q4","ctx":2048,"rep":1,"prompt_n":2048,"prompt_tps":445.8,"gen_n":256,"gen_tps":34.04,"pagein_mb":398,"free_pct_after":13,"seconds":12.1,"description":"UD-Q2_K_XL, 128K q4"},{"label":"UD-Q2_K_XL, 128K q4","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":445.2,"gen_n":256,"gen_tps":32.09,"pagein_mb":8948,"free_pct_after":13,"seconds":118.4,"description":"UD-Q2_K_XL, 128K q4"},{"label":"UD-Q2_K_XL, 128K q4","ctx":49152,"rep":1,"prompt_n":49152,"prompt_tps":448.8,"gen_n":256,"gen_tps":32.02,"pagein_mb":8314,"free_pct_after":13,"seconds":117.5,"description":"UD-Q2_K_XL, 128K q4"},{"label":"UD-Q2_K_XL, 128K q4","ctx":98304,"rep":0,"prompt_n":98304,"prompt_tps":423.2,"gen_n":256,"gen_tps":30.13,"pagein_mb":18422,"free_pct_after":11,"seconds":240.8,"description":"UD-Q2_K_XL, 128K q4"},{"label":"UD-Q2_K_XL, 128K q4, MTP 1","ctx":2048,"rep":0,"prompt_n":2048,"prompt_tps":483,"gen_n":256,"gen_tps":16.61,"pagein_mb":963,"free_pct_after":7,"seconds":19.6,"description":"UD-Q2_K_XL, 128K q4, MTP 1"},{"label":"UD-Q2_K_XL, 128K q4, MTP 1","ctx":49152,"rep":0,"prompt_n":49152,"prompt_tps":397.2,"gen_n":256,"gen_tps":17.8,"pagein_mb":12309,"free_pct_after":9,"seconds":138.1,"description":"UD-Q2_K_XL, 128K q4, MTP 1"},{"label":"UD-Q2_K_XL, 128K q4, MTP 1","ctx":98304,"rep":0,"prompt_n":98304,"prompt_tps":386.3,"gen_n":256,"gen_tps":24.79,"pagein_mb":19924,"free_pct_after":9,"seconds":264.8,"description":"UD-Q2_K_XL, 128K q4, MTP 1"}],"mtp_notes":["MTP avec UD-IQ3_XXS en 128K q4 : plantage immédiat (compute error, mémoire GPU) dès un prompt de 2K.","MTP avec UD-IQ3_XXS en 64K q8 : plantage sur un prompt de 48K (session du midi).","MTP avec UD-IQ2_M en 128K q4 : fonctionne à 2K, 48K et 98K ; acceptation 55 / 67 / 81 %.","MTP avec UD-Q2_K_XL en 128K q4 : ne plante pas mais manque de mémoire (RAM libre 7–9 %, swap ~0,5 Go, plus de lectures SSD) ; acceptation 54 / 51 / 85 %.","Un seul essai par point de mesure MTP ; mesure sur du texte continu, à confirmer en vraie session d'agent (Pi)."],"other_findings":["Cache KV q4 vs q8 vs f16 (UD-IQ3_XXS) : KLD 0,0813 / 0,0789 / 0,0782 → coût du cache q4 négligeable.","Version testée en plus à l'étage 1 : aretaic/Qwen4-35B-A3B-19GiB-GGUF (KLD moyen 0,222).","SSD du Mac : 4,8 Go/s en continu, ~16 000 lectures aléatoires de 16 Ko/s ; la lecture de la table PLE pèse ~3 % du temps de génération.","Le 4 décembre, avec des applis ouvertes : ~25 tok/s ; Mac propre : ~31 tok/s en contexte long."],"conclusions":{"recommendation":{"title":"Configuration recommandée : UD-IQ2_M + MTP profondeur 1 (128K, cache q4)","points":["Vitesse de génération sur le Mac à 2K / 48K / 98K : 39,8 / 42,8 / 41,6 tok/s, contre 32,7 / 31,2 / 29,4 pour la configuration actuelle (UD-IQ3_XXS sans MTP) : jusqu'à +41 %.","Intelligence équivalente : tous les écarts de benchmarks avec la version actuelle sont dans les intervalles de confiance.","~2,5 Go de RAM libre en plus pendant l'usage (18–19 % contre 7–9 %).","Seule version testée qui laisse la MTP fonctionner en 128K sur 24 Go."],"caveats":["MTP : un seul essai par point, mesuré sur du texte continu ; à confirmer en vraie session d'agent (Pi) et au maximum du 128K (~125K)."]},"findings":["UD-IQ3_XXS (actuelle) + MTP : plante en 128K dès un prompt de 2K (mémoire GPU).","UD-Q2_K_XL : un peu plus lente qu'UD-IQ2_M sans MTP ; avec MTP en 128K elle manque de mémoire (swap) et devient plus lente que sans MTP.","UD-IQ3_S (+1,1 Go) : la plus fidèle des finalistes (KLD), sans gain mesurable sur les benchmarks.","Table PLE compressée (SignedQ2_0, 5,8 Go) : fidélité en code ×4 moins bonne, mais HumanEval+ inchangé ; consignes (IFEval) la plus basse ; gain de vitesse négligeable (la table pèse ~3 % du temps de génération).","Réglages de réflexion (UD-IQ3_XXS) : effort low ≈ moitié des tokens générés pour −2,6 points en moyenne ; xhigh ≈ même score que high ; température 1,0 moins bonne (82,5 % contre 86,1 %) → garder effort high + température 0,6 (low en option pour aller plus vite).","Cache KV q4 en 128K : coût de fidélité négligeable (0,0813 contre 0,0782 en f16).","Plusieurs versions vantées sur Hugging Face le 2026-12-04/05 (Synchopate MaxQ, KarLexAI KLX, APEX, aretaic 19 GiB, Particle Q1) sont nettement moins fidèles que la version actuelle.","Contexte long à 110K : toutes les finalistes entre 98,8 et 100 %."],"journey":[{"step":"4 décembre, applis ouvertes","tps":25},{"step":"Mac propre (services-pause)","tps":31},{"step":"UD-IQ2_M","tps":35.2},{"step":"UD-IQ2_M + MTP","tps":42.8}],"journey_note":"Vitesse de génération en contexte long (~48K) sur le même MacBook M5 24 Go."}};
+
+(() => {
+  "use strict";
+
+  const app = document.getElementById("app");
+  const tooltipEl = document.getElementById("tooltip");
+
+  if (!DATA || typeof DATA !== "object") {
+    app.innerHTML = `
+      <div class="empty-state">
+        <h1>Aucune donnée de benchmark chargée</h1>
+        <p>Remplacez <code>/*__DATA__*/null</code> par le JSON complet des résultats pour afficher le dashboard interactif.</p>
+      </div>`;
+    return;
+  }
+
+  /* =========================================================
+     1. HELPERS & FORMATTING
+     ========================================================= */
+  const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const avg = (arr) => {
+    const nums = arr.filter(isNum);
+    return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+  };
+  const fmtNum = (v, dec = 1) => {
+    if (!isNum(v)) return "—";
+    return v.toLocaleString("fr-FR", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  };
+  const fmtInt = (v) => {
+    if (!isNum(v)) return "—";
+    return Math.round(v).toLocaleString("fr-FR");
+  };
+  const fmtPct = (v, dec = 1) => (isNum(v) ? `${fmtNum(v, dec)}\u202f%` : "—");
+  const fmtSigned = (v, dec = 1, suffix = "") => {
+    if (!isNum(v)) return "—";
+    const sign = v > 0 ? "+" : v < 0 ? "−" : "";
+    return `${sign}${fmtNum(Math.abs(v), dec)}${suffix}`;
+  };
+  const fmtCtx = (ctx) => {
+    if (!isNum(ctx)) return "—";
+    if (ctx < 1000) return `${ctx}`;
+    if (ctx % 1024 === 0) return `${ctx / 1024}K`;
+    if (ctx % 1000 === 0) return `${ctx / 1000}K`;
+    return `${Math.round(ctx / 1024)}K`;
+  };
+  const svgEl = (tag, attrs = {}, text = null) => {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v !== undefined && v !== null) el.setAttribute(k, String(v));
+    }
+    if (text !== null) el.textContent = text;
+    return el;
+  };
+
+  /* Inline geometric SVG icons */
+  const ICONS = {
+    laptop: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg>`,
+    cpu: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"/></svg>`,
+    check: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+    alert: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+    bolt: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+    layers: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+    compass: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+    chevron: `<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`
+  };
+
+  /* Tooltip manager */
+  function showTooltip(evt, html) {
+    tooltipEl.innerHTML = html;
+    tooltipEl.classList.add("visible");
+    moveTooltip(evt);
+  }
+  function moveTooltip(evt) {
+    const pad = 14;
+    const rect = tooltipEl.getBoundingClientRect();
+    let x = evt.clientX + 16;
+    let y = evt.clientY - 12;
+    if (x + rect.width + pad > window.innerWidth) x = evt.clientX - rect.width - 16;
+    if (y + rect.height + pad > window.innerHeight) y = window.innerHeight - rect.height - pad;
+    if (y < pad) y = pad;
+    if (x < pad) x = pad;
+    tooltipEl.style.left = `${x}px`;
+    tooltipEl.style.top = `${y}px`;
+  }
+  function hideTooltip() {
+    tooltipEl.classList.remove("visible");
+  }
+  function bindTooltip(el, htmlOrFn) {
+    el.addEventListener("mouseenter", (e) => {
+      const content = typeof htmlOrFn === "function" ? htmlOrFn() : htmlOrFn;
+      if (content) showTooltip(e, content);
+    });
+    el.addEventListener("mousemove", moveTooltip);
+    el.addEventListener("mouseleave", hideTooltip);
+  }
+
+  /* =========================================================
+     2. DATA NORMALIZATION & VERSION PALETTE
+     ========================================================= */
+  const versionsObj = DATA.versions && typeof DATA.versions === "object" ? DATA.versions : {};
+  const versionKeys = Object.keys(versionsObj);
+
+  const recObj = DATA.conclusions && DATA.conclusions.recommendation ? DATA.conclusions.recommendation : {};
+  const recTitleText = String(recObj.title || "").toLowerCase();
+
+  // Identify recommended & current version keys dynamically
+  const normToken = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  function detectVersionKeyFromText(text) {
+    const raw = String(text || "").toLowerCase();
+    const norm = normToken(raw);
+    // Check PLE / SignedQ2_0 first because its name also mentions IQ3_XXS
+    for (const k of versionKeys) {
+      if ((k.includes("ple") || k.includes("sq2")) && (raw.includes("ple") || raw.includes("signedq2") || norm.includes("sq2"))) {
+        return k;
+      }
+    }
+    // Sort remaining keys by descending normalized length so ud_iq3_xxs matches before ud_iq3_s
+    const sortedKeys = [...versionKeys]
+      .filter((k) => !(k.includes("ple") || k.includes("sq2")))
+      .sort((a, b) => normToken(b).length - normToken(a).length);
+
+    for (const k of sortedKeys) {
+      const nk = normToken(k);
+      const nkNoUd = nk.replace(/^ud/, "");
+      const labelMain = normToken((versionsObj[k].label || "").split("(")[0]);
+      if (nk && norm.includes(nk)) return k;
+      if (nkNoUd && nkNoUd.length >= 4 && norm.includes(nkNoUd)) return k;
+      if (labelMain && labelMain.length >= 4 && norm.includes(labelMain)) return k;
+    }
+    return null;
+  }
+
+  const recommendedKey = detectVersionKeyFromText(recTitleText) || (versionsObj.ud_iq2_m ? "ud_iq2_m" : versionKeys[0] || null);
+  const currentKey =
+    versionKeys.find((k) => /actuel/i.test(versionsObj[k].label || "")) ||
+    (versionsObj.ud_iq3_xxs ? "ud_iq3_xxs" : versionKeys[0] || null);
+
+  // Consistent categorical color palette across the ENTIRE dashboard
+  const PALETTE_POOL = [
+    "#60a5fa", // sky blue
+    "#a78bfa", // violet
+    "#fbbf24", // warm amber
+    "#fb7185", // coral rose
+    "#22d3ee", // cyan
+    "#fb923c", // orange
+    "#e879f9"  // orchid
+  ];
+  const VERSION_COLORS = {};
+  let poolIdx = 0;
+  for (const k of versionKeys) {
+    if (k === recommendedKey) {
+      VERSION_COLORS[k] = "#34d399"; // Mint accent for recommended
+    } else {
+      VERSION_COLORS[k] = PALETTE_POOL[poolIdx % PALETTE_POOL.length];
+      poolIdx++;
+    }
+  }
+  const getVersionColor = (k) => (k && VERSION_COLORS[k]) || "#8b92a2";
+
+  const shortVersionLabel = (k) => {
+    if (!k) return "—";
+    const v = versionsObj[k];
+    if (!v || !v.label) return k;
+    return v.label
+      .replace(/\s*\(version actuelle\)/i, "")
+      .replace(/\s*\+\s*table PLE SignedQ2_0/i, " + PLE SQ2")
+      .trim();
+  };
+
+  /* Labels for suites and stage1 text types */
+  const SUITE_NAMES = {
+    longctx: "Contexte long",
+    mmlu_pro_en: "MMLU-Pro EN",
+    mmlu_prox_fr: "MMLU-ProX FR",
+    aime: "AIME 24+25",
+    humanevalplus: "HumanEval+",
+    ifeval: "IFEval",
+    vision_web: "Vision Web",
+    vision_mmstar: "Vision MMStar"
+  };
+  const getSuiteName = (k) => SUITE_NAMES[k] || k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+
+  const TEXT_TYPE_NAMES = {
+    fr_wiki: "Wiki FR",
+    fr_pro: "Pro FR",
+    code_py: "Python",
+    code_web: "Web",
+    agent: "Agent",
+    long_fr: "Long FR 32K",
+    long_code: "Long Code 32K"
+  };
+  const getTextTypeName = (k) => TEXT_TYPE_NAMES[k] || k.replace(/_/g, " ");
+
+  /* =========================================================
+     3. DATA PROCESSING: STAGE 1, STAGE 2, MAC SPEED
+     ========================================================= */
+  const stage1Raw = Array.isArray(DATA.stage1_kld) ? DATA.stage1_kld : [];
+  const stage2Raw = Array.isArray(DATA.stage2_benchmarks) ? DATA.stage2_benchmarks : [];
+  const macRunsRaw = Array.isArray(DATA.mac_speed_runs) ? DATA.mac_speed_runs : [];
+
+  // Map stage1 entries to version keys (exact match first)
+  function matchStage1ToVersion(name) {
+    if (!name) return null;
+    if (versionsObj[name]) return name;
+    const stripped = name.replace(/_(kv)?q4(_0)?$/i, "");
+    if (versionsObj[stripped]) return stripped;
+    return null;
+  }
+
+  const stage1ByVersion = {};
+  for (const row of stage1Raw) {
+    const vk = matchStage1ToVersion(row.name);
+    if (vk && (!stage1ByVersion[vk] || row.name === vk)) {
+      stage1ByVersion[vk] = row;
+    }
+  }
+
+  // Stage 2: separate main versions vs '@' variants
+  const stage2Main = [];
+  const stage2Variants = [];
+  const stage2ByName = {};
+  for (const item of stage2Raw) {
+    if (!item || !item.name) continue;
+    stage2ByName[item.name] = item;
+    if (item.name.includes("@")) {
+      stage2Variants.push(item);
+    } else {
+      stage2Main.push(item);
+    }
+  }
+
+  // Ordered main suite keys
+  const preferredSuiteOrder = ["longctx", "mmlu_pro_en", "mmlu_prox_fr", "aime", "humanevalplus", "ifeval", "vision_web", "vision_mmstar"];
+  const discoveredSuitesSet = new Set();
+  for (const item of stage2Main) {
+    if (item.suites && typeof item.suites === "object") {
+      Object.keys(item.suites).forEach((s) => discoveredSuitesSet.add(s));
+    }
+  }
+  const allSuites = [
+    ...preferredSuiteOrder.filter((s) => discoveredSuitesSet.has(s)),
+    ...[...discoveredSuitesSet].filter((s) => !preferredSuiteOrder.includes(s))
+  ];
+
+  const getBenchAvg = (entry, suiteList = allSuites) => {
+    if (!entry || !entry.suites) return null;
+    const vals = suiteList.map((s) => entry.suites[s] && entry.suites[s].pct).filter(isNum);
+    return vals.length ? avg(vals) : null;
+  };
+
+  // Mac speed runs: aggregate by (label, ctx)
+  const labelMap = new Map();
+  for (const run of macRunsRaw) {
+    if (!run || !run.label) continue;
+    if (!labelMap.has(run.label)) {
+      labelMap.set(run.label, {
+        label: run.label,
+        description: run.description || run.label,
+        runs: []
+      });
+    }
+    labelMap.get(run.label).runs.push(run);
+  }
+
+  const speedSeries = [];
+  for (const [label, obj] of labelMap.entries()) {
+    const combinedText = `${label} ${obj.description}`;
+    const versionKey = detectVersionKeyFromText(combinedText);
+    const hasMtp = (/\bmtp\b|draft-mtp|_mtp/i.test(combinedText)) && !/\b(sans|no|without)\s*mtp\b/i.test(combinedText);
+    const maxCtx = Math.max(...obj.runs.map((r) => (isNum(r.ctx) ? r.ctx : 0)));
+    const is128k = /128\s*k/i.test(combinedText)
+      ? true
+      : /\b(64|32|16|8)\s*k\b|_64k|_32k/i.test(combinedText)
+        ? false
+        : maxCtx > 65536;
+
+    // Group by ctx
+    const byCtx = new Map();
+    for (const r of obj.runs) {
+      if (!isNum(r.ctx)) continue;
+      if (!byCtx.has(r.ctx)) byCtx.set(r.ctx, []);
+      byCtx.get(r.ctx).push(r);
+    }
+    const points = [...byCtx.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .map(([ctx, reps]) => {
+        const genVals = reps.map((r) => r.gen_tps).filter(isNum);
+        return {
+          ctx,
+          reps: reps.length,
+          gen_tps: avg(genVals),
+          gen_min: genVals.length ? Math.min(...genVals) : null,
+          gen_max: genVals.length ? Math.max(...genVals) : null,
+          prompt_tps: avg(reps.map((r) => r.prompt_tps)),
+          pagein_mb: avg(reps.map((r) => r.pagein_mb)),
+          free_pct_after: avg(reps.map((r) => r.free_pct_after)),
+          seconds: avg(reps.map((r) => r.seconds))
+        };
+      });
+
+    // Extract llama.cpp build number if present for tie-breaking
+    const buildMatch = combinedText.match(/\bb(\d{4,6})\b/i);
+    const buildNum = buildMatch ? Number(buildMatch[1]) : 0;
+
+    speedSeries.push({
+      label,
+      description: obj.description,
+      versionKey,
+      color: getVersionColor(versionKey),
+      hasMtp,
+      is128k,
+      buildNum,
+      points
+    });
+  }
+
+  // Sort speed series nicely: recommended first, then 128K MTP, 128K no-MTP, then non-128K
+  speedSeries.sort((a, b) => {
+    const score = (s) =>
+      (s.versionKey === recommendedKey ? 100 : 0) +
+      (s.is128k ? 20 : 0) +
+      (s.hasMtp ? 10 : 0);
+    return score(b) - score(a);
+  });
+
+  // Helper to pick best matching 128K series for a version & MTP flag
+  function findPrimary128kSeries(vKey, wantMtp) {
+    const cands = speedSeries.filter((s) => s.versionKey === vKey && s.is128k && s.hasMtp === wantMtp);
+    if (!cands.length) return null;
+    // Prefer q4, depth 1 (not depth 2), highest build, most points
+    cands.sort((a, b) => {
+      const rank = (s) => {
+        let r = 0;
+        if (/q4/i.test(s.description + s.label)) r += 10;
+        if (!/(profondeur\s*2|depth\s*2|d2\b)/i.test(s.description + s.label)) r += 5;
+        r += s.points.length * 2;
+        r += s.buildNum / 100000;
+        return r;
+      };
+      return rank(b) - rank(a);
+    });
+    return cands[0];
+  }
+
+  function findPointNearCtx(series, targetCtx, tolerance = 8000) {
+    if (!series || !series.points.length) return null;
+    let best = null;
+    let bestDist = Infinity;
+    for (const p of series.points) {
+      const d = Math.abs(p.ctx - targetCtx);
+      if (d <= tolerance && d < bestDist) {
+        best = p;
+        bestDist = d;
+      }
+    }
+    return best;
+  }
+
+  // Best 128K speed per version (without MTP / with MTP)
+  function getBest128kSpeed(vKey, wantMtp) {
+    const cands = speedSeries.filter((s) => s.versionKey === vKey && s.is128k && s.hasMtp === wantMtp);
+    let best = null;
+    for (const s of cands) {
+      for (const p of s.points) {
+        if (isNum(p.gen_tps) && (!best || p.gen_tps > best.gen_tps)) {
+          best = { gen_tps: p.gen_tps, ctx: p.ctx, label: s.label };
+        }
+      }
+    }
+    return best;
+  }
+
+  /* =========================================================
+     4. COMPUTE HERO KPIs (STRICTLY FROM DATA)
+     ========================================================= */
+  const recSeriesMtp = findPrimary128kSeries(recommendedKey, true) || findPrimary128kSeries(recommendedKey, false);
+  const curSeriesBase = findPrimary128kSeries(currentKey, false);
+
+  const rec48 = findPointNearCtx(recSeriesMtp, 49152, 9000);
+  const cur48 = findPointNearCtx(curSeriesBase, 49152, 9000);
+  const rec98 = findPointNearCtx(recSeriesMtp, 100352, 12000);
+  const cur98 = findPointNearCtx(curSeriesBase, 100352, 12000);
+
+  const gain48Pct = rec48 && cur48 && isNum(rec48.gen_tps) && isNum(cur48.gen_tps) && cur48.gen_tps > 0
+    ? ((rec48.gen_tps - cur48.gen_tps) / cur48.gen_tps) * 100
+    : null;
+  const gain98Pct = rec98 && cur98 && isNum(rec98.gen_tps) && isNum(cur98.gen_tps) && cur98.gen_tps > 0
+    ? ((rec98.gen_tps - cur98.gen_tps) / cur98.gen_tps) * 100
+    : null;
+
+  const recFreeAvg = recSeriesMtp ? avg(recSeriesMtp.points.map((p) => p.free_pct_after)) : null;
+  const curFreeAvg = curSeriesBase ? avg(curSeriesBase.points.map((p) => p.free_pct_after)) : null;
+  const freeDeltaPts = isNum(recFreeAvg) && isNum(curFreeAvg) ? recFreeAvg - curFreeAvg : null;
+
+  const recBenchAvg = getBenchAvg(stage2ByName[recommendedKey]);
+  const curBenchAvg = getBenchAvg(stage2ByName[currentKey]);
+  const benchDelta = isNum(recBenchAvg) && isNum(curBenchAvg) ? recBenchAvg - curBenchAvg : null;
+
+  /* =========================================================
+     5. BUILD PAGE SKELETON
+     ========================================================= */
+  if (DATA.title) {
+    document.title = DATA.title;
+    const shortBrand = DATA.title.split("—")[0].trim();
+    if (shortBrand) document.getElementById("nav-brand").textContent = shortBrand;
+  }
+
+  const ctxObj = DATA.context && typeof DATA.context === "object" ? DATA.context : {};
+  const conclusions = DATA.conclusions && typeof DATA.conclusions === "object" ? DATA.conclusions : {};
+
+  app.innerHTML = `
+    <!-- 1. HERO -->
+    <section id="hero">
+      <h1 class="hero-title">${esc(DATA.title || "Benchmark Qwen4-35B-A3B")}</h1>
+      <div class="context-strip">
+        <div class="context-pill">
+          ${ICONS.laptop}
+          <div><strong>MacBook :</strong>${esc(ctxObj.mac || "—")}</div>
+        </div>
+        <div class="context-pill">
+          ${ICONS.cpu}
+          <div><strong>Bench GPU :</strong>${esc(ctxObj.gpu || "—")}</div>
+        </div>
+      </div>
+
+      <div class="rec-banner">
+        <div class="rec-badge">
+          ${ICONS.bolt}
+          <span>Configuration recommandée</span>
+        </div>
+        <h2 class="rec-title">${esc(recObj.title || "Configuration optimale")}</h2>
+
+        <div class="kpi-grid" id="hero-kpis"></div>
+
+        <div class="rec-body">
+          <div>
+            <ul class="rec-points" id="rec-points"></ul>
+            <div id="rec-caveats-wrap"></div>
+          </div>
+          <div class="journey-box">
+            <div class="journey-head">
+              <div>
+                <div class="card-label">Le chemin parcouru</div>
+                <div class="card-title" style="margin-top:3px;">Évolution de la vitesse en contexte long</div>
+              </div>
+              <span id="journey-total-badge" class="kpi-delta" style="display:none;"></span>
+            </div>
+            <div id="journey-chart"></div>
+            <p class="journey-note">${esc(conclusions.journey_note || "")}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. COMPARATEUR DES 5 VERSIONS -->
+    <section id="comparateur">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">01</span> Comparateur des finalistes</div>
+          <h2>Les ${versionKeys.length} versions face à face</h2>
+          <p class="sec-sub">Empreinte mémoire, fidélité contre la référence (KLD), score moyen sur les suites d'intelligence et vitesse de génération en 128K sur le Mac.</p>
+        </div>
+      </div>
+      <div class="versions-grid" id="versions-cards"></div>
+      <div class="card">
+        <div class="sec-head" style="margin-bottom:12px;">
+          <div>
+            <div class="card-label">Compromis taille / intelligence / fidélité</div>
+            <div class="card-title" style="margin-top:3px;">Taille du cœur (Go) vs Score moyen des benchmarks (%)</div>
+          </div>
+          <div class="legend-row" id="bubble-legend"></div>
+        </div>
+        <div id="bubble-chart"></div>
+      </div>
+    </section>
+
+    <!-- 3. INTELLIGENCE -->
+    <section id="intelligence">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">02</span> Intelligence — Étage 2</div>
+          <h2>Benchmarks réels avec réflexion</h2>
+          <p class="sec-sub">Toutes les suites partagent la même échelle horizontale pour comparer visuellement les scores et leurs intervalles de confiance à 95\u202f% (Wilson).</p>
+        </div>
+        <div class="legend-row" id="intel-legend"></div>
+      </div>
+      <div class="multiples-grid" id="small-multiples"></div>
+      <div class="table-wrap" id="intel-table-wrap"></div>
+      <div class="info-box">
+        <div>
+          <h4>Ce que mesure chaque suite</h4>
+          <p>${esc(ctxObj.stage2 || "—")}</p>
+        </div>
+        <div>
+          <h4>Pourquoi des écarts proches ne sont pas significatifs</h4>
+          <p>Les barres d'erreur représentent l'intervalle de confiance de Wilson à 95\u202f%. Lorsque deux intervalles se chevauchent largement (par exemple ±4 à ±6 points sur 280 questions, ou ±10 points sur 60 questions), la différence observée relève du bruit d'échantillonnage plutôt que d'un réel écart d'intelligence.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RÉGLAGES DE RÉFLEXION -->
+    <section id="reflexion">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">03</span> Réglages de réflexion</div>
+          <h2>Coût en tokens vs précision</h2>
+          <p class="sec-sub">${esc(ctxObj.variants || "Comparaison des variantes d'effort de réflexion et de température sur les suites communes.")}</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-label">Compromis efficacité / qualité</div>
+          <div class="card-title" style="margin:3px 0 12px;">Tokens générés moyens vs Score moyen (suites communes)</div>
+          <div id="variants-scatter"></div>
+        </div>
+        <div class="table-wrap" id="variants-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 5. FIDÉLITÉ (ÉTAGE 1) -->
+    <section id="fidelite">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">04</span> Fidélité — Étage 1</div>
+          <h2>Divergence KL par type de texte</h2>
+          <p class="sec-sub">${esc(ctxObj.stage1 || "Divergence KL moyenne contre la référence Q8_0 + table PLE BF16 (plus bas = plus fidèle).")}</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <div class="hm-legend" id="hm-legend"></div>
+          <div class="controls" id="hm-filter">
+            <button class="btn-seg active" data-hm="all">Toutes</button>
+            <button class="btn-seg" data-hm="finalists">Finalistes (${versionKeys.length})</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="heatmap-wrap" id="heatmap-container"></div>
+      </div>
+    </section>
+
+    <!-- 6. VITESSE SUR LE MAC -->
+    <section id="vitesse">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">05</span> Vitesse sur le MacBook</div>
+          <h2>Débit de génération & lectures SSD selon le contexte</h2>
+          <p class="sec-sub">Trait épais = MTP activé · Trait fin = sans MTP · Pointillés atténués = configurations hors 128K. Survolez un point pour le détail complet.</p>
+        </div>
+        <div class="controls" id="speed-filters">
+          <button class="btn-seg" data-filter="128k">128K uniquement</button>
+          <button class="btn-seg" data-filter="mtp">Avec MTP</button>
+          <button class="btn-seg active accent" data-filter="all">Tout</button>
+        </div>
+      </div>
+
+      <div class="grid-speed">
+        <div class="card">
+          <div class="card-label">Génération (tok/s)</div>
+          <div class="card-title" style="margin:3px 0 10px;">Vitesse moyenne sur 256 tokens générés selon la longueur du prompt</div>
+          <div id="speed-line-chart"></div>
+          <div class="speed-legend" id="speed-legend"></div>
+        </div>
+        <div class="card">
+          <div class="card-label">Entrées / sorties disque</div>
+          <div class="card-title" style="margin:3px 0 10px;">Mo lus sur le SSD (table PLE + swap) selon ctx</div>
+          <div id="ssd-line-chart"></div>
+        </div>
+      </div>
+
+      <details class="speed-details">
+        <summary>
+          <span>Tableau détaillé des mesures Mac (<span id="speed-rows-count">0</span> points agrégés)</span>
+          ${ICONS.chevron}
+        </summary>
+        <div class="table-wrap" id="speed-table-wrap"></div>
+      </details>
+    </section>
+
+    <!-- 7. ENSEIGNEMENTS -->
+    <section id="enseignements">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker"><span class="sec-num">06</span> Enseignements clés</div>
+          <h2>Ce qu'il faut retenir</h2>
+        </div>
+      </div>
+      <div class="findings-grid" id="findings-grid"></div>
+    </section>
+
+    <!-- 8. MÉTHODE -->
+    <footer class="method-footer" id="methode">
+      <div class="sec-kicker"><span class="sec-num">07</span> Méthode & protocole</div>
+      <div class="method-grid" id="method-grid"></div>
+    </footer>
+  `;
+
+  /* =========================================================
+     6. RENDER SECTION 1: HERO KPIs, POINTS & JOURNEY
+     ========================================================= */
+  function renderHero() {
+    const kpiContainer = document.getElementById("hero-kpis");
+    const kpis = [
+      {
+        label: `Vitesse à ${rec48 ? fmtCtx(rec48.ctx) : "48K"} (${recSeriesMtp && recSeriesMtp.hasMtp ? "avec MTP" : "recommandée"})`,
+        val: rec48 && isNum(rec48.gen_tps) ? fmtNum(rec48.gen_tps, 1) : "—",
+        unit: "tok/s",
+        delta: isNum(gain48Pct) ? fmtSigned(gain48Pct, 0, "\u202f%") : null,
+        sub: cur48 && isNum(cur48.gen_tps)
+          ? `vs ${fmtNum(cur48.gen_tps, 1)} tok/s (${shortVersionLabel(currentKey)})`
+          : "Contexte intermédiaire"
+      },
+      {
+        label: `Vitesse à ${rec98 ? fmtCtx(rec98.ctx) : "98K"} (${recSeriesMtp && recSeriesMtp.hasMtp ? "avec MTP" : "recommandée"})`,
+        val: rec98 && isNum(rec98.gen_tps) ? fmtNum(rec98.gen_tps, 1) : "—",
+        unit: "tok/s",
+        delta: isNum(gain98Pct) ? fmtSigned(gain98Pct, 0, "\u202f%") : null,
+        sub: cur98 && isNum(cur98.gen_tps)
+          ? `vs ${fmtNum(cur98.gen_tps, 1)} tok/s (${shortVersionLabel(currentKey)})`
+          : "Contexte très long"
+      },
+      {
+        label: "RAM libre moyenne (128K)",
+        val: isNum(recFreeAvg) ? fmtNum(recFreeAvg, 1) : "—",
+        unit: "%",
+        delta: isNum(freeDeltaPts) ? fmtSigned(freeDeltaPts, 1, " pt") : null,
+        sub: isNum(curFreeAvg)
+          ? `vs ${fmtNum(curFreeAvg, 1)}\u202f% pour la version actuelle`
+          : "Marge mémoire unifiée"
+      },
+      {
+        label: "Moyenne benchmarks",
+        val: isNum(recBenchAvg) ? fmtNum(recBenchAvg, 1) : "—",
+        unit: "%",
+        delta: isNum(benchDelta) ? fmtSigned(benchDelta, 1, " pt") : null,
+        deltaNeutral: true,
+        sub: isNum(curBenchAvg)
+          ? `vs ${fmtNum(curBenchAvg, 1)}\u202f% (écarts dans les IC 95\u202f%)`
+          : `Sur ${allSuites.length} suites`
+      }
+    ];
+
+    kpiContainer.innerHTML = kpis.map((k) => `
+      <div class="kpi-card">
+        <div class="kpi-label">${esc(k.label)}</div>
+        <div class="kpi-val-row">
+          <span class="kpi-val tabular">${esc(k.val)}</span>
+          <span class="kpi-unit">${esc(k.unit)}</span>
+          ${k.delta ? `<span class="kpi-delta tabular ${k.deltaNeutral ? "neutral" : ""}">${esc(k.delta)}</span>` : ""}
+        </div>
+        <div class="kpi-sub">${esc(k.sub)}</div>
+      </div>
+    `).join("");
+
+    // Points & Caveats
+    const pointsEl = document.getElementById("rec-points");
+    const points = Array.isArray(recObj.points) ? recObj.points : [];
+    pointsEl.innerHTML = points.length
+      ? points.map((p) => `<li><span class="ico">${ICONS.check}</span><span>${esc(p)}</span></li>`).join("")
+      : `<li><span class="ico">${ICONS.check}</span><span>—</span></li>`;
+
+    const caveatsWrap = document.getElementById("rec-caveats-wrap");
+    const caveats = Array.isArray(recObj.caveats) ? recObj.caveats : [];
+    if (caveats.length) {
+      caveatsWrap.innerHTML = `
+        <div class="rec-caveats">
+          ${caveats.map((c) => `<div class="rec-caveat-item">${ICONS.alert}<span><strong>Réserve :</strong> ${esc(c)}</span></div>`).join("")}
+        </div>`;
+    }
+
+    // Journey Chart (SVG horizontal bars with progression connectors)
+    const journeyWrap = document.getElementById("journey-chart");
+    const journey = Array.isArray(conclusions.journey) ? conclusions.journey : [];
+    if (!journey.length) {
+      journeyWrap.innerHTML = `<div style="color:var(--text-3);font-size:12.5px;">—</div>`;
+      return;
+    }
+
+    const firstTps = journey[0] && isNum(journey[0].tps) ? journey[0].tps : null;
+    const lastTps = journey[journey.length - 1] && isNum(journey[journey.length - 1].tps) ? journey[journey.length - 1].tps : null;
+    if (isNum(firstTps) && isNum(lastTps) && firstTps > 0) {
+      const totalGain = ((lastTps - firstTps) / firstTps) * 100;
+      const badge = document.getElementById("journey-total-badge");
+      badge.textContent = `${fmtSigned(totalGain, 0, "\u202f%")} au total`;
+      badge.style.display = "inline-flex";
+    }
+
+    const maxTps = Math.max(...journey.map((j) => (isNum(j.tps) ? j.tps : 0)), 1) * 1.15;
+    const W = 460;
+    const rowH = 44;
+    const padT = 8;
+    const padB = 6;
+    const H = padT + journey.length * rowH + padB;
+    const barX = 4;
+    const barMaxW = W - 122;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+    const defs = svgEl("defs");
+    const grad = svgEl("linearGradient", { id: "journeyGrad", x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
+    grad.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#10b981", "stop-opacity": "0.55" }));
+    grad.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#34d399", "stop-opacity": "1" }));
+    defs.appendChild(grad);
+    svg.appendChild(defs);
+
+    journey.forEach((item, idx) => {
+      const y = padT + idx * rowH;
+      const isLast = idx === journey.length - 1;
+      const tps = isNum(item.tps) ? item.tps : 0;
+      const bw = Math.max(8, (tps / maxTps) * barMaxW);
+
+      // Step label above bar
+      svg.appendChild(svgEl("text", {
+        x: barX,
+        y: y + 12,
+        fill: isLast ? "#ffffff" : "#b5bcc8",
+        "font-size": "11.5",
+        "font-weight": isLast ? "600" : "500"
+      }, `${idx + 1}. ${item.step || "—"}`));
+
+      // Track
+      svg.appendChild(svgEl("rect", {
+        x: barX,
+        y: y + 18,
+        width: barMaxW,
+        height: 11,
+        rx: 5.5,
+        fill: "rgba(255,255,255,0.05)"
+      }));
+
+      // Fill bar
+      const bar = svgEl("rect", {
+        x: barX,
+        y: y + 18,
+        width: bw,
+        height: 11,
+        rx: 5.5,
+        fill: isLast ? "url(#journeyGrad)" : `rgba(148, 163, 184, ${0.28 + idx * 0.14})`
+      });
+      svg.appendChild(bar);
+
+      // Value text
+      const prevTps = idx > 0 && isNum(journey[idx - 1].tps) ? journey[idx - 1].tps : null;
+      const stepDelta = isNum(prevTps) && prevTps > 0 ? ((tps - prevTps) / prevTps) * 100 : null;
+
+      svg.appendChild(svgEl("text", {
+        x: barX + barMaxW + 10,
+        y: y + 27,
+        fill: isLast ? "#34d399" : "#e5e7eb",
+        "font-size": "12.5",
+        "font-weight": isLast ? "700" : "600",
+        "font-family": "var(--font-mono)"
+      }, `${fmtNum(tps, 1)} t/s`));
+
+      if (isNum(stepDelta)) {
+        svg.appendChild(svgEl("text", {
+          x: W - 2,
+          y: y + 12,
+          "text-anchor": "end",
+          fill: isLast ? "#34d399" : "#6b7280",
+          "font-size": "10.5",
+          "font-family": "var(--font-mono)"
+        }, fmtSigned(stepDelta, 0, "%")));
+      }
+
+      // Hover hit target
+      const hit = svgEl("rect", { x: 0, y, width: W, height: rowH, fill: "transparent", style: "cursor:default;" });
+      bindTooltip(hit, () => `
+        <div class="tt-title">${esc(item.step || "Étape")}</div>
+        <div class="tt-rows">
+          <div class="tt-row"><span class="tt-k">Débit mesuré</span><span class="tt-v">${fmtNum(item.tps, 1)} tok/s</span></div>
+          ${isNum(firstTps) && idx > 0 ? `<div class="tt-row"><span class="tt-k">Gain vs départ</span><span class="tt-v">${fmtSigned(((tps - firstTps) / firstTps) * 100, 1, " %")}</span></div>` : ""}
+        </div>`);
+      svg.appendChild(hit);
+    });
+
+    journeyWrap.appendChild(svg);
+  }
+
+  /* =========================================================
+     7. RENDER SECTION 2: COMPARATOR CARDS + BUBBLE CHART
+     ========================================================= */
+  function renderComparator() {
+    const cardsEl = document.getElementById("versions-cards");
+
+    // Precompute metrics per version
+    const verStats = versionKeys.map((k) => {
+      const v = versionsObj[k] || {};
+      const st1 = stage1ByVersion[k];
+      const st2 = stage2ByName[k];
+      const kldAvg = st1 && isNum(st1.kld_mean_avg) ? st1.kld_mean_avg : null;
+      const top1Avg = st1 && isNum(st1.same_top1_avg_pct) ? st1.same_top1_avg_pct : null;
+      const benchAvg = getBenchAvg(st2);
+      const speedNoMtp = getBest128kSpeed(k, false);
+      const speedMtp = getBest128kSpeed(k, true);
+      return {
+        key: k,
+        label: v.label || k,
+        shortLabel: shortVersionLabel(k),
+        color: getVersionColor(k),
+        trunk_gb: isNum(v.trunk_gb) ? v.trunk_gb : null,
+        table_gb: isNum(v.table_gb) ? v.table_gb : null,
+        repo: v.repo || "",
+        kldAvg,
+        top1Avg,
+        benchAvg,
+        speedNoMtp,
+        speedMtp
+      };
+    });
+
+    const minTrunk = Math.min(...verStats.map((s) => s.trunk_gb).filter(isNum));
+    const minTable = Math.min(...verStats.map((s) => s.table_gb).filter(isNum));
+    const minKld = Math.min(...verStats.map((s) => s.kldAvg).filter(isNum));
+    const maxBench = Math.max(...verStats.map((s) => s.benchAvg).filter(isNum));
+    const maxNoMtp = Math.max(...verStats.map((s) => s.speedNoMtp && s.speedNoMtp.gen_tps).filter(isNum));
+    const maxMtp = Math.max(...verStats.map((s) => s.speedMtp && s.speedMtp.gen_tps).filter(isNum));
+
+    cardsEl.innerHTML = verStats.map((s) => {
+      const isRec = s.key === recommendedKey;
+      const isCur = s.key === currentKey;
+      const bestTrunk = isNum(s.trunk_gb) && s.trunk_gb === minTrunk;
+      const bestTable = isNum(s.table_gb) && s.table_gb === minTable && new Set(verStats.map((x) => x.table_gb).filter(isNum)).size > 1;
+      const bestKld = isNum(s.kldAvg) && s.kldAvg === minKld;
+      const bestBench = isNum(s.benchAvg) && Math.abs(s.benchAvg - maxBench) < 1e-9;
+      const bestNoMtp = s.speedNoMtp && isNum(s.speedNoMtp.gen_tps) && s.speedNoMtp.gen_tps === maxNoMtp;
+      const bestMtp = s.speedMtp && isNum(s.speedMtp.gen_tps) && s.speedMtp.gen_tps === maxMtp;
+
+      return `
+        <article class="ver-card ${isRec ? "is-rec" : ""}">
+          <div class="ver-accent-bar" style="background:${s.color};"></div>
+          <div class="ver-head">
+            <div class="ver-name-row">
+              <span class="ver-dot" style="background:${s.color};"></span>
+              <div class="ver-name">${esc(s.shortLabel)}</div>
+            </div>
+            <div class="ver-tags">
+              ${isRec ? `<span class="tag rec">Recommandée</span>` : ""}
+              ${isCur ? `<span class="tag cur">Actuelle</span>` : ""}
+              ${bestKld ? `<span class="tag best">Meilleure fidélité</span>` : ""}
+              ${bestBench ? `<span class="tag best">Meilleur bench</span>` : ""}
+            </div>
+          </div>
+
+          <div class="ver-metrics tabular">
+            <div class="ver-metric">
+              <span class="ver-m-label">Taille du cœur</span>
+              <span class="ver-m-val">${isNum(s.trunk_gb) ? `${fmtNum(s.trunk_gb, 1)} Go` : "—"}${bestTrunk ? `<span class="ver-best-pill">Min</span>` : ""}</span>
+            </div>
+            <div class="ver-metric">
+              <span class="ver-m-label">Table PLE</span>
+              <span class="ver-m-val">${isNum(s.table_gb) ? `${fmtNum(s.table_gb, 1)} Go` : "—"}${bestTable ? `<span class="ver-best-pill">Min</span>` : ""}</span>
+            </div>
+            <div class="ver-metric">
+              <span class="ver-m-label">KLD moyen <span style="font-size:10px;opacity:.75;">(plus bas = mieux)</span></span>
+              <span class="ver-m-val">${isNum(s.kldAvg) ? fmtNum(s.kldAvg, 4) : "—"}${bestKld ? `<span class="ver-best-pill">Meilleur</span>` : ""}</span>
+            </div>
+            <div class="ver-metric">
+              <span class="ver-m-label">Moy. benchmarks</span>
+              <span class="ver-m-val">${isNum(s.benchAvg) ? fmtPct(s.benchAvg, 1) : "—"}${bestBench ? `<span class="ver-best-pill">Meilleur</span>` : ""}</span>
+            </div>
+            <div class="ver-metric">
+              <span class="ver-m-label">Mac 128K sans MTP</span>
+              <span class="ver-m-val">
+                ${s.speedNoMtp ? `${fmtNum(s.speedNoMtp.gen_tps, 1)} t/s` : "—"}${bestNoMtp ? `<span class="ver-best-pill">Top</span>` : ""}
+                ${s.speedNoMtp ? `<span class="ver-m-sub">à ${fmtCtx(s.speedNoMtp.ctx)}</span>` : ""}
+              </span>
+            </div>
+            <div class="ver-metric">
+              <span class="ver-m-label">Mac 128K avec MTP</span>
+              <span class="ver-m-val">
+                ${s.speedMtp ? `${fmtNum(s.speedMtp.gen_tps, 1)} t/s` : "—"}${bestMtp ? `<span class="ver-best-pill">Top</span>` : ""}
+                ${s.speedMtp ? `<span class="ver-m-sub">à ${fmtCtx(s.speedMtp.ctx)}</span>` : `<span class="ver-m-sub">non mesuré / plantage</span>`}
+              </span>
+            </div>
+          </div>
+
+          <div class="ver-repo" title="${esc(s.repo)}">${esc(s.repo || "—")}</div>
+        </article>`;
+    }).join("");
+
+    // SVG Bubble Chart: X = trunk_gb, Y = benchAvg, radius/opacity = KLD
+    const bubbleWrap = document.getElementById("bubble-chart");
+    const bubbleLegend = document.getElementById("bubble-legend");
+    const pts = verStats.filter((s) => isNum(s.trunk_gb) && isNum(s.benchAvg));
+
+    bubbleLegend.innerHTML = `
+      <span class="legend-item">
+        <svg width="28" height="14" viewBox="0 0 28 14"><circle cx="6" cy="7" r="4" fill="rgba(255,255,255,0.22)" stroke="#9ca3af"/><circle cx="20" cy="7" r="6.5" fill="rgba(255,255,255,0.22)" stroke="#9ca3af"/></svg>
+        <span>Rayon = KLD moyen (plus petit = plus fidèle)</span>
+      </span>
+      <span class="legend-item">
+        <span style="display:inline-block;width:12px;height:12px;border-radius:50%;border:1.5px dashed var(--accent);"></span>
+        <span>Repère recommandée</span>
+      </span>`;
+
+    if (!pts.length) {
+      bubbleWrap.innerHTML = `<div style="color:var(--text-3);padding:20px 0;">Données insuffisantes pour le graphique à bulles.</div>`;
+      return;
+    }
+
+    const W = 960, H = 330;
+    const m = { t: 28, r: 44, b: 48, l: 64 };
+    const pw = W - m.l - m.r;
+    const ph = H - m.t - m.b;
+
+    const xVals = pts.map((p) => p.trunk_gb);
+    const yVals = pts.map((p) => p.benchAvg);
+    const kldVals = pts.map((p) => p.kldAvg).filter(isNum);
+
+    const xMin = Math.floor((Math.min(...xVals) - 0.5) * 2) / 2;
+    const xMax = Math.ceil((Math.max(...xVals) + 0.5) * 2) / 2;
+    const ySpan = Math.max(Math.max(...yVals) - Math.min(...yVals), 2);
+    const yMin = Math.floor(Math.min(...yVals) - Math.max(1.2, ySpan * 0.45));
+    const yMax = Math.min(100, Math.ceil(Math.max(...yVals) + Math.max(1.2, ySpan * 0.45)));
+
+    const kldMin = kldVals.length ? Math.min(...kldVals) : 0.05;
+    const kldMax = kldVals.length ? Math.max(...kldVals) : 0.2;
+
+    const sx = (v) => m.l + ((v - xMin) / Math.max(xMax - xMin, 0.1)) * pw;
+    const sy = (v) => m.t + ph - ((v - yMin) / Math.max(yMax - yMin, 0.1)) * ph;
+    const sr = (kld) => {
+      if (!isNum(kld)) return 14;
+      const t = kldMax > kldMin ? (kld - kldMin) / (kldMax - kldMin) : 0.5;
+      return 11 + t * 18; // 11px (best fidelity) to 29px (higher KLD)
+    };
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+
+    // Subtle "plus léger & meilleur" zone indicator (top-left)
+    svg.appendChild(svgEl("text", {
+      x: m.l + 10,
+      y: m.t + 16,
+      fill: "rgba(52, 211, 153, 0.55)",
+      "font-size": "10.5",
+      "font-weight": "600",
+      "letter-spacing": "0.06em"
+    }, "↖ PLUS LÉGER & SCORE ÉLEVÉ"));
+
+    // Grid Y
+    const yStep = yMax - yMin <= 6 ? 1 : 2;
+    for (let y = Math.ceil(yMin); y <= yMax; y += yStep) {
+      const py = sy(y);
+      svg.appendChild(svgEl("line", { x1: m.l, x2: m.l + pw, y1: py, y2: py, class: "svg-grid" }));
+      svg.appendChild(svgEl("text", { x: m.l - 10, y: py + 4, "text-anchor": "end", class: "svg-axis-text" }, `${y}%`));
+    }
+
+    // Grid X
+    for (let x = Math.ceil(xMin * 2) / 2; x <= xMax + 0.01; x += 0.5) {
+      const px = sx(x);
+      svg.appendChild(svgEl("line", { x1: px, x2: px, y1: m.t, y2: m.t + ph, class: "svg-grid" }));
+      svg.appendChild(svgEl("text", { x: px, y: m.t + ph + 20, "text-anchor": "middle", class: "svg-axis-text" }, `${fmtNum(x, 1)} Go`));
+    }
+
+    // Axes titles
+    svg.appendChild(svgEl("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", class: "svg-axis-text" }, "Taille du cœur (Go)"));
+    svg.appendChild(svgEl("text", {
+      x: 16,
+      y: m.t + ph / 2,
+      "text-anchor": "middle",
+      class: "svg-axis-text",
+      transform: `rotate(-90 16 ${m.t + ph / 2})`
+    }, "Moyenne benchmarks (%)"));
+
+    // Crosshair for recommended version
+    const recPt = pts.find((p) => p.key === recommendedKey);
+    if (recPt) {
+      const rx = sx(recPt.trunk_gb);
+      const ry = sy(recPt.benchAvg);
+      svg.appendChild(svgEl("line", {
+        x1: rx, x2: rx, y1: m.t, y2: m.t + ph,
+        stroke: "rgba(52, 211, 153, 0.25)", "stroke-dasharray": "4 4"
+      }));
+      svg.appendChild(svgEl("line", {
+        x1: m.l, x2: m.l + pw, y1: ry, y2: ry,
+        stroke: "rgba(52, 211, 153, 0.25)", "stroke-dasharray": "4 4"
+      }));
+    }
+
+    // Compute label placements with overlap avoidance
+    const placedBoxes = [];
+    const sortedForDraw = [...pts].sort((a, b) => (sr(b.kldAvg) - sr(a.kldAvg)));
+
+    sortedForDraw.forEach((p) => {
+      const cx = sx(p.trunk_gb);
+      const cy = sy(p.benchAvg);
+      const r = sr(p.kldAvg);
+      const isRec = p.key === recommendedKey;
+      const kldNorm = isNum(p.kldAvg) && kldMax > kldMin ? (p.kldAvg - kldMin) / (kldMax - kldMin) : 0.4;
+      const fillOpacity = 0.22 + (1 - kldNorm) * 0.22; // richer tint for better fidelity
+
+      const g = svgEl("g", { style: "cursor:pointer;" });
+
+      if (isRec) {
+        g.appendChild(svgEl("circle", {
+          cx, cy, r: r + 8,
+          fill: "none",
+          stroke: "#34d399",
+          "stroke-width": 1.5,
+          "stroke-dasharray": "4 3",
+          opacity: 0.85
+        }));
+      }
+
+      g.appendChild(svgEl("circle", {
+        cx, cy, r,
+        fill: p.color,
+        "fill-opacity": fillOpacity.toFixed(2),
+        stroke: p.color,
+        "stroke-width": isRec ? 2.4 : 1.8
+      }));
+
+      // Center pin
+      g.appendChild(svgEl("circle", { cx, cy, r: 3, fill: p.color }));
+
+      // Pick non-overlapping label candidate
+      const cands = [
+        { dx: r + 10, dy: -4, anchor: "start" },
+        { dx: r + 10, dy: 14, anchor: "start" },
+        { dx: -(r + 10), dy: -4, anchor: "end" },
+        { dx: 0, dy: -(r + 12), anchor: "middle" },
+        { dx: 0, dy: r + 18, anchor: "middle" }
+      ];
+      let chosen = cands[0];
+      const estW = p.shortLabel.length * 6.8 + 12;
+      for (const c of cands) {
+        const lx = cx + c.dx;
+        const ly = cy + c.dy;
+        const bx1 = c.anchor === "start" ? lx : c.anchor === "end" ? lx - estW : lx - estW / 2;
+        const bx2 = bx1 + estW;
+        const by1 = ly - 12;
+        const by2 = ly + 14;
+        if (bx1 < m.l || bx2 > W - 10 || by1 < m.t || by2 > m.t + ph) continue;
+        const collides = placedBoxes.some((b) => !(bx2 < b.x1 || bx1 > b.x2 || by2 < b.y1 || by1 > b.y2));
+        if (!collides) {
+          chosen = c;
+          placedBoxes.push({ x1: bx1, x2: bx2, y1: by1, y2: by2 });
+          break;
+        }
+      }
+
+      const lx = cx + chosen.dx;
+      const ly = cy + chosen.dy;
+      g.appendChild(svgEl("text", {
+        x: lx,
+        y: ly,
+        "text-anchor": chosen.anchor,
+        fill: isRec ? "#ffffff" : "#e5e7eb",
+        "font-size": "12",
+        "font-weight": isRec ? "700" : "600"
+      }, p.shortLabel + (isRec ? " ★" : "")));
+
+      g.appendChild(svgEl("text", {
+        x: lx,
+        y: ly + 13,
+        "text-anchor": chosen.anchor,
+        fill: "#8b92a2",
+        "font-size": "10.5",
+        "font-family": "var(--font-mono)"
+      }, `${fmtPct(p.benchAvg, 1)} · KLD ${isNum(p.kldAvg) ? fmtNum(p.kldAvg, 3) : "—"}`));
+
+      bindTooltip(g, () => `
+        <div class="tt-title"><span class="ver-dot" style="background:${p.color};"></span>${esc(p.label)}</div>
+        <div class="tt-rows">
+          <div class="tt-row"><span class="tt-k">Taille du cœur</span><span class="tt-v">${fmtNum(p.trunk_gb, 1)} Go</span></div>
+          <div class="tt-row"><span class="tt-k">Table PLE</span><span class="tt-v">${fmtNum(p.table_gb, 1)} Go</span></div>
+          <div class="tt-row"><span class="tt-k">Moy. benchmarks</span><span class="tt-v">${fmtPct(p.benchAvg, 2)}</span></div>
+          <div class="tt-row"><span class="tt-k">KLD moyen</span><span class="tt-v">${isNum(p.kldAvg) ? fmtNum(p.kldAvg, 4) : "—"}</span></div>
+          ${isNum(p.top1Avg) ? `<div class="tt-row"><span class="tt-k">Accord Top-1</span><span class="tt-v">${fmtPct(p.top1Avg, 2)}</span></div>` : ""}
+        </div>`);
+
+      svg.appendChild(g);
+    });
+
+    bubbleWrap.appendChild(svg);
+  }
+
+  /* =========================================================
+     8. RENDER SECTION 3: INTELLIGENCE (SMALL MULTIPLES + TABLE)
+     ========================================================= */
+  function renderIntelligence() {
+    const legendEl = document.getElementById("intel-legend");
+    const multEl = document.getElementById("small-multiples");
+    const tableWrap = document.getElementById("intel-table-wrap");
+
+    // Version order for small multiples: recommended first, then current, then rest
+    const orderedKeys = [...versionKeys].sort((a, b) => {
+      if (a === recommendedKey) return -1;
+      if (b === recommendedKey) return 1;
+      if (a === currentKey) return -1;
+      if (b === currentKey) return 1;
+      return 0;
+    });
+
+    legendEl.innerHTML = orderedKeys.map((k) => `
+      <span class="legend-item">
+        <span class="legend-swatch" style="background:${getVersionColor(k)};"></span>
+        <span>${esc(shortVersionLabel(k))}</span>
+      </span>`).join("");
+
+    // Shared X domain across ALL small multiples
+    let globalMin = 100;
+    for (const k of orderedKeys) {
+      const entry = stage2ByName[k];
+      if (!entry || !entry.suites) continue;
+      for (const s of allSuites) {
+        const d = entry.suites[s];
+        if (!d) continue;
+        if (isNum(d.pct)) globalMin = Math.min(globalMin, d.pct);
+        if (Array.isArray(d.ci95) && isNum(d.ci95[0])) globalMin = Math.min(globalMin, d.ci95[0]);
+      }
+    }
+    const xMin = Math.max(0, Math.floor((globalMin - 3) / 10) * 10);
+    const xMax = 100;
+
+    multEl.innerHTML = "";
+    for (const suite of allSuites) {
+      const card = document.createElement("div");
+      card.className = "mult-card";
+
+      // Find sample size n
+      let sampleN = null;
+      for (const k of orderedKeys) {
+        const d = stage2ByName[k] && stage2ByName[k].suites && stage2ByName[k].suites[suite];
+        if (d && isNum(d.n)) { sampleN = d.n; break; }
+      }
+
+      card.innerHTML = `
+        <div class="mult-head">
+          <span class="mult-title">${esc(getSuiteName(suite))}</span>
+          <span class="mult-n">${isNum(sampleN) ? `n=${sampleN}` : ""}</span>
+        </div>`;
+
+      const W = 285, rowH = 24, padT = 4, padB = 20, padL = 78, padR = 40;
+      const H = padT + orderedKeys.length * rowH + padB;
+      const pw = W - padL - padR;
+      const sx = (v) => padL + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / Math.max(xMax - xMin, 1)) * pw;
+
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+
+      // Vertical gridlines
+      const tickStep = xMax - xMin <= 40 ? 10 : 20;
+      for (let t = xMin; t <= xMax; t += tickStep) {
+        const x = sx(t);
+        svg.appendChild(svgEl("line", { x1: x, x2: x, y1: padT, y2: padT + orderedKeys.length * rowH, class: "svg-grid" }));
+        svg.appendChild(svgEl("text", { x, y: H - 4, "text-anchor": "middle", fill: "#5a6270", "font-size": "9.5", "font-family": "var(--font-mono)" }, `${t}`));
+      }
+
+      // Best pct in this suite
+      const suitePcts = orderedKeys.map((k) => {
+        const d = stage2ByName[k] && stage2ByName[k].suites && stage2ByName[k].suites[suite];
+        return d && isNum(d.pct) ? d.pct : null;
+      }).filter(isNum);
+      const bestPct = suitePcts.length ? Math.max(...suitePcts) : null;
+
+      orderedKeys.forEach((k, idx) => {
+        const y = padT + idx * rowH;
+        const d = stage2ByName[k] && stage2ByName[k].suites && stage2ByName[k].suites[suite];
+        const col = getVersionColor(k);
+        const pct = d && isNum(d.pct) ? d.pct : null;
+        const ci = d && Array.isArray(d.ci95) && isNum(d.ci95[0]) && isNum(d.ci95[1]) ? d.ci95 : null;
+        const isBest = isNum(pct) && isNum(bestPct) && Math.abs(pct - bestPct) < 1e-9;
+
+        const g = svgEl("g", { style: "cursor:default;" });
+        // Invisible hover background
+        g.appendChild(svgEl("rect", { x: 0, y: y, width: W, height: rowH, fill: "transparent" }));
+
+        // Short name
+        const compactName = shortVersionLabel(k).replace(/^UD-/, "");
+        g.appendChild(svgEl("text", {
+          x: padL - 6,
+          y: y + 15,
+          "text-anchor": "end",
+          fill: k === recommendedKey ? "#ffffff" : "#9ca3af",
+          "font-size": "10",
+          "font-weight": k === recommendedKey ? "600" : "500"
+        }, compactName));
+
+        // Track
+        g.appendChild(svgEl("rect", {
+          x: padL, y: y + 7, width: pw, height: 10, rx: 3, fill: "rgba(255,255,255,0.035)"
+        }));
+
+        if (isNum(pct)) {
+          const bw = Math.max(2, sx(pct) - padL);
+          g.appendChild(svgEl("rect", {
+            x: padL, y: y + 7, width: bw, height: 10, rx: 3,
+            fill: col,
+            "fill-opacity": k === recommendedKey ? "0.9" : "0.72"
+          }));
+
+          // CI95 error bar
+          if (ci) {
+            const x1 = sx(ci[0]);
+            const x2 = sx(ci[1]);
+            const cy = y + 12;
+            g.appendChild(svgEl("line", { x1, x2, y1: cy, y2: cy, stroke: "#f3f4f6", "stroke-width": 1.3, opacity: 0.78 }));
+            g.appendChild(svgEl("line", { x1, x2: x1, y1: cy - 3, y2: cy + 3, stroke: "#f3f4f6", "stroke-width": 1.3, opacity: 0.78 }));
+            g.appendChild(svgEl("line", { x1: x2, x2, y1: cy - 3, y2: cy + 3, stroke: "#f3f4f6", "stroke-width": 1.3, opacity: 0.78 }));
+          }
+
+          g.appendChild(svgEl("text", {
+            x: W - 2,
+            y: y + 15,
+            "text-anchor": "end",
+            fill: isBest ? "#34d399" : "#d1d5db",
+            "font-size": "10.5",
+            "font-weight": isBest ? "700" : "500",
+            "font-family": "var(--font-mono)"
+          }, fmtNum(pct, 1)));
+        } else {
+          g.appendChild(svgEl("text", { x: W - 2, y: y + 15, "text-anchor": "end", fill: "#6b7280", "font-size": "10.5" }, "—"));
+        }
+
+        bindTooltip(g, () => `
+          <div class="tt-title"><span class="ver-dot" style="background:${col};"></span>${esc(shortVersionLabel(k))}</div>
+          <div class="tt-sub">${esc(getSuiteName(suite))}${d && isNum(d.n) ? ` · n = ${d.n}` : ""}</div>
+          <div class="tt-rows">
+            <div class="tt-row"><span class="tt-k">Score</span><span class="tt-v">${fmtPct(pct, 1)}</span></div>
+            <div class="tt-row"><span class="tt-k">IC 95\u202f% (Wilson)</span><span class="tt-v">${ci ? `[${fmtNum(ci[0], 1)} – ${fmtNum(ci[1], 1)}\u202f%]` : "—"}</span></div>
+            ${d && isNum(d.avg_generated_tokens) ? `<div class="tt-row"><span class="tt-k">Tokens générés moy.</span><span class="tt-v">${fmtInt(d.avg_generated_tokens)}</span></div>` : ""}
+            ${d && isNum(d.cut_at_max_tokens) ? `<div class="tt-row"><span class="tt-k">Coupés au max</span><span class="tt-v">${d.cut_at_max_tokens}</span></div>` : ""}
+          </div>`);
+
+        svg.appendChild(g);
+      });
+
+      card.appendChild(svg);
+      multEl.appendChild(card);
+    }
+
+    // Sortable Full Table (main versions + separated '@' variants)
+    let sortKey = "avg";
+    let sortDir = -1; // -1 desc, 1 asc
+
+    // Precompute best per column among main versions
+    const bestCol = {};
+    const mainAvgs = stage2Main.map((e) => getBenchAvg(e)).filter(isNum);
+    bestCol.avg = mainAvgs.length ? Math.max(...mainAvgs) : null;
+    for (const s of allSuites) {
+      const vals = stage2Main.map((e) => e.suites && e.suites[s] && e.suites[s].pct).filter(isNum);
+      bestCol[s] = vals.length ? Math.max(...vals) : null;
+    }
+
+    // Get n per suite for column headers
+    const suiteNMap = {};
+    for (const s of allSuites) {
+      for (const e of stage2Main) {
+        if (e.suites && e.suites[s] && isNum(e.suites[s].n)) {
+          suiteNMap[s] = e.suites[s].n;
+          break;
+        }
+      }
+    }
+
+    function renderIntelTable() {
+      const getVal = (entry, key) => {
+        if (key === "name") return entry.name;
+        if (key === "avg") return getBenchAvg(entry);
+        return entry.suites && entry.suites[key] ? entry.suites[key].pct : null;
+      };
+
+      const cmp = (a, b) => {
+        const va = getVal(a, sortKey);
+        const vb = getVal(b, sortKey);
+        if (sortKey === "name") return sortDir * String(va).localeCompare(String(vb), "fr");
+        if (!isNum(va) && !isNum(vb)) return 0;
+        if (!isNum(va)) return 1;
+        if (!isNum(vb)) return -1;
+        return sortDir * (va - vb);
+      };
+
+      const sortedMain = [...stage2Main].sort(cmp);
+      const sortedVars = [...stage2Variants].sort(cmp);
+
+      const renderRow = (entry, isVariant) => {
+        const vk = isVariant ? entry.name.split("@")[0] : entry.name;
+        const col = getVersionColor(vk);
+        const avgVal = getBenchAvg(entry);
+        const isBestAvg = !isVariant && isNum(avgVal) && isNum(bestCol.avg) && Math.abs(avgVal - bestCol.avg) < 1e-9;
+
+        const labelHtml = isVariant
+          ? `<span class="mono" style="color:var(--text-2);">${esc(entry.name)}</span>`
+          : `<span style="display:inline-flex;align-items:center;gap:8px;font-weight:${entry.name === recommendedKey ? "650" : "500"};color:${entry.name === recommendedKey ? "#fff" : "var(--text)"};">
+               <span class="ver-dot" style="background:${col};"></span>
+               <span>${esc(shortVersionLabel(entry.name))}</span>
+               ${entry.name === recommendedKey ? `<span class="tag rec" style="font-size:9px;padding:1px 5px;">Rec.</span>` : ""}
+             </span>`;
+
+        const suiteCells = allSuites.map((s) => {
+          const d = entry.suites && entry.suites[s];
+          if (!d || !isNum(d.pct)) return `<td class="num tabular" style="color:var(--text-3);">—</td>`;
+          const isBest = !isVariant && isNum(bestCol[s]) && Math.abs(d.pct - bestCol[s]) < 1e-9;
+          const ciTxt = Array.isArray(d.ci95) && isNum(d.ci95[0]) && isNum(d.ci95[1])
+            ? `[${fmtNum(d.ci95[0], 1)}–${fmtNum(d.ci95[1], 1)}]`
+            : "";
+          return `
+            <td class="num tabular ${isBest ? "cell-best-bg" : ""}">
+              <span class="${isBest ? "cell-best" : ""}">${fmtPct(d.pct, 1)}</span>
+              ${ciTxt ? `<span class="cell-ci">${ciTxt}</span>` : ""}
+            </td>`;
+        }).join("");
+
+        return `
+          <tr>
+            <td>${labelHtml}</td>
+            <td class="num tabular ${isBestAvg ? "cell-best-bg" : ""}">
+              <strong class="${isBestAvg ? "cell-best" : ""}">${isVariant ? "—" : fmtPct(avgVal, 1)}</strong>
+              ${isVariant ? `<span class="cell-ci">partiel</span>` : ""}
+            </td>
+            ${suiteCells}
+          </tr>`;
+      };
+
+      const thHtml = (key, label, sub = "", isNumCol = true) => {
+        const sorted = sortKey === key;
+        const arrow = sorted ? (sortDir === -1 ? "▼" : "▲") : "↕";
+        return `
+          <th class="sortable ${isNumCol ? "num" : ""} ${sorted ? "sorted" : ""}" data-sort="${esc(key)}">
+            ${esc(label)}<span class="sort-arrow">${arrow}</span>
+            ${sub ? `<span style="display:block;font-size:9.5px;font-weight:400;color:var(--text-3);text-transform:none;letter-spacing:0;">${esc(sub)}</span>` : ""}
+          </th>`;
+      };
+
+      tableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              ${thHtml("name", "Version", "", false)}
+              ${thHtml("avg", "Moyenne", `${allSuites.length} suites`, true)}
+              ${allSuites.map((s) => thHtml(s, getSuiteName(s), isNum(suiteNMap[s]) ? `n=${suiteNMap[s]}` : "", true)).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${sortedMain.map((e) => renderRow(e, false)).join("")}
+            ${sortedVars.length ? `
+              <tr class="sep-row"><td colspan="${allSuites.length + 2}">Variantes de réglage (@) — évaluées sur sous-ensemble de suites</td></tr>
+              ${sortedVars.map((e) => renderRow(e, true)).join("")}
+            ` : ""}
+          </tbody>
+        </table>`;
+
+      tableWrap.querySelectorAll("th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const k = th.dataset.sort;
+          if (sortKey === k) sortDir *= -1;
+          else { sortKey = k; sortDir = k === "name" ? 1 : -1; }
+          renderIntelTable();
+        });
+      });
+    }
+
+    renderIntelTable();
+  }
+
+  /* =========================================================
+     9. RENDER SECTION 4: THINKING VARIANTS SCATTER + TABLE
+     ========================================================= */
+  function renderVariants() {
+    const scatterEl = document.getElementById("variants-scatter");
+    const tableEl = document.getElementById("variants-table-wrap");
+
+    if (!stage2Variants.length) {
+      scatterEl.innerHTML = `<div style="color:var(--text-3);padding:20px 0;">Aucune variante de réglage (« @ ») trouvée dans les données.</div>`;
+      tableEl.innerHTML = `<div style="padding:18px;color:var(--text-3);">—</div>`;
+      return;
+    }
+
+    const baseName = stage2Variants[0].name.split("@")[0];
+    const baseEntry = stage2ByName[baseName];
+    const entries = [...(baseEntry ? [baseEntry] : []), ...stage2Variants];
+
+    // Find common suites present in ALL entries
+    const commonSuites = allSuites.filter((s) =>
+      entries.every((e) => e.suites && e.suites[s] && isNum(e.suites[s].pct))
+    );
+
+    if (!commonSuites.length) {
+      scatterEl.innerHTML = `<div style="color:var(--text-3);padding:20px 0;">Aucune suite commune entre les variantes.</div>`;
+      return;
+    }
+
+    const varColors = {
+      base: getVersionColor(baseName),
+      "@low": "#34d399",
+      "@xhigh": "#a78bfa",
+      "@t1.0": "#fb7185"
+    };
+    const getVarLabel = (name) => {
+      if (!name.includes("@")) return `${shortVersionLabel(name)} (réf. high, t=0,6)`;
+      const tag = "@" + name.split("@")[1];
+      if (tag === "@low") return "@low (effort low)";
+      if (tag === "@xhigh") return "@xhigh (effort xhigh)";
+      if (tag === "@t1.0") return "@t1.0 (temp. 1,0)";
+      return tag;
+    };
+
+    const points = entries.map((e) => {
+      const isBase = !e.name.includes("@");
+      const suffix = isBase ? "base" : "@" + e.name.split("@")[1];
+      const avgPct = avg(commonSuites.map((s) => e.suites[s].pct));
+      const avgTok = avg(commonSuites.map((s) => e.suites[s].avg_generated_tokens));
+      return {
+        name: e.name,
+        short: isBase ? "Réf. high (t=0,6)" : suffix,
+        label: getVarLabel(e.name),
+        isBase,
+        color: varColors[suffix] || "#fbbf24",
+        avgPct,
+        avgTok,
+        suites: e.suites
+      };
+    });
+
+    const basePt = points.find((p) => p.isBase) || points[0];
+
+    // SVG Scatter Plot
+    const W = 560, H = 310;
+    const m = { t: 28, r: 30, b: 48, l: 58 };
+    const pw = W - m.l - m.r;
+    const ph = H - m.t - m.b;
+
+    const toks = points.map((p) => p.avgTok).filter(isNum);
+    const pcts = points.map((p) => p.avgPct).filter(isNum);
+
+    const xMin = Math.max(0, Math.floor((Math.min(...toks) * 0.72) / 100) * 100);
+    const xMax = Math.ceil((Math.max(...toks) * 1.15) / 100) * 100;
+    const yMin = Math.floor(Math.min(...pcts) - 2);
+    const yMax = Math.min(100, Math.ceil(Math.max(...pcts) + 2));
+
+    const sx = (v) => m.l + ((v - xMin) / Math.max(xMax - xMin, 1)) * pw;
+    const sy = (v) => m.t + ph - ((v - yMin) / Math.max(yMax - yMin, 1)) * ph;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+
+    // Ideal zone (top-left quadrant)
+    const defs = svgEl("defs");
+    const idealGrad = svgEl("linearGradient", { id: "idealGrad", x1: "0%", y1: "0%", x2: "100%", y2: "100%" });
+    idealGrad.appendChild(svgEl("stop", { offset: "0%", "stop-color": "#34d399", "stop-opacity": "0.14" }));
+    idealGrad.appendChild(svgEl("stop", { offset: "100%", "stop-color": "#34d399", "stop-opacity": "0.01" }));
+    defs.appendChild(idealGrad);
+    svg.appendChild(defs);
+
+    const idealW = pw * 0.48;
+    const idealH = ph * 0.48;
+    svg.appendChild(svgEl("rect", {
+      x: m.l, y: m.t, width: idealW, height: idealH, rx: 6,
+      fill: "url(#idealGrad)",
+      stroke: "rgba(52, 211, 153, 0.28)",
+      "stroke-dasharray": "4 4"
+    }));
+    svg.appendChild(svgEl("text", {
+      x: m.l + 10, y: m.t + 17,
+      fill: "#34d399", "font-size": "10.5", "font-weight": "600", "letter-spacing": "0.05em"
+    }, "ZONE IDÉALE · RAPIDE & PRÉCIS"));
+
+    // Grid Y
+    const yStep = yMax - yMin <= 6 ? 1 : 2;
+    for (let y = yMin; y <= yMax; y += yStep) {
+      const py = sy(y);
+      svg.appendChild(svgEl("line", { x1: m.l, x2: m.l + pw, y1: py, y2: py, class: "svg-grid" }));
+      svg.appendChild(svgEl("text", { x: m.l - 9, y: py + 4, "text-anchor": "end", class: "svg-axis-text" }, `${y}%`));
+    }
+
+    // Grid X
+    const xRange = xMax - xMin;
+    const xStep = xRange <= 1200 ? 200 : xRange <= 2500 ? 500 : 1000;
+    for (let x = Math.ceil(xMin / xStep) * xStep; x <= xMax; x += xStep) {
+      const px = sx(x);
+      svg.appendChild(svgEl("line", { x1: px, x2: px, y1: m.t, y2: m.t + ph, class: "svg-grid" }));
+      svg.appendChild(svgEl("text", { x: px, y: m.t + ph + 19, "text-anchor": "middle", class: "svg-axis-text" }, fmtInt(x)));
+    }
+
+    // Axis titles
+    svg.appendChild(svgEl("text", { x: m.l + pw / 2, y: H - 6, "text-anchor": "middle", class: "svg-axis-text" }, `Tokens générés moyens (${commonSuites.map(getSuiteName).join(", ")})`));
+    svg.appendChild(svgEl("text", {
+      x: 15, y: m.t + ph / 2, "text-anchor": "middle", class: "svg-axis-text",
+      transform: `rotate(-90 15 ${m.t + ph / 2})`
+    }, "Score moyen (%)"));
+
+    // Reference crosshairs from base
+    if (basePt && isNum(basePt.avgTok) && isNum(basePt.avgPct)) {
+      const bx = sx(basePt.avgTok), by = sy(basePt.avgPct);
+      svg.appendChild(svgEl("line", { x1: bx, x2: bx, y1: m.t, y2: m.t + ph, stroke: "rgba(96,165,250,0.22)", "stroke-dasharray": "3 3" }));
+      svg.appendChild(svgEl("line", { x1: m.l, x2: m.l + pw, y1: by, y2: by, stroke: "rgba(96,165,250,0.22)", "stroke-dasharray": "3 3" }));
+    }
+
+    // Draw points
+    points.forEach((p) => {
+      if (!isNum(p.avgTok) || !isNum(p.avgPct)) return;
+      const cx = sx(p.avgTok);
+      const cy = sy(p.avgPct);
+      const g = svgEl("g", { style: "cursor:pointer;" });
+
+      if (p.isBase) {
+        g.appendChild(svgEl("circle", { cx, cy, r: 12, fill: p.color, "fill-opacity": "0.18", stroke: p.color, "stroke-width": 1.5, "stroke-dasharray": "3 2" }));
+      }
+      g.appendChild(svgEl("circle", { cx, cy, r: 7, fill: p.color, stroke: "#0e0f11", "stroke-width": 2 }));
+
+      const nearRight = cx > m.l + pw * 0.72;
+      const dx = nearRight ? -13 : 13;
+      const anchor = nearRight ? "end" : "start";
+      const dy = p.isBase ? -6 : (cy < m.t + 40 ? 14 : -4);
+
+      g.appendChild(svgEl("text", { x: cx + dx, y: cy + dy, "text-anchor": anchor, fill: "#f3f4f6", "font-size": "11.5", "font-weight": "600" }, p.short));
+      g.appendChild(svgEl("text", { x: cx + dx, y: cy + dy + 13, "text-anchor": anchor, fill: "#8b92a2", "font-size": "10", "font-family": "var(--font-mono)" }, `${fmtPct(p.avgPct, 1)} · ${fmtInt(p.avgTok)} tok`));
+
+      const suiteDetailRows = commonSuites.map((s) => `
+        <div class="tt-row">
+          <span class="tt-k">${esc(getSuiteName(s))}</span>
+          <span class="tt-v">${fmtPct(p.suites[s].pct, 1)} (${fmtInt(p.suites[s].avg_generated_tokens)} t)</span>
+        </div>`).join("");
+
+      bindTooltip(g, () => `
+        <div class="tt-title"><span class="ver-dot" style="background:${p.color};"></span>${esc(p.label)}</div>
+        <div class="tt-rows">
+          <div class="tt-row"><span class="tt-k">Score moyen (${commonSuites.length} suites)</span><span class="tt-v">${fmtPct(p.avgPct, 1)}</span></div>
+          <div class="tt-row"><span class="tt-k">Tokens générés moy.</span><span class="tt-v">${fmtInt(p.avgTok)}</span></div>
+          ${!p.isBase && basePt ? `<div class="tt-row"><span class="tt-k">Écart vs réf.</span><span class="tt-v">${fmtSigned(p.avgPct - basePt.avgPct, 1, " pt")} / ${fmtSigned(((p.avgTok - basePt.avgTok) / basePt.avgTok) * 100, 0, " % tok")}</span></div>` : ""}
+          <div style="height:1px;background:rgba(255,255,255,.08);margin:4px 0;"></div>
+          ${suiteDetailRows}
+        </div>`);
+
+      svg.appendChild(g);
+    });
+
+    scatterEl.appendChild(svg);
+
+    // Compact table
+    const bestAvg = Math.max(...points.map((p) => p.avgPct).filter(isNum));
+    tableEl.innerHTML = `
+      <table>
+        <thead>
+          <tr>
+            <th>Réglage</th>
+            <th class="num">Score moy.</th>
+            <th class="num">Δ score</th>
+            <th class="num">Tokens moy.</th>
+            ${commonSuites.map((s) => `<th class="num">${esc(getSuiteName(s))}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          ${points.map((p) => {
+            const dScore = basePt && !p.isBase && isNum(p.avgPct) && isNum(basePt.avgPct) ? p.avgPct - basePt.avgPct : null;
+            const dTokPct = basePt && !p.isBase && isNum(p.avgTok) && isNum(basePt.avgTok) && basePt.avgTok > 0 ? ((p.avgTok - basePt.avgTok) / basePt.avgTok) * 100 : null;
+            const isBest = isNum(p.avgPct) && Math.abs(p.avgPct - bestAvg) < 1e-9;
+            return `
+              <tr>
+                <td>
+                  <span style="display:inline-flex;align-items:center;gap:8px;font-weight:${p.isBase ? "600" : "500"};">
+                    <span class="ver-dot" style="background:${p.color};"></span>
+                    <span>${esc(p.short)}</span>
+                  </span>
+                </td>
+                <td class="num tabular ${isBest ? "cell-best" : ""}">${fmtPct(p.avgPct, 1)}</td>
+                <td class="num tabular" style="color:${!isNum(dScore) ? "var(--text-3)" : dScore >= 0 ? "var(--accent)" : "#fb7185"};">
+                  ${p.isBase ? "réf." : fmtSigned(dScore, 1, " pt")}
+                </td>
+                <td class="num tabular">
+                  ${fmtInt(p.avgTok)}
+                  ${isNum(dTokPct) ? `<span class="cell-ci">${fmtSigned(dTokPct, 0, "\u202f%")}</span>` : ""}
+                </td>
+                ${commonSuites.map((s) => `<td class="num tabular">${fmtPct(p.suites[s].pct, 1)}</td>`).join("")}
+              </tr>`;
+          }).join("")}
+        </tbody>
+      </table>`;
+  }
+
+  /* =========================================================
+     10. RENDER SECTION 5: FIDELITY HEATMAP + HORIZONTAL KLD BARS
+     ========================================================= */
+  function renderFidelity() {
+    const container = document.getElementById("heatmap-container");
+    const legendEl = document.getElementById("hm-legend");
+    const filterEl = document.getElementById("hm-filter");
+
+    if (!stage1Raw.length) {
+      container.innerHTML = `<div style="color:var(--text-3);padding:16px;">Aucune donnée KLD (étage 1).</div>`;
+      return;
+    }
+
+    // Discover all text types in sensible order
+    const prefTypes = ["fr_wiki", "fr_pro", "code_py", "code_web", "agent", "long_fr", "long_code"];
+    const foundTypes = new Set();
+    stage1Raw.forEach((r) => {
+      if (r.kld_by_text && typeof r.kld_by_text === "object") {
+        Object.keys(r.kld_by_text).forEach((t) => foundTypes.add(t));
+      }
+    });
+    const textTypes = [
+      ...prefTypes.filter((t) => foundTypes.has(t)),
+      ...[...foundTypes].filter((t) => !prefTypes.includes(t))
+    ];
+
+    // Sort stage1 rows by kld_mean_avg ascending
+    const sortedRows = [...stage1Raw].sort((a, b) => {
+      const va = isNum(a.kld_mean_avg) ? a.kld_mean_avg : Infinity;
+      const vb = isNum(b.kld_mean_avg) ? b.kld_mean_avg : Infinity;
+      return va - vb;
+    });
+
+    // Determine sequential color scale bounds using 95th percentile so huge outliers don't crush normal range
+    const allCellKlds = [];
+    sortedRows.forEach((r) => {
+      if (!r.kld_by_text) return;
+      textTypes.forEach((t) => {
+        const v = r.kld_by_text[t] && r.kld_by_text[t].kld_mean;
+        if (isNum(v)) allCellKlds.push(v);
+      });
+    });
+    allCellKlds.sort((a, b) => a - b);
+    const minVal = allCellKlds.length ? allCellKlds[0] : 0;
+    const p92Val = allCellKlds.length ? allCellKlds[Math.min(allCellKlds.length - 1, Math.floor(allCellKlds.length * 0.92))] : 0.25;
+    const scaleMax = Math.max(p92Val, minVal + 0.05);
+
+    // Clear sequential dark-friendly palette: deep emerald -> teal -> slate-amber -> warm coral -> crimson
+    const STOPS = [
+      [0.0, [16, 78, 63]],    // deep emerald (very faithful)
+      [0.25, [22, 108, 88]],  // rich teal
+      [0.5, [110, 96, 48]],   // muted olive-amber
+      [0.75, [176, 86, 46]],  // warm burnt orange
+      [1.0, [178, 44, 62]]    // crimson (high divergence)
+    ];
+
+    function kldToColor(val) {
+      if (!isNum(val)) return { bg: "rgba(255,255,255,0.03)", fg: "#6b7280" };
+      // Use sqrt mapping for better discrimination in low KLD range
+      const lin = Math.max(0, Math.min(1, (val - minVal) / (scaleMax - minVal)));
+      const t = Math.pow(lin, 0.72);
+      let c0 = STOPS[0], c1 = STOPS[STOPS.length - 1];
+      for (let i = 0; i < STOPS.length - 1; i++) {
+        if (t >= STOPS[i][0] && t <= STOPS[i + 1][0]) {
+          c0 = STOPS[i]; c1 = STOPS[i + 1]; break;
+        }
+      }
+      const f = c1[0] > c0[0] ? (t - c0[0]) / (c1[0] - c0[0]) : 0;
+      const r = Math.round(c0[1][0] + (c1[1][0] - c0[1][0]) * f);
+      const g = Math.round(c0[1][1] + (c1[1][1] - c0[1][1]) * f);
+      const b = Math.round(c0[1][2] + (c1[1][2] - c0[1][2]) * f);
+      return { bg: `rgb(${r},${g},${b})`, fg: "#f3f4f6" };
+    }
+
+    // Legend gradient
+    const gradCss = `linear-gradient(90deg, ${STOPS.map((s) => `rgb(${s[1].join(",")}) ${s[0] * 100}%`).join(", ")})`;
+    legendEl.innerHTML = `
+      <span class="mono">${fmtNum(minVal, 3)}</span>
+      <span class="hm-grad" style="background:${gradCss};"></span>
+      <span class="mono">≥ ${fmtNum(scaleMax, 2)} (KLD)</span>`;
+
+    const maxAvgKld = Math.max(...sortedRows.map((r) => (isNum(r.kld_mean_avg) ? r.kld_mean_avg : 0)), 0.01);
+
+    let mode = "all";
+
+    function drawHeatmap() {
+      const rows = mode === "finalists"
+        ? sortedRows.filter((r) => Boolean(matchStage1ToVersion(r.name)))
+        : sortedRows;
+
+      const table = document.createElement("table");
+      table.className = "hm-table";
+
+      const thead = document.createElement("thead");
+      thead.innerHTML = `
+        <tr>
+          <th>Version (triée par KLD moyen)</th>
+          ${textTypes.map((t) => `<th>${esc(getTextTypeName(t))}</th>`).join("")}
+          <th>KLD moyen</th>
+        </tr>`;
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+
+      rows.forEach((row) => {
+        const vk = matchStage1ToVersion(row.name);
+        const isFinalist = Boolean(vk);
+        const rowColor = isFinalist ? getVersionColor(vk) : "#64748b";
+        const tr = document.createElement("tr");
+
+        // Name cell
+        const tdName = document.createElement("td");
+        tdName.innerHTML = `
+          <div class="hm-row-label ${isFinalist ? "finalist" : ""}" style="--row-color:${rowColor};">
+            ${isFinalist ? `<span class="ver-dot" style="background:${rowColor};"></span>` : `<span style="width:9px;display:inline-block;"></span>`}
+            <span>${esc(isFinalist ? shortVersionLabel(vk) : row.name)}</span>
+            ${isFinalist ? `<span class="hm-fin-tag" style="color:${rowColor};background:rgba(255,255,255,0.07);">${vk === recommendedKey ? "Rec." : "Finaliste"}</span>` : ""}
+          </div>`;
+        tr.appendChild(tdName);
+
+        // Text type heatmap cells
+        textTypes.forEach((t) => {
+          const td = document.createElement("td");
+          const cellData = row.kld_by_text && row.kld_by_text[t];
+          const val = cellData && isNum(cellData.kld_mean) ? cellData.kld_mean : null;
+          const { bg, fg } = kldToColor(val);
+          const div = document.createElement("div");
+          div.className = "hm-cell";
+          div.style.background = bg;
+          div.style.color = fg;
+          div.textContent = isNum(val) ? fmtNum(val, 3) : "—";
+
+          if (cellData) {
+            bindTooltip(div, () => `
+              <div class="tt-title">${isFinalist ? `<span class="ver-dot" style="background:${rowColor};"></span>` : ""}${esc(isFinalist ? shortVersionLabel(vk) : row.name)}</div>
+              <div class="tt-sub">${esc(getTextTypeName(t))}</div>
+              <div class="tt-rows">
+                <div class="tt-row"><span class="tt-k">KLD moyen</span><span class="tt-v">${fmtNum(cellData.kld_mean, 5)}</span></div>
+                <div class="tt-row"><span class="tt-k">Accord Top-1</span><span class="tt-v">${fmtPct(cellData.same_top1_pct, 2)}</span></div>
+                <div class="tt-row"><span class="tt-k">Perplexité (PPL)</span><span class="tt-v">${fmtNum(cellData.ppl, 3)}</span></div>
+                <div class="tt-row"><span class="tt-k">PPL référence</span><span class="tt-v">${fmtNum(cellData.ppl_ref, 3)}</span></div>
+              </div>`);
+          }
+          td.appendChild(div);
+          tr.appendChild(td);
+        });
+
+        // Horizontal KLD mean bar cell
+        const tdBar = document.createElement("td");
+        tdBar.className = "hm-bar-cell";
+        const kAvg = isNum(row.kld_mean_avg) ? row.kld_mean_avg : null;
+        const pctW = isNum(kAvg) ? Math.max(3, (kAvg / maxAvgKld) * 100) : 0;
+        tdBar.innerHTML = `
+          <div class="hm-bar-wrap">
+            <div class="hm-bar-track">
+              <div class="hm-bar-fill" style="width:${pctW.toFixed(1)}%;background:${isFinalist ? rowColor : "#4b5563"};"></div>
+            </div>
+            <span class="hm-bar-val">${isNum(kAvg) ? fmtNum(kAvg, 4) : "—"}</span>
+          </div>`;
+
+        bindTooltip(tdBar, () => `
+          <div class="tt-title">${esc(isFinalist ? shortVersionLabel(vk) : row.name)}</div>
+          <div class="tt-rows">
+            <div class="tt-row"><span class="tt-k">KLD moyen global</span><span class="tt-v">${isNum(row.kld_mean_avg) ? fmtNum(row.kld_mean_avg, 4) : "—"}</span></div>
+            <div class="tt-row"><span class="tt-k">Accord Top-1 moyen</span><span class="tt-v">${fmtPct(row.same_top1_avg_pct, 2)}</span></div>
+          </div>`);
+
+        tr.appendChild(tdBar);
+        tbody.appendChild(tr);
+      });
+
+      table.appendChild(tbody);
+      container.innerHTML = "";
+      container.appendChild(table);
+    }
+
+    filterEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        mode = btn.dataset.hm;
+        filterEl.querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+        drawHeatmap();
+      });
+    });
+
+    drawHeatmap();
+  }
+
+  /* =========================================================
+     11. RENDER SECTION 6: MAC SPEED CHARTS + TABLE
+     ========================================================= */
+  function renderMacSpeed() {
+    const speedChartEl = document.getElementById("speed-line-chart");
+    const ssdChartEl = document.getElementById("ssd-line-chart");
+    const legendEl = document.getElementById("speed-legend");
+    const filtersEl = document.getElementById("speed-filters");
+    const tableWrap = document.getElementById("speed-table-wrap");
+    const countEl = document.getElementById("speed-rows-count");
+
+    if (!speedSeries.length) {
+      speedChartEl.innerHTML = `<div style="color:var(--text-3);padding:20px 0;">Aucune mesure Mac disponible.</div>`;
+      ssdChartEl.innerHTML = `<div style="color:var(--text-3);padding:20px 0;">—</div>`;
+      return;
+    }
+
+    let activeFilter = "all";
+    let hoveredLabel = null;
+
+    function getFilteredSeries() {
+      if (activeFilter === "128k") return speedSeries.filter((s) => s.is128k);
+      if (activeFilter === "mtp") return speedSeries.filter((s) => s.hasMtp);
+      return speedSeries;
+    }
+
+    function strokeStyle(s) {
+      if (!s.is128k) {
+        return { width: 1.6, dash: "5 4", opacity: 0.45, dotR: 3.3 };
+      }
+      if (s.hasMtp) {
+        return { width: 3.2, dash: null, opacity: 1, dotR: 4.8 };
+      }
+      return { width: 1.85, dash: null, opacity: 0.85, dotR: 3.8 };
+    }
+
+    function buildLineChart(container, seriesList, metricKey, opts) {
+      container.innerHTML = "";
+      if (!seriesList.length) {
+        container.innerHTML = `<div style="color:var(--text-3);padding:28px 0;text-align:center;">Aucune série pour ce filtre.</div>`;
+        return;
+      }
+
+      const allPts = seriesList.flatMap((s) => s.points);
+      const ctxs = allPts.map((p) => p.ctx).filter(isNum);
+      const yVals = allPts.map((p) => p[metricKey]).filter(isNum);
+
+      if (!ctxs.length || !yVals.length) {
+        container.innerHTML = `<div style="color:var(--text-3);padding:28px 0;text-align:center;">Valeurs manquantes.</div>`;
+        return;
+      }
+
+      const { W, H, yLabel, yZero, fmtY } = opts;
+      const m = { t: 18, r: 22, b: 42, l: 54 };
+      const pw = W - m.l - m.r;
+      const ph = H - m.t - m.b;
+
+      const xMin = 0;
+      const maxCtxRaw = Math.max(...ctxs);
+      const xMax = Math.max(maxCtxRaw * 1.06, 8192);
+
+      const yMinRaw = Math.min(...yVals);
+      const yMaxRaw = Math.max(...yVals);
+      const yMin = yZero ? 0 : Math.max(0, Math.floor((yMinRaw - (yMaxRaw - yMinRaw) * 0.15) / 5) * 5);
+      const yMax = Math.ceil((yMaxRaw * 1.1) / (yMaxRaw > 100 ? 100 : 5)) * (yMaxRaw > 100 ? 100 : 5);
+
+      const sx = (v) => m.l + ((v - xMin) / Math.max(xMax - xMin, 1)) * pw;
+      const sy = (v) => m.t + ph - ((v - yMin) / Math.max(yMax - yMin, 1)) * ph;
+
+      const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%" });
+
+      // Y gridlines (5 ticks)
+      const yTicks = 5;
+      for (let i = 0; i <= yTicks; i++) {
+        const val = yMin + ((yMax - yMin) * i) / yTicks;
+        const py = sy(val);
+        svg.appendChild(svgEl("line", { x1: m.l, x2: m.l + pw, y1: py, y2: py, class: "svg-grid" }));
+        svg.appendChild(svgEl("text", { x: m.l - 8, y: py + 4, "text-anchor": "end", class: "svg-axis-text" }, fmtY(val)));
+      }
+
+      // X gridlines based on unique ctxs or clean K steps
+      const uniqueCtx = [...new Set(ctxs)].sort((a, b) => a - b);
+      let xTicks = uniqueCtx;
+      if (xTicks.length > 7 || xTicks.length < 2) {
+        const maxK = Math.ceil(xMax / 1024);
+        const stepK = maxK <= 32 ? 8 : maxK <= 70 ? 16 : 24;
+        xTicks = [];
+        for (let k = 0; k <= maxK; k += stepK) xTicks.push(k * 1024);
+      } else {
+        // Avoid overlapping labels if two ctx values are too close
+        const filtered = [];
+        for (const c of xTicks) {
+          if (!filtered.length || sx(c) - sx(filtered[filtered.length - 1]) > 34) filtered.push(c);
+        }
+        xTicks = filtered;
+      }
+
+      xTicks.forEach((c) => {
+        const px = sx(c);
+        svg.appendChild(svgEl("line", { x1: px, x2: px, y1: m.t, y2: m.t + ph, class: "svg-grid" }));
+        svg.appendChild(svgEl("text", { x: px, y: m.t + ph + 19, "text-anchor": "middle", class: "svg-axis-text" }, fmtCtx(c)));
+      });
+
+      // Axis titles
+      svg.appendChild(svgEl("text", { x: m.l + pw / 2, y: H - 5, "text-anchor": "middle", class: "svg-axis-text" }, "Longueur du prompt (ctx)"));
+      svg.appendChild(svgEl("text", {
+        x: 14, y: m.t + ph / 2, "text-anchor": "middle", class: "svg-axis-text",
+        transform: `rotate(-90 14 ${m.t + ph / 2})`
+      }, yLabel));
+
+      // Draw non-128K first (behind), then 128K no-MTP, then 128K MTP on top
+      const drawOrder = [...seriesList].sort((a, b) => {
+        const z = (s) => (s.is128k ? 10 : 0) + (s.hasMtp ? 5 : 0);
+        return z(a) - z(b);
+      });
+
+      drawOrder.forEach((s) => {
+        const st = strokeStyle(s);
+        const isDim = hoveredLabel && hoveredLabel !== s.label;
+        const isHi = hoveredLabel && hoveredLabel === s.label;
+        const validPts = s.points.filter((p) => isNum(p[metricKey]));
+        if (!validPts.length) return;
+
+        const groupOpacity = isDim ? 0.14 : isHi ? 1 : st.opacity;
+        const g = svgEl("g", { opacity: groupOpacity, style: "transition:opacity 0.15s ease;" });
+
+        if (validPts.length > 1) {
+          const dStr = validPts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.ctx).toFixed(1)},${sy(p[metricKey]).toFixed(1)}`).join(" ");
+          g.appendChild(svgEl("path", {
+            d: dStr,
+            fill: "none",
+            stroke: s.color,
+            "stroke-width": isHi ? st.width + 1.2 : st.width,
+            "stroke-dasharray": st.dash,
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+          }));
+        }
+
+        validPts.forEach((p) => {
+          const cx = sx(p.ctx);
+          const cy = sy(p[metricKey]);
+          const dot = svgEl("circle", {
+            cx, cy,
+            r: isHi ? st.dotR + 1.2 : st.dotR,
+            fill: s.hasMtp ? s.color : "#0e0f11",
+            stroke: s.color,
+            "stroke-width": s.hasMtp ? 1.5 : 2.1,
+            style: "cursor:pointer;"
+          });
+
+          const hit = svgEl("circle", { cx, cy, r: 11, fill: "transparent", style: "cursor:pointer;" });
+          bindTooltip(hit, () => `
+            <div class="tt-title"><span class="ver-dot" style="background:${s.color};"></span>${esc(s.label)}</div>
+            <div class="tt-sub">${esc(s.description)} · ctx ${fmtCtx(p.ctx)} (${p.reps} essai${p.reps > 1 ? "s" : ""})</div>
+            <div class="tt-rows">
+              <div class="tt-row"><span class="tt-k">Génération</span><span class="tt-v">${fmtNum(p.gen_tps, 2)} tok/s</span></div>
+              <div class="tt-row"><span class="tt-k">Prefill (prompt)</span><span class="tt-v">${fmtNum(p.prompt_tps, 1)} tok/s</span></div>
+              <div class="tt-row"><span class="tt-k">SSD lu (pagein)</span><span class="tt-v">${fmtInt(p.pagein_mb)} Mo</span></div>
+              <div class="tt-row"><span class="tt-k">RAM libre après</span><span class="tt-v">${fmtPct(p.free_pct_after, 1)}</span></div>
+              ${p.reps > 1 && isNum(p.gen_min) && isNum(p.gen_max) ? `<div class="tt-row"><span class="tt-k">Plage gén. (min–max)</span><span class="tt-v">${fmtNum(p.gen_min, 1)} – ${fmtNum(p.gen_max, 1)}</span></div>` : ""}
+            </div>`);
+
+          g.appendChild(dot);
+          g.appendChild(hit);
+        });
+
+        svg.appendChild(g);
+      });
+
+      container.appendChild(svg);
+    }
+
+    function renderSpeedAll() {
+      const list = getFilteredSeries();
+
+      buildLineChart(speedChartEl, list, "gen_tps", {
+        W: 680, H: 340,
+        yLabel: "Génération (tok/s)",
+        yZero: false,
+        fmtY: (v) => fmtNum(v, 0)
+      });
+
+      buildLineChart(ssdChartEl, list, "pagein_mb", {
+        W: 440, H: 340,
+        yLabel: "Lectures SSD (Mo)",
+        yZero: true,
+        fmtY: (v) => fmtInt(v)
+      });
+
+      // Interactive legend
+      legendEl.innerHTML = "";
+      list.forEach((s) => {
+        const st = strokeStyle(s);
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `speed-leg-pill ${hoveredLabel === s.label ? "highlighted" : hoveredLabel ? "dimmed" : ""}`;
+        const dashSvg = st.dash ? `stroke-dasharray="4 3"` : "";
+        pill.innerHTML = `
+          <svg width="24" height="10" viewBox="0 0 24 10">
+            <line x1="1" y1="5" x2="23" y2="5" stroke="${s.color}" stroke-width="${st.width}" ${dashSvg} opacity="${st.opacity}" stroke-linecap="round"/>
+            <circle cx="12" cy="5" r="2.8" fill="${s.hasMtp ? s.color : "#0e0f11"}" stroke="${s.color}" stroke-width="1.5" opacity="${st.opacity}"/>
+          </svg>
+          <span>${esc(s.label)}</span>
+          ${s.hasMtp ? `<span class="tag rec" style="font-size:9px;padding:1px 4px;">MTP</span>` : ""}
+          ${!s.is128k ? `<span class="tag" style="font-size:9px;padding:1px 4px;">hors 128K</span>` : ""}`;
+
+        pill.addEventListener("mouseenter", () => { hoveredLabel = s.label; renderSpeedAll(); });
+        pill.addEventListener("mouseleave", () => { hoveredLabel = null; renderSpeedAll(); });
+        pill.addEventListener("click", () => {
+          hoveredLabel = hoveredLabel === s.label ? null : s.label;
+          renderSpeedAll();
+        });
+        legendEl.appendChild(pill);
+      });
+    }
+
+    filtersEl.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        hoveredLabel = null;
+        filtersEl.querySelectorAll("button").forEach((b) => {
+          b.classList.toggle("active", b === btn);
+          b.classList.toggle("accent", b === btn);
+        });
+        renderSpeedAll();
+      });
+    });
+
+    renderSpeedAll();
+
+    // Detailed collapsible table
+    const flatRows = [];
+    speedSeries.forEach((s) => {
+      s.points.forEach((p) => {
+        flatRows.push({
+          label: s.label,
+          description: s.description,
+          versionKey: s.versionKey,
+          color: s.color,
+          hasMtp: s.hasMtp,
+          is128k: s.is128k,
+          ...p
+        });
+      });
+    });
+    countEl.textContent = String(flatRows.length);
+
+    let tSort = "gen_tps", tDir = -1;
+    function drawSpeedTable() {
+      const sorted = [...flatRows].sort((a, b) => {
+        if (tSort === "label") return tDir * a.label.localeCompare(b.label, "fr");
+        const va = a[tSort], vb = b[tSort];
+        if (!isNum(va) && !isNum(vb)) return 0;
+        if (!isNum(va)) return 1;
+        if (!isNum(vb)) return -1;
+        return tDir * (va - vb);
+      });
+
+      const th = (k, lbl, num = true) => {
+        const s = tSort === k;
+        return `<th class="sortable ${num ? "num" : ""} ${s ? "sorted" : ""}" data-s="${k}">${esc(lbl)}<span class="sort-arrow">${s ? (tDir === -1 ? "▼" : "▲") : "↕"}</span></th>`;
+      };
+
+      tableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              ${th("label", "Configuration", false)}
+              ${th("ctx", "Contexte")}
+              ${th("reps", "Essais")}
+              ${th("gen_tps", "Génération (tok/s)")}
+              ${th("prompt_tps", "Prefill (tok/s)")}
+              ${th("pagein_mb", "SSD lu (Mo)")}
+              ${th("free_pct_after", "RAM libre (%)")}
+              ${th("seconds", "Durée (s)")}
+            </tr>
+          </thead>
+          <tbody>
+            ${sorted.map((r) => `
+              <tr>
+                <td>
+                  <span style="display:inline-flex;align-items:center;gap:8px;">
+                    <span class="ver-dot" style="background:${r.color};"></span>
+                    <span class="mono" style="font-size:12px;">${esc(r.label)}</span>
+                    ${r.hasMtp ? `<span class="tag rec" style="font-size:9px;padding:1px 5px;">MTP</span>` : ""}
+                    ${!r.is128k ? `<span class="tag" style="font-size:9px;padding:1px 5px;">hors 128K</span>` : ""}
+                  </span>
+                  <span class="cell-ci" style="margin-left:17px;">${esc(r.description)}</span>
+                </td>
+                <td class="num tabular">${fmtCtx(r.ctx)}</td>
+                <td class="num tabular">${r.reps}</td>
+                <td class="num tabular" style="font-weight:600;color:#fff;">${fmtNum(r.gen_tps, 2)}</td>
+                <td class="num tabular">${fmtNum(r.prompt_tps, 1)}</td>
+                <td class="num tabular">${fmtInt(r.pagein_mb)}</td>
+                <td class="num tabular">${fmtPct(r.free_pct_after, 1)}</td>
+                <td class="num tabular">${fmtNum(r.seconds, 1)}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>`;
+
+      tableWrap.querySelectorAll("th.sortable").forEach((el) => {
+        el.addEventListener("click", () => {
+          const k = el.dataset.s;
+          if (tSort === k) tDir *= -1;
+          else { tSort = k; tDir = k === "label" ? 1 : -1; }
+          drawSpeedTable();
+        });
+      });
+    }
+    drawSpeedTable();
+  }
+
+  /* =========================================================
+     12. RENDER SECTION 7: ENSEIGNEMENTS & SECTION 8: MÉTHODE
+     ========================================================= */
+  function renderFindingsAndMethod() {
+    const grid = document.getElementById("findings-grid");
+    const findings = Array.isArray(conclusions.findings) ? conclusions.findings : [];
+    const mtpNotes = Array.isArray(DATA.mtp_notes) ? DATA.mtp_notes : [];
+    const otherFindings = Array.isArray(DATA.other_findings) ? DATA.other_findings : [];
+
+    const blocks = [
+      {
+        title: "Principaux enseignements",
+        sub: `${findings.length} conclusions`,
+        icon: ICONS.compass,
+        color: "#34d399",
+        items: findings
+      },
+      {
+        title: "Prédiction anticipée (MTP)",
+        sub: `${mtpNotes.length} observations`,
+        icon: ICONS.bolt,
+        color: "#fbbf24",
+        items: mtpNotes
+      },
+      {
+        title: "Autres observations & système",
+        sub: `${otherFindings.length} notes`,
+        icon: ICONS.layers,
+        color: "#60a5fa",
+        items: otherFindings
+      }
+    ];
+
+    grid.innerHTML = blocks.map((b) => `
+      <div class="finding-card">
+        <div class="finding-head">
+          <span class="finding-icon" style="color:${b.color};background:${b.color}1a;">${b.icon}</span>
+          <div>
+            <div class="card-title" style="margin:0;">${esc(b.title)}</div>
+            <div style="font-size:11px;color:var(--text-3);">${esc(b.sub)}</div>
+          </div>
+        </div>
+        <ul class="finding-list" style="--bullet-color:${b.color};">
+          ${b.items.length ? b.items.map((txt) => `<li>${esc(txt)}</li>`).join("") : `<li>—</li>`}
+        </ul>
+      </div>`).join("");
+
+    // Footer Method
+    const methodEl = document.getElementById("method-grid");
+    const methodItems = [
+      { k: "Étage 1 — Fidélité (KLD)", v: ctxObj.stage1 },
+      { k: "Étage 2 — Benchmarks", v: ctxObj.stage2 },
+      { k: "Variantes de réflexion", v: ctxObj.variants },
+      { k: "Mesures de vitesse Mac", v: ctxObj.mac_speed },
+      { k: "Environnement MacBook", v: ctxObj.mac },
+      { k: "Infrastructure GPU", v: ctxObj.gpu }
+    ].filter((x) => x.v);
+
+    methodEl.innerHTML = methodItems.length
+      ? methodItems.map((m) => `
+          <div class="method-item">
+            <h4>${esc(m.k)}</h4>
+            <p>${esc(m.v)}</p>
+          </div>`).join("")
+      : `<div class="method-item"><p>—</p></div>`;
+  }
+
+  /* =========================================================
+     13. SCROLLSPY FOR STICKY NAVIGATION
+     ========================================================= */
+  function initScrollSpy() {
+    const links = [...document.querySelectorAll(".nav-link")];
+    const sections = links.map((l) => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = "#" + entry.target.id;
+          links.forEach((l) => l.classList.toggle("active", l.getAttribute("href") === id));
+        }
+      });
+    }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+
+    sections.forEach((s) => obs.observe(s));
+  }
+
+  /* =========================================================
+     14. INITIALIZE ALL SECTIONS
+     ========================================================= */
+  renderHero();
+  renderComparator();
+  renderIntelligence();
+  renderVariants();
+  renderFidelity();
+  renderMacSpeed();
+  renderFindingsAndMethod();
+  initScrollSpy();
+})();
+</script>
+</body>
+</html>

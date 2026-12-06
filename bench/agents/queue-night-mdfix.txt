@@ -1,0 +1,8 @@
+# Nuit du 2026-12-05 : tâche « de malade » mdfix (6 tickets dans Python-Markdown), Mac, qwen4-128k (UD-IQ2_M + MTP), codemode off contre only
+# id|tâche|harness|température|effort|minutes max
+M1-pi18|mdfix|pi18|0.6|high|90
+M1-pi18cm|mdfix|pi18cm|0.6|high|90
+M2-pi18cm|mdfix|pi18cm|0.6|high|90
+M2-pi18|mdfix|pi18|0.6|high|90
+M3-pi18|mdfix|pi18|0.6|high|90
+M3-pi18cm|mdfix|pi18cm|0.6|high|90

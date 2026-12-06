@@ -1,0 +1,7 @@
+# Environnement Python du banc GPU (étage 2 et téléchargements)
+langdetect
+immutabledict
+nltk
+packaging
+numpy
+huggingface_hub

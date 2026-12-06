@@ -1,0 +1,16 @@
+# Crédits photos
+
+Photos trouvées via Openverse (api.openverse.org), toutes en CC0 (domaine public), réduites à 2000 px.
+
+- images/baignoire-petales-baie-vitree.jpg — « view hotel bathroom bathtub glass » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJtYXR0YmFuZ28wMDA1Ni1pbWFnZS1rd3Z5aHllOS5qcGc.jpg
+- images/baignoire-brique-douche-vitree.jpg — « Uptown apartment » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsNDg5OTEzNjc3NzMtaW1hZ2UuanBn.jpg
+- images/hero-baignoire-brique.jpg — « Uptown apartment » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTExL2ZsNDg5OTE5MTY0NzYtaW1hZ2UuanBn.jpg
+- images/baignoire-carrelage-gris.jpg — « Modern bathroom interior » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9zdGF0aWMvaW1hZ2Uvd2Vic2l0ZS8yMDIyLTA0L2xyL2ZsMzcxMzIyNzk4NDItaW1hZ2Uta3liZWpzb3UuanBn.jpg
+- images/baignoire-fenetre-vue.jpg — « Modern bathroom, house interior » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA1L2ZsMTk1MDg1NDM2ODgtaW1hZ2Uta3liZW41cm8uanBn.jpg
+- images/detail-robinet.jpg — « Free white bathtub image » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvaXMxNzExOS1pbWFnZS1rd3Z5aGtvbi5qcGc.jpg
+- images/plan-vasque-tiroirs-blancs.jpg — « Double Vanity with Hexagon Sinks » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZmwxOTUwODU0NTU2OC1pbWFnZS1reWNqdjU0ZS5qcGc.jpg
+- images/wc-invites-vasque-cuivre.jpg — « Modern bathroom, house interior » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvZnJzdGFpcnNfaW50ZXJpb3JfYmF0aHJvb21fMzUxNjMyLWltYWdlLWt5YmNwYTRxLmpwZw.jpg
+- images/douche-vitree-pierre-beige.jpg — « null » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvZnJzaG93ZXJfdGlsZV9iYXRocm9vbV9pbnRlcmlvci1pbWFnZS1reWNmanVrOC5qcGc.jpg
+- images/meuble-bois-mur-bleu-vert.jpg — « Free bathroom image » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2s2MDI1LWltYWdlLWt3dng3Y2g5LmpwZw.jpg
+- images/baignoire-mur-bois-douche-verre.jpg — « Free bathroom image » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHg2NzAwNjYtaW1hZ2Uta3d2eGwwNWcuanBn.jpg
+- images/douche-vitree-mur-bleu-vert.jpg — « Free bathroom interior design image » — auteur inconnu — rawpixel, licence CC0 — https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvc2s2MDI2LWltYWdlLWt3dng3andqLmpwZw.jpg

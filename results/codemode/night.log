@@ -1,0 +1,124 @@
+2026-12-05 20:49:48 [S1-pi18] lancement de pi18 sur smoke (port 8101, max 8 min)
+2026-12-05 20:49:51 [S2-pi18on] lancement de pi18on sur smoke (port 8102, max 8 min)
+2026-12-05 20:49:54 [S3-pi18cm] lancement de pi18cm sur smoke (port 8103, max 8 min)
+2026-12-05 20:49:58 [S1-pi18] fini en 0 min (code 0, timeout 0)
+2026-12-05 20:50:01 [S2-pi18on] fini en 0 min (code 0, timeout 0)
+2026-12-05 20:50:04 [S3-pi18cm] fini en 0 min (code 0, timeout 0)
+FILE FINIE Sat Dec  5 20:50:04 CET 2026
+2026-12-05 20:50:15 [B1-pi18] lancement de pi18 sur bugfix (port 8101, max 25 min)
+2026-12-05 20:50:18 [B1-pi18on] lancement de pi18on sur bugfix (port 8102, max 25 min)
+2026-12-05 20:50:21 [B1-pi18cm] lancement de pi18cm sur bugfix (port 8103, max 25 min)
+2026-12-05 20:50:24 [A1-pi18] lancement de pi18 sur agenda (port 8104, max 25 min)
+2026-12-05 20:50:27 [A1-pi18on] lancement de pi18on sur agenda (port 8105, max 25 min)
+2026-12-05 20:50:30 [A1-pi18cm] lancement de pi18cm sur agenda (port 8106, max 25 min)
+2026-12-05 20:52:40 [B1-pi18on] SCORE 15/19
+2026-12-05 20:52:40 [B1-pi18on] fini en 1 min (code 0, timeout 0)
+2026-12-05 20:52:41 [B2-pi18on] lancement de pi18on sur bugfix (port 8102, max 25 min)
+2026-12-05 20:55:13 [B1-pi18cm] SCORE 19/19
+2026-12-05 20:55:13 [B1-pi18cm] fini en 4 min (code 0, timeout 0)
+2026-12-05 20:55:14 [B2-pi18cm] lancement de pi18cm sur bugfix (port 8103, max 25 min)
+2026-12-05 20:55:46 [B1-pi18] SCORE 19/19
+2026-12-05 20:55:46 [B1-pi18] fini en 4 min (code 0, timeout 0)
+2026-12-05 20:55:47 [B2-pi18] lancement de pi18 sur bugfix (port 8101, max 25 min)
+2026-12-05 20:59:04 [B2-pi18on] SCORE 19/19
+2026-12-05 20:59:04 [B2-pi18on] fini en 5 min (code 0, timeout 0)
+2026-12-05 20:59:05 [B3-pi18on] lancement de pi18on sur bugfix (port 8102, max 25 min)
+2026-12-05 21:01:09 [B2-pi18] SCORE 19/19
+2026-12-05 21:01:09 [B2-pi18] fini en 4 min (code 0, timeout 0)
+2026-12-05 21:01:10 [B3-pi18] lancement de pi18 sur bugfix (port 8101, max 25 min)
+2026-12-05 21:01:47 [B2-pi18cm] SCORE 18/19
+2026-12-05 21:01:47 [B2-pi18cm] fini en 6 min (code 0, timeout 0)
+2026-12-05 21:01:48 [B3-pi18cm] lancement de pi18cm sur bugfix (port 8103, max 25 min)
+2026-12-05 21:02:57 [B3-pi18on] SCORE 16/19
+2026-12-05 21:02:57 [B3-pi18on] fini en 3 min (code 0, timeout 0)
+2026-12-05 21:08:10 [B3-pi18cm] SCORE 19/19
+2026-12-05 21:08:10 [B3-pi18cm] fini en 5 min (code 0, timeout 0)
+2026-12-05 21:11:03 [B3-pi18] SCORE 17/19
+2026-12-05 21:11:03 [B3-pi18] fini en 9 min (code 0, timeout 0)
+2026-12-05 21:15:26 [A1-pi18] temps max atteint
+2026-12-05 21:15:29 [A1-pi18on] temps max atteint
+2026-12-05 21:15:32 [A1-pi18cm] temps max atteint
+2026-12-05 21:15:36 [A1-pi18] SCORE 0/36
+2026-12-05 21:15:36 [A1-pi18] fini en 25 min (code 143, timeout 1)
+2026-12-05 21:15:39 [A1-pi18on] SCORE 36/36
+2026-12-05 21:15:39 [A1-pi18on] fini en 25 min (code 143, timeout 1)
+2026-12-05 21:15:42 [A1-pi18cm] SCORE 31/36
+2026-12-05 21:15:42 [A1-pi18cm] fini en 25 min (code 143, timeout 1)
+2026-12-05 21:15:57 [K1-pi18] lancement de pi18 sur clickfix (port 8101, max 60 min)
+2026-12-05 21:16:00 [K1-pi18on] lancement de pi18on sur clickfix (port 8102, max 60 min)
+2026-12-05 21:16:03 [K1-pi18cm] lancement de pi18cm sur clickfix (port 8103, max 60 min)
+2026-12-05 21:16:06 [A2-pi18] lancement de pi18 sur agenda (port 8104, max 60 min)
+2026-12-05 21:16:09 [A2-pi18on] lancement de pi18on sur agenda (port 8105, max 60 min)
+2026-12-05 21:16:12 [A2-pi18cm] lancement de pi18cm sur agenda (port 8106, max 60 min)
+2026-12-05 21:16:15 [K2-pi18] lancement de pi18 sur clickfix (port 8107, max 60 min)
+2026-12-05 21:16:18 [K2-pi18on] lancement de pi18on sur clickfix (port 8108, max 60 min)
+2026-12-05 21:16:21 [K2-pi18cm] lancement de pi18cm sur clickfix (port 8109, max 60 min)
+2026-12-05 21:18:21 [K1-pi18on] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:18:21 [K1-pi18on] fini en 2 min (code 0, timeout 0)
+2026-12-05 21:18:22 [A3-pi18on] lancement de pi18on sur agenda (port 8102, max 60 min)
+2026-12-05 21:19:24 [K1-pi18cm] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:19:24 [K1-pi18cm] fini en 3 min (code 0, timeout 0)
+2026-12-05 21:19:25 [A3-pi18cm] lancement de pi18cm sur agenda (port 8103, max 60 min)
+2026-12-05 21:19:38 [K1-pi18] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:19:38 [K1-pi18] fini en 3 min (code 0, timeout 0)
+2026-12-05 21:19:39 [A3-pi18] lancement de pi18 sur agenda (port 8101, max 60 min)
+2026-12-05 21:20:56 [K2-pi18] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:20:56 [K2-pi18] fini en 4 min (code 0, timeout 0)
+2026-12-05 21:26:40 [K2-pi18on] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:26:40 [K2-pi18on] fini en 10 min (code 0, timeout 0)
+2026-12-05 21:27:24 [A2-pi18cm] SCORE 34/36
+2026-12-05 21:27:24 [A2-pi18cm] fini en 11 min (code 0, timeout 0)
+2026-12-05 21:27:25 [K3-pi18cm] lancement de pi18cm sur clickfix (port 8106, max 60 min)
+2026-12-05 21:29:03 [K2-pi18cm] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:29:03 [K2-pi18cm] fini en 12 min (code 0, timeout 0)
+2026-12-05 21:29:08 [A2-pi18] SCORE 33/36
+2026-12-05 21:29:08 [A2-pi18] fini en 13 min (code 0, timeout 0)
+2026-12-05 21:29:09 [K3-pi18] lancement de pi18 sur clickfix (port 8104, max 60 min)
+2026-12-05 21:31:16 [K3-pi18cm] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:31:16 [K3-pi18cm] fini en 3 min (code 0, timeout 0)
+2026-12-05 21:34:00 [K3-pi18] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 21:34:00 [K3-pi18] fini en 4 min (code 0, timeout 0)
+2026-12-05 21:38:24 [A3-pi18on] SCORE 36/36
+2026-12-05 21:38:24 [A3-pi18on] fini en 20 min (code 0, timeout 0)
+2026-12-05 21:40:27 [T1-pi18] lancement de pi18 sur tomlfix (port 8201, max 60 min)
+2026-12-05 21:40:30 [T1-pi18on] lancement de pi18on sur tomlfix (port 8202, max 60 min)
+2026-12-05 21:40:33 [T1-pi18cm] lancement de pi18cm sur tomlfix (port 8203, max 60 min)
+2026-12-05 21:40:36 [T2-pi18] lancement de pi18 sur tomlfix (port 8204, max 60 min)
+2026-12-05 21:40:39 [T2-pi18on] lancement de pi18on sur tomlfix (port 8205, max 60 min)
+2026-12-05 21:40:42 [T2-pi18cm] lancement de pi18cm sur tomlfix (port 8206, max 60 min)
+2026-12-05 21:40:45 [T3-pi18] lancement de pi18 sur tomlfix (port 8207, max 60 min)
+2026-12-05 21:40:48 [T3-pi18on] lancement de pi18on sur tomlfix (port 8208, max 60 min)
+2026-12-05 21:40:51 [T3-pi18cm] lancement de pi18cm sur tomlfix (port 8209, max 60 min)
+2026-12-05 21:46:53 [A2-pi18on] SCORE 36/36
+2026-12-05 21:46:53 [A2-pi18on] fini en 30 min (code 0, timeout 0)
+2026-12-05 21:46:54 [K3-pi18on] lancement de pi18on sur clickfix (port 8105, max 60 min)
+2026-12-05 21:59:56 [T1-pi18cm] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 21:59:56 [T1-pi18cm] fini en 19 min (code 0, timeout 0)
+2026-12-05 22:01:18 [T3-pi18] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 22:01:18 [T3-pi18] fini en 20 min (code 0, timeout 0)
+2026-12-05 22:01:20 [T1-pi18] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 22:01:20 [T1-pi18] fini en 20 min (code 0, timeout 0)
+2026-12-05 22:03:19 [T2-pi18] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 22:03:19 [T2-pi18] fini en 22 min (code 0, timeout 0)
+2026-12-05 22:05:36 [K3-pi18on] SCORE 25/25 (bugs 11/11, non-régression 14/14)
+2026-12-05 22:05:36 [K3-pi18on] fini en 18 min (code 0, timeout 0)
+2026-12-05 22:08:55 [T2-pi18cm] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 22:08:55 [T2-pi18cm] fini en 28 min (code 0, timeout 0)
+2026-12-05 22:12:45 [T3-pi18cm] SCORE 26/26 (bugs 13/13, non-régression 13/13)
+2026-12-05 22:12:45 [T3-pi18cm] fini en 31 min (code 0, timeout 0)
+2026-12-05 22:16:46 [A3-pi18] SCORE 27/36
+2026-12-05 22:16:46 [A3-pi18] fini en 57 min (code 0, timeout 0)
+2026-12-05 22:19:32 [A3-pi18cm] temps max atteint
+2026-12-05 22:19:42 [A3-pi18cm] SCORE 34/36
+2026-12-05 22:19:42 [A3-pi18cm] fini en 60 min (code 143, timeout 1)
+FILE FINIE Sat Dec  5 22:19:42 CET 2026
+2026-12-05 22:40:37 [T1-pi18on] temps max atteint
+2026-12-05 22:40:46 [T2-pi18on] temps max atteint
+2026-12-05 22:40:47 [T1-pi18on] SCORE 13/26 (bugs 0/13, non-régression 13/13)
+2026-12-05 22:40:47 [T1-pi18on] fini en 60 min (code 143, timeout 1)
+2026-12-05 22:40:55 [T3-pi18on] temps max atteint
+2026-12-05 22:40:56 [T2-pi18on] SCORE 13/26 (bugs 0/13, non-régression 13/13)
+2026-12-05 22:40:56 [T2-pi18on] fini en 60 min (code 143, timeout 1)
+2026-12-05 22:41:05 [T3-pi18on] SCORE 13/26 (bugs 0/13, non-régression 13/13)
+2026-12-05 22:41:05 [T3-pi18on] fini en 60 min (code 143, timeout 1)
+FILE FINIE Sat Dec  5 22:41:05 CET 2026

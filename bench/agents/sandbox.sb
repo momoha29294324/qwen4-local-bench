@@ -1,0 +1,32 @@
+(version 1)
+(allow default)
+; Écritures autorisées seulement dans le dossier du run, le HOME isolé du harness et les dossiers temporaires.
+(deny file-write*)
+(allow file-write*
+  (subpath (param "WORK"))
+  (subpath (param "HHOME"))
+  (subpath "/private/tmp")
+  (subpath "/private/var/folders")
+  (subpath "/dev"))
+; Pas de lecture de la config perso de l'utilisateur, de ses documents (anciens sites, tests cachés)
+; ni des dossiers des autres runs. Seuls le dossier du run et le HOME isolé restent lisibles.
+(deny file-read*
+  (subpath "/Users/you/.claude")
+  (literal "/Users/you/.claude.json")
+  (subpath "/Users/you/.agents")
+  (subpath "/Users/you/.config/opencode")
+  (subpath "/Users/you/.pi")
+  (subpath "/Users/you/.qwen")
+  (subpath "/Users/you/.codex")
+  (subpath "/Users/you/Documents")
+  (subpath "/Users/Shared/bench-harness-runs"))
+(allow file-read*
+  (subpath (param "WORK"))
+  (subpath (param "HHOME")))
+; Les métadonnées (stat) restent permises partout : git et les harness remontent les dossiers parents.
+(allow file-read-metadata)
+; Pas d'ouverture de navigateur ni d'AppleScript pendant la nuit.
+(deny process-exec (literal "/usr/bin/open") (literal "/usr/bin/osascript"))
+; Aucune application de /Applications : Chrome plante à l'intérieur de cette protection (deux sandbox imbriquées),
+; et il ouvrirait des fenêtres « Keychain Not Found » avec le HOME isolé. Même règle pour tous les harness.
+(deny process-exec (regex #"^/Applications/"))

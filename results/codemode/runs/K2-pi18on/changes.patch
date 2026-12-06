@@ -1,0 +1,58 @@
+diff -ru -x _ tasks/clickfix/src/click/formatting.py runs-gpu/K2-pi18on/work/src/click/formatting.py
+--- tasks/clickfix/src/click/formatting.py	2026-12-05 21:10:34
++++ runs-gpu/K2-pi18on/work/src/click/formatting.py	2026-12-05 21:21:33
+@@ -71,7 +71,7 @@
+         if not buf:
+             return
+         if buf[0].strip() == "\b":
+-            p.append((indent or 0, True, " ".join(buf[1:])))
++            p.append((indent or 0, True, "\n".join(buf[1:])))
+         else:
+             p.append((indent or 0, False, " ".join(buf)))
+         del buf[:]
+diff -ru -x _ tasks/clickfix/src/click/parser.py runs-gpu/K2-pi18on/work/src/click/parser.py
+--- tasks/clickfix/src/click/parser.py	2026-12-05 21:10:34
++++ runs-gpu/K2-pi18on/work/src/click/parser.py	2026-12-05 21:21:33
+@@ -504,7 +504,7 @@
+         # supporting explicitly attached values.  In any case, we will try
+         # to long match the option first.
+         if "=" in arg:
+-            long_opt, explicit_value = arg.rsplit("=", 1)
++            long_opt, explicit_value = arg.split("=", 1)
+         else:
+             long_opt = arg
+         norm_long_opt = normalize_opt(long_opt, self.ctx)
+diff -ru -x _ tasks/clickfix/src/click/types.py runs-gpu/K2-pi18on/work/src/click/types.py
+--- tasks/clickfix/src/click/types.py	2026-12-05 21:10:34
++++ runs-gpu/K2-pi18on/work/src/click/types.py	2026-12-05 21:24:08
+@@ -125,8 +125,11 @@
+         then leading and trailing whitespace is ignored.  Otherwise, leading
+         and trailing splitters usually lead to empty items being included.
+         """
+-        return (rv or "").split(self.envvar_list_splitter or ",")
++        if self.envvar_list_splitter is None:
++            return (rv or "").split()
+ 
++        return (rv or "").split(self.envvar_list_splitter)
++
+     def fail(
+         self,
+         message: str,
+@@ -291,7 +294,7 @@
+             }
+ 
+         if normed_value in normed_choices:
+-            return normed_choices[normed_value] if self.case_sensitive else value
++            return normed_choices[normed_value]
+ 
+         choices_str = ", ".join(map(repr, self.choices))
+         self.fail(
+@@ -537,7 +540,7 @@
+         if not open:
+             return bound
+ 
+-        return bound - dir
++        return bound + dir
+ 
+ 
+ class FloatParamType(_NumberParamTypeBase):

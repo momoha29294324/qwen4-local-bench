@@ -1,0 +1,75 @@
+diff -ru -x _ tasks/tomlfix/tomlkit/_utils.py runs-gpu/T1-pi18/work/tomlkit/_utils.py
+--- tasks/tomlfix/tomlkit/_utils.py	2026-12-05 21:39:52
++++ runs-gpu/T1-pi18/work/tomlkit/_utils.py	2026-12-05 21:54:29
+@@ -64,7 +64,7 @@
+             else:
+                 sign = m.group(11)[0]
+                 hour_offset, minute_offset = int(m.group(12)), int(m.group(13))
+-                offset = timedelta(seconds=hour_offset * 3600 - minute_offset * 60)
++                offset = timedelta(seconds=hour_offset * 3600 + minute_offset * 60)
+                 if sign == "-":
+                     offset = -offset
+ 
+@@ -128,22 +128,30 @@
+     start = 0
+ 
+     def flush(inc=1):
++        nonlocal start
+         if start != i:
+             res.append(s[start:i])
++        start = i
+ 
+         return i + inc
+ 
+-    found_sequences = {seq for seq in escape_sequences if seq in s}
++    found_sequences = {
++        seq for seq in escape_sequences if seq in s
++    }
++    # Longest sequences first so that e.g. '"""' is matched before '"'
++    sorted_sequences = sorted(found_sequences, key=len, reverse=True)
+ 
+     i = 0
+     while i < len(s):
+-        for seq in found_sequences:
++        for seq in sorted_sequences:
+             seq_len = len(seq)
+             if s[i:].startswith(seq):
+                 start = flush(seq_len)
+                 res.append(_compact_escapes.get(seq) or _unicode_escape(seq))
+                 i += seq_len  # fast-forward escape sequence
+-        i += 1
++                break
++        else:
++            i += 1
+ 
+     flush()
+ 
+diff -ru -x _ tasks/tomlfix/tomlkit/items.py runs-gpu/T1-pi18/work/tomlkit/items.py
+--- tasks/tomlfix/tomlkit/items.py	2026-12-05 21:39:52
++++ runs-gpu/T1-pi18/work/tomlkit/items.py	2026-12-05 21:55:10
+@@ -1223,7 +1223,9 @@
+         self._index_map.clear()
+         index = 0
+         for i, v in enumerate(self._value):
+-            if v.value is None:
++            if v.value is None or isinstance(v.value, Null):
++                # Skip groups without a real value (e.g. comment-only lines
++                # hold a Null placeholder), matching the list view of the array
+                 continue
+             self._index_map[index] = i
+             index += 1
+diff -ru -x _ tasks/tomlfix/tomlkit/parser.py runs-gpu/T1-pi18/work/tomlkit/parser.py
+--- tasks/tomlfix/tomlkit/parser.py	2026-12-05 21:39:52
++++ runs-gpu/T1-pi18/work/tomlkit/parser.py	2026-12-05 21:54:50
+@@ -697,7 +697,10 @@
+             digits = "[0-9]"
+             base = 16
+ 
+-        # Underscores should be surrounded by digits
++        # Underscores should be surrounded by digits (hex digits count as
++        # digits too, so e.g. 0xDEAD_BEEF is valid)
++        if raw.startswith("0x"):
++            digits = "[0-9a-fA-F]"
+         clean = re.sub(f"(?i)(?<={digits})_(?={digits})", "", raw).lower()
+ 
+         if "_" in clean:

@@ -1,0 +1,29 @@
+SCORE 26/26 (bugs 13/13, non-régression 13/13)
+test_i1_minus_half (test_hidden_grader.Issues.test_i1_minus_half) ... ok
+test_i1_plus_half (test_hidden_grader.Issues.test_i1_plus_half) ... ok
+test_i1_plus_quarter (test_hidden_grader.Issues.test_i1_plus_quarter) ... ok
+test_i2_firmware (test_hidden_grader.Issues.test_i2_firmware) ... ok
+test_i2_hex_letters (test_hidden_grader.Issues.test_i2_hex_letters) ... ok
+test_i2_hex_lower (test_hidden_grader.Issues.test_i2_hex_lower) ... ok
+test_i3_double_quote (test_hidden_grader.Issues.test_i3_double_quote) ... ok
+test_i3_newlines (test_hidden_grader.Issues.test_i3_newlines) ... ok
+test_i3_unc (test_hidden_grader.Issues.test_i3_unc) ... ok
+test_i4_del (test_hidden_grader.Issues.test_i4_del) ... ok
+test_i4_del_last (test_hidden_grader.Issues.test_i4_del_last) ... ok
+test_i4_insert (test_hidden_grader.Issues.test_i4_insert) ... ok
+test_i4_setitem (test_hidden_grader.Issues.test_i4_setitem) ... ok
+test_r_array_no_comments (test_hidden_grader.Regressions.test_r_array_no_comments) ... ok
+test_r_bad_hex_digit (test_hidden_grader.Regressions.test_r_bad_hex_digit) ... ok
+test_r_bad_underscore (test_hidden_grader.Regressions.test_r_bad_underscore) ... ok
+test_r_dec_underscore (test_hidden_grader.Regressions.test_r_dec_underscore) ... ok
+test_r_escape_simple (test_hidden_grader.Regressions.test_r_escape_simple) ... ok
+test_r_float (test_hidden_grader.Regressions.test_r_float) ... ok
+test_r_keep_comments (test_hidden_grader.Regressions.test_r_keep_comments) ... ok
+test_r_list_view (test_hidden_grader.Regressions.test_r_list_view) ... ok
+test_r_local_dt (test_hidden_grader.Regressions.test_r_local_dt) ... ok
+test_r_plain_string (test_hidden_grader.Regressions.test_r_plain_string) ... ok
+test_r_roundtrip_unchanged (test_hidden_grader.Regressions.test_r_roundtrip_unchanged) ... ok
+test_r_tz_whole (test_hidden_grader.Regressions.test_r_tz_whole) ... ok
+test_r_tz_z (test_hidden_grader.Regressions.test_r_tz_z) ... ok
+Ran 26 tests in 0.002s
+OK

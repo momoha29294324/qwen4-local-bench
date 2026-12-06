@@ -1,0 +1,27 @@
+# id|tâche|harness|température|effort|minutes max
+# 1. Par harness : le site (même PROMPT.md que le test à l'aveugle), puis l'agenda (36 tests cachés, note automatique)
+A1-claude|site|claude|0.6|high|100
+G1-claude|agenda|claude|0.6|high|60
+A2-qwen|site|qwen|0.6|high|100
+G2-qwen|agenda|qwen|0.6|high|60
+A3-opencode|site|opencode|0.6|high|100
+G3-opencode|agenda|opencode|0.6|high|60
+A4-pi|site|pi|0.6|high|100
+G4-pi|agenda|pi|0.6|high|60
+A5-hermes|site|hermes|0.6|high|100
+# G5-hermes|agenda|hermes|0.6|high|60   (retiré 07:40 : l'utilisateur « peut-être pas l'agenda pour Hermes, harness d'agent business, pas de code »)
+# --- Reporté le 2026-12-05 à 07:20 par l'utilisateur (« on laisse Hermes finir, le reste pour une prochaine fois ») : voir queue-later.txt ---
+# A6-codex|site|codex|0.6|high|100
+# G6-codex|agenda|codex|0.6|high|60
+# 2. Température 1,0 (recommandée par Qwen) sur l'agenda, avec OpenCode (à comparer à G3)
+# T1-opencode-t1|agenda|opencode|1.0|high|60
+# 2b. Sans réflexion (off, réglages recommandés par Qwen : temp 0,7, top_p 0,8, presence_penalty 1,5) et réflexion courte (low)
+# O1-opencode-off|agenda|opencode|0.7|off|60
+# O2-opencode-low|agenda|opencode|0.6|low|60
+# 3. Deuxième essai de l'agenda pour chaque harness (mesurer la part de hasard)
+# H1-claude-r2|agenda|claude|0.6|high|60
+# H2-qwen-r2|agenda|qwen|0.6|high|60
+# H3-opencode-r2|agenda|opencode|0.6|high|60
+# H4-pi-r2|agenda|pi|0.6|high|60
+# H5-hermes-r2|agenda|hermes|0.6|high|60
+# H6-codex-r2|agenda|codex|0.6|high|60

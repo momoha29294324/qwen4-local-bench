@@ -1,0 +1,20 @@
+# Bench codemode off (pi18) / on (pi18on) / only (pi18cm), GPU Verda, 2026-12-05 soir
+# id|tâche|harness|temp|effort|minutes max
+B1-pi18|bugfix|pi18|0.6|high|25
+B1-pi18on|bugfix|pi18on|0.6|high|25
+B1-pi18cm|bugfix|pi18cm|0.6|high|25
+A1-pi18|agenda|pi18|0.6|high|25
+A1-pi18on|agenda|pi18on|0.6|high|25
+A1-pi18cm|agenda|pi18cm|0.6|high|25
+B2-pi18|bugfix|pi18|0.6|high|25
+B2-pi18on|bugfix|pi18on|0.6|high|25
+B2-pi18cm|bugfix|pi18cm|0.6|high|25
+A2-pi18|agenda|pi18|0.6|high|25
+A2-pi18on|agenda|pi18on|0.6|high|25
+A2-pi18cm|agenda|pi18cm|0.6|high|25
+B3-pi18|bugfix|pi18|0.6|high|25
+B3-pi18on|bugfix|pi18on|0.6|high|25
+B3-pi18cm|bugfix|pi18cm|0.6|high|25
+A3-pi18|agenda|pi18|0.6|high|25
+A3-pi18on|agenda|pi18on|0.6|high|25
+A3-pi18cm|agenda|pi18cm|0.6|high|25

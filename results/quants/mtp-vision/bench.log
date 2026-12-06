@@ -1,0 +1,54 @@
+Bench MTP + vision — Sat Dec  5 20:02:54 CET 2026
+départ : 20:02:54 swap 374.19M swapouts 44068 System-wide memory free percentage: 82%
+
+=== iq2m_mtp1_A (vision 0) début : 20:02:54 swap 374.19M swapouts 44068 System-wide memory free percentage: 82%
+Chargement de Qwen4 (profil 128k, effort high, MTP oui, vision non)... Ferme Chrome, Codex et les autres applis gourmandes.
+Prêt : http://127.0.0.1:8002/v1 (profil 128k, effort high, MTP oui, vision non, température 0.6). Dans OpenCode : qwen4/128k
+217751 tokens de corpus disponibles
+iq2m_mtp1_A ctx   2048 essai 0: prefill   489.9 tok/s · génération 39.59 tok/s · lu sur SSD 566 Mo · RAM libre 13 %
+iq2m_mtp1_A ctx   2048 essai 1: prefill   502.3 tok/s · génération 41.35 tok/s · lu sur SSD 375 Mo · RAM libre 13 %
+217751 tokens de corpus disponibles
+iq2m_mtp1_A ctx  49152 essai 0: prefill   415.1 tok/s · génération 39.74 tok/s · lu sur SSD 8589 Mo · RAM libre 12 %
+iq2m_mtp1_A ctx  98304 essai 0: prefill   392.3 tok/s · génération 44.23 tok/s · lu sur SSD 15843 Mo · RAM libre 13 %
+--- iq2m_mtp1_A fin : 20:09:48 swap 374.19M swapouts 44068 System-wide memory free percentage: 13%
+serveur vivant : {"status":"ok"}
+0.21.981.635 I slot print_timing: id  0 | task 0 | draft acceptance = 0.55488 (   91 accepted /   164 generated), mean len =  1.55
+0.32.236.382 I slot print_timing: id  0 | task 168 | draft acceptance = 0.63871 (   99 accepted /   155 generated), mean len =  1.64
+2.37.223.716 I slot print_timing: id  0 | task 328 | draft acceptance = 0.67105 (  102 accepted /   152 generated), mean len =  1.67
+6.53.624.770 I slot print_timing: id  0 | task 508 | draft acceptance = 0.96154 (  125 accepted /   130 generated), mean len =  1.96
+
+=== iq2m_mtp1_vision_B (vision 1) début : 20:09:48 swap 374.19M swapouts 44068 System-wide memory free percentage: 13%
+Chargement de Qwen4 (profil 128k, effort high, MTP oui, vision oui)... Ferme Chrome, Codex et les autres applis gourmandes.
+Prêt : http://127.0.0.1:8002/v1 (profil 128k, effort high, MTP oui, vision oui, température 0.6). Dans OpenCode : qwen4/128k
+iq2m_mtp1_vision_B : 4 questions à poser (0 déjà faites)
+  4/4 en 31 s
+après les images : 20:10:27 swap 374.19M swapouts 44068 System-wide memory free percentage: 14%
+217751 tokens de corpus disponibles
+iq2m_mtp1_vision_B ctx   2048 essai 0: prefill   495.6 tok/s · génération 39.15 tok/s · lu sur SSD 542 Mo · RAM libre 13 %
+iq2m_mtp1_vision_B ctx   2048 essai 1: prefill   496.8 tok/s · génération 41.03 tok/s · lu sur SSD 373 Mo · RAM libre 11 %
+217751 tokens de corpus disponibles
+iq2m_mtp1_vision_B ctx  49152 essai 0: prefill   418.1 tok/s · génération 40.91 tok/s · lu sur SSD 9248 Mo · RAM libre 10 %
+iq2m_mtp1_vision_B ctx  98304 essai 0: prefill   393.7 tok/s · génération 44.09 tok/s · lu sur SSD 16559 Mo · RAM libre 10 %
+--- iq2m_mtp1_vision_B fin : 20:17:08 swap 366.19M swapouts 44068 System-wide memory free percentage: 10%
+serveur vivant : {"status":"ok"}
+0.48.741.334 I slot print_timing: id  0 | task 552 | draft acceptance = 0.55488 (   91 accepted /   164 generated), mean len =  1.55
+0.59.088.290 I slot print_timing: id  0 | task 720 | draft acceptance = 0.63871 (   99 accepted /   155 generated), mean len =  1.64
+3.03.036.609 I slot print_timing: id  0 | task 880 | draft acceptance = 0.67105 (  102 accepted /   152 generated), mean len =  1.67
+7.18.527.882 I slot print_timing: id  0 | task 1060 | draft acceptance = 0.96154 (  125 accepted /   130 generated), mean len =  1.96
+
+=== iq2m_mtp1_A2 (vision 0) début : 20:17:08 swap 366.19M swapouts 44068 System-wide memory free percentage: 10%
+Chargement de Qwen4 (profil 128k, effort high, MTP oui, vision non)... Ferme Chrome, Codex et les autres applis gourmandes.
+Prêt : http://127.0.0.1:8002/v1 (profil 128k, effort high, MTP oui, vision non, température 0.6). Dans OpenCode : qwen4/128k
+217751 tokens de corpus disponibles
+iq2m_mtp1_A2 ctx   2048 essai 0: prefill   488.1 tok/s · génération 39.33 tok/s · lu sur SSD 483 Mo · RAM libre 14 %
+iq2m_mtp1_A2 ctx   2048 essai 1: prefill   499.3 tok/s · génération 41.21 tok/s · lu sur SSD 336 Mo · RAM libre 14 %
+217751 tokens de corpus disponibles
+iq2m_mtp1_A2 ctx  49152 essai 0: prefill   414.0 tok/s · génération 39.73 tok/s · lu sur SSD 7928 Mo · RAM libre 13 %
+--- iq2m_mtp1_A2 fin : 20:19:42 swap 366.19M swapouts 44068 System-wide memory free percentage: 13%
+serveur vivant : {"status":"ok"}
+0.17.890.133 I slot print_timing: id  0 | task 0 | draft acceptance = 0.55488 (   91 accepted /   164 generated), mean len =  1.55
+0.28.189.190 I slot print_timing: id  0 | task 168 | draft acceptance = 0.63871 (   99 accepted /   155 generated), mean len =  1.64
+2.33.462.912 I slot print_timing: id  0 | task 328 | draft acceptance = 0.67105 (  102 accepted /   152 generated), mean len =  1.67
+Qwen4 arrêté, mémoire libérée.
+
+FIN : 20:19:46 swap 366.19M swapouts 44068 System-wide memory free percentage: 83%

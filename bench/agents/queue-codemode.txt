@@ -1,0 +1,15 @@
+# Bench codemode v2 (2026-12-05) : Pi 1.8.0 sans codemode (pi18) contre codemode « only » (pi18cm). 2 h max.
+# Site retiré (91 % du travail = écriture de fichiers : rien à gagner pour le codemode).
+# bugfix = beaucoup de lectures/recherches/petites retouches (≈ 96 Ko de fichiers) : là où le codemode devrait gagner.
+# Ordre alterné par paires : si l'heure limite coupe la fin, les paires faites restent comparables.
+# id|tâche|harness|température|effort|minutes max
+K7-pi18|smoke|pi18|0.6|high|8
+K8-pi18cm|smoke|pi18cm|0.6|high|8
+B1-pi18|bugfix|pi18|0.6|high|25
+B2-pi18cm|bugfix|pi18cm|0.6|high|25
+C1-pi18|agenda|pi18|0.6|high|25
+C2-pi18cm|agenda|pi18cm|0.6|high|25
+B3-pi18cm|bugfix|pi18cm|0.6|high|25
+B4-pi18|bugfix|pi18|0.6|high|25
+C3-pi18cm|agenda|pi18cm|0.6|high|25
+C4-pi18|agenda|pi18|0.6|high|25

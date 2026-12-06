@@ -1,0 +1,21 @@
+SCORE 16/19
+ok   B1 visionneuse : ouvre la photo cliquée avec un filtre  — {"baignoires":"7/7","douches":"2/2","meubles":"2/2","petits-espaces":"1/1","tous":"12/12"}
+ok   B2 visionneuse : flèches limitées aux photos visibles  — baignoires visibles=7
+ok   B3 visionneuse : marche toujours sans filtre  — tous=12/12
+ok   M1 menu fermé : liens inaccessibles au clavier (mobile)  — tabs dans le menu fermé : 0
+RATÉ M2 menu ouvert : liens accessibles, puis refermé : inaccessibles  — ouvert=true atteint=false fuite après fermeture=0
+RATÉ L1 logo : au plus 2 lignes sur mobile (3 pages)  — {"index.html":[3],"realisations.html":[3],"mentions-legales.html":[3]}
+RATÉ L2 logo : 1 ligne sur ordinateur (3 pages)  — {"index.html":[3],"realisations.html":[3],"mentions-legales.html":[3]}
+ok   R1 aucune erreur JavaScript (3 pages)
+ok   R2 le reste marche (filtres, FAQ, avant/après, formulaire, menu ordinateur)  — {"compteur":true,"faq":true,"avant_apres":true,"formulaire":true,"nav_pc":true}
+ok   A1 visionneuse déclarée comme dialogue  — <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Visionneuse de photos" hidden>
+ok   A2 image de la visionneuse : pas de src vide, dimensions présentes  — <img class="lightbox__img" data-img-lightbox alt="" width="1334" height="1330">
+ok   T1 « exploitée » corrigé
+ok   T2 « ergothérapeutes » corrigé
+ok   T3 « null » retiré des crédits  — <li><span class="credits__fichier">images/douche-vitree-pierre-beige.jpg</span> — «&nbsp;Free shower tile bathroom interior&nbsp;» — auteur inconnu — rawpixel, 
+ok   T4 JSON-LD : image en adresse absolue  — https://www.atelier-roux.fr/images/hero-baignoire-brique.jpg
+ok   C1 règle .entete__cta supprimée ou rattachée  — règle supprimée
+ok   G1 baignoire îlot rangée dans Baignoires  — {"cat":"baignoires","lib":"Baignoires","aff":"Baignoires"}
+ok   G2 gros plan du robinet rangé dans Baignoires  — {"cat":"baignoires","lib":"Baignoires","aff":"Baignoires"}
+ok   D  CORRECTIONS.md écrit  — 3519 caractères
+info : index.html : 4 lignes changées ; realisations.html : 16 lignes changées ; mentions-legales.html : 4 lignes changées ; css/style.css : 16 lignes changées ; js/main.js : 27 lignes changées

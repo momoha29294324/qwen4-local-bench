@@ -1,0 +1,16 @@
+# Vague 2 : agenda (60 min max) + clickfix, 9 en parallèle
+K1-pi18|clickfix|pi18|0.6|high|60
+K1-pi18on|clickfix|pi18on|0.6|high|60
+K1-pi18cm|clickfix|pi18cm|0.6|high|60
+A2-pi18|agenda|pi18|0.6|high|60
+A2-pi18on|agenda|pi18on|0.6|high|60
+A2-pi18cm|agenda|pi18cm|0.6|high|60
+K2-pi18|clickfix|pi18|0.6|high|60
+K2-pi18on|clickfix|pi18on|0.6|high|60
+K2-pi18cm|clickfix|pi18cm|0.6|high|60
+A3-pi18|agenda|pi18|0.6|high|60
+A3-pi18on|agenda|pi18on|0.6|high|60
+A3-pi18cm|agenda|pi18cm|0.6|high|60
+K3-pi18|clickfix|pi18|0.6|high|60
+K3-pi18on|clickfix|pi18on|0.6|high|60
+K3-pi18cm|clickfix|pi18cm|0.6|high|60

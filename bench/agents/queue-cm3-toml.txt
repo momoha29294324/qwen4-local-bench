@@ -1,0 +1,10 @@
+# Vague 3 : tomlfix (4 bugs vicieux dans tomlkit), off / on / only × 3
+T1-pi18|tomlfix|pi18|0.6|high|60
+T1-pi18on|tomlfix|pi18on|0.6|high|60
+T1-pi18cm|tomlfix|pi18cm|0.6|high|60
+T2-pi18|tomlfix|pi18|0.6|high|60
+T2-pi18on|tomlfix|pi18on|0.6|high|60
+T2-pi18cm|tomlfix|pi18cm|0.6|high|60
+T3-pi18|tomlfix|pi18|0.6|high|60
+T3-pi18on|tomlfix|pi18on|0.6|high|60
+T3-pi18cm|tomlfix|pi18cm|0.6|high|60

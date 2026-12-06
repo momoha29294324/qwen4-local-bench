@@ -1,0 +1,27 @@
+# nom<TAB>dépôt Hugging Face<TAB>fichiers à prendre (motifs --include, séparés par des espaces)<TAB>taille Go (approx.)
+# --- référence : cœur Q8_0 + table PLE BF16 (la plus précise) ---
+ref_q8	unsloth/Qwen4-35B-A3B-GGUF	Q8_0/*-00001-of-00002.gguf engram/*BF16*	79
+mmproj	unsloth/Qwen4-35B-A3B-GGUF	mmproj-F16.gguf	0.9
+# --- tables PLE (engram) seules ---
+ple_q8	unsloth/Qwen4-35B-A3B-GGUF	engram/*Q8_0*	22
+ple_q5_1	unsloth/Qwen4-35B-A3B-GGUF	engram/*Q5_1*	15
+ple_mxfp4	Synchopate/Qwen4-35B-A3B-MaxQ-GGUF	Qwen4-35B-A3B-engram-MXFP4.gguf	11
+ple_sq2	Synchopate/Qwen4-35B-A3B-MaxQ-GGUF	Qwen4-35B-A3B-engram-SignedQ2_0.gguf	6
+ple_q1	kineticforge/Particle-Qwen4-35B-A3B-IQ2-Q1-PLE	Qwen4-35B-A3B-PLE-Q1_0.gguf	3
+# --- cœurs (la partie 2 = table PLE IQ4_NL n'est prise qu'une fois, avec UD-IQ3_XXS) ---
+ud_iq3_xxs	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ3_XXS/*	29
+ud_iq2_m	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ2_M/*-00001-of-00002.gguf	15
+ud_q2_k_xl	unsloth/Qwen4-35B-A3B-GGUF	UD-Q2_K_XL/*-00001-of-00002.gguf	16
+ud_iq3_s	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ3_S/*-00001-of-00002.gguf	18
+ud_iq4_xs	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ4_XS/*-00001-of-00002.gguf	21
+klx_iq1_m	KarLexAI/Qwen4-35B-A3B-GGUF	*KLX-IQ1_M.gguf	20
+klx_iq2_s	KarLexAI/Qwen4-35B-A3B-GGUF	*KLX-IQ2_S.gguf	25
+ggml_q2_k	ggml-org/Qwen4-35B-A3B-GGUF	*Q2_K*	28
+ad_iq2_q2	AtomicChat/Qwen4-35B-A3B-GGUF	*AD-IQ2-Quality-v2.gguf	23
+apex_mini	IsValorum/Qwen4-35B-A3B-VAL-APEX-MiniPlus-V3-GGUF	*VAL-APEX-MiniPlus-V3-0000*-of-00002.gguf	27
+apex_nano	IsValorum/Qwen4-35B-A3B-VAL-APEX-NanoPlus-V3-GGUF	*VAL-APEX-NanoPlus-V3-0000*-of-00002.gguf	24
+aretaic19	aretaic/Qwen4-35B-A3B-19GiB-GGUF	w3c_t2_1900_zero_iq2_bal.gguf	20.4
+maxq16	Synchopate/Qwen4-35B-A3B-MaxQ-GGUF	Synchopate-Qwen4-35B-A3B-MaxQ-16GB.gguf	12
+# --- pour les versions maison (session 1, étape 3) ---
+bf16	unsloth/Qwen4-35B-A3B-GGUF	BF16/*	113
+reap50	MubitLabs/Mubit-Qwen4-35B-A3B-CodeSec-REAP-50pct	*	80

@@ -1,0 +1,47 @@
+diff -ru -x _ tasks/tomlfix/tomlkit/_utils.py runs-gpu/T2-pi18cm/work/tomlkit/_utils.py
+--- tasks/tomlfix/tomlkit/_utils.py	2026-12-05 21:39:52
++++ runs-gpu/T2-pi18cm/work/tomlkit/_utils.py	2026-12-05 22:02:40
+@@ -64,7 +64,7 @@
+             else:
+                 sign = m.group(11)[0]
+                 hour_offset, minute_offset = int(m.group(12)), int(m.group(13))
+-                offset = timedelta(seconds=hour_offset * 3600 - minute_offset * 60)
++                offset = timedelta(seconds=hour_offset * 3600 + minute_offset * 60)
+                 if sign == "-":
+                     offset = -offset
+ 
+@@ -143,7 +143,9 @@
+                 start = flush(seq_len)
+                 res.append(_compact_escapes.get(seq) or _unicode_escape(seq))
+                 i += seq_len  # fast-forward escape sequence
+-        i += 1
++                break
++        else:
++            i += 1
+ 
+     flush()
+ 
+diff -ru -x _ tasks/tomlfix/tomlkit/items.py runs-gpu/T2-pi18cm/work/tomlkit/items.py
+--- tasks/tomlfix/tomlkit/items.py	2026-12-05 21:39:52
++++ runs-gpu/T2-pi18cm/work/tomlkit/items.py	2026-12-05 22:02:40
+@@ -1223,7 +1223,7 @@
+         self._index_map.clear()
+         index = 0
+         for i, v in enumerate(self._value):
+-            if v.value is None:
++            if v.value is None or isinstance(v.value, Null):
+                 continue
+             self._index_map[index] = i
+             index += 1
+diff -ru -x _ tasks/tomlfix/tomlkit/parser.py runs-gpu/T2-pi18cm/work/tomlkit/parser.py
+--- tasks/tomlfix/tomlkit/parser.py	2026-12-05 21:39:52
++++ runs-gpu/T2-pi18cm/work/tomlkit/parser.py	2026-12-05 22:02:40
+@@ -694,7 +694,7 @@
+             digits = "[0-7]"
+             base = 8
+         elif raw.startswith("0x"):
+-            digits = "[0-9]"
++            digits = "[0-9a-f]"
+             base = 16
+ 
+         # Underscores should be surrounded by digits
