@@ -107,10 +107,11 @@ What we take from it:
 - **`on` is a trap with this model.** On tomlfix, all 3 `on` runs made 231–441 bash calls each and **modified zero files** before the 60-min limit. With both tools and scripts available, Qwen loops.
 - **`only` used 25–30 % fewer turns** than `off` on the bug-hunting tasks, with the same success rate. Output tokens were mixed: fewer on bugfix and clickfix, more on tomlfix, where the model writes longer scripts.
 - Agenda (mostly writing new code) is noisy, and `on` happened to win there.
+- On mdfix (section 5), `only` cost more tokens than `off`. Code mode helps when the work is exploring and searching, not when it is careful reading and editing.
 
 All runs: [results/codemode/runs.csv](results/codemode/runs.csv), per-run patches and the model's own fix notes in [results/codemode/runs/](results/codemode/runs/).
 
-## 5. mdfix — the "vicious" task (in progress)
+## 5. mdfix — the "vicious" task
 
 Six tickets written by "non-developers" against **Python-Markdown 3.7** ([tasks/mdfix](tasks/mdfix)):
 - four real bugs with misleading descriptions;
@@ -119,7 +120,20 @@ Six tickets written by "non-developers" against **Python-Markdown 3.7** ([tasks/
 
 A hidden suite of 29 checks covers the bugs, non-regression, the false ticket and the new extension. The reference solution scores 29/29, the bugged source 14/29.
 
-Night run on the Mac (UD-IQ2_M + MTP, 128K): Pi 1.8 `off` vs `only`, 3 runs each, 90 min max. *Results will be added here.*
+Night of 2026-12-06 on the Mac (UD-IQ2_M + MTP, 128K, temp 0.6, effort high): Pi 1.8 `off` vs `only`, 3 runs each, alternating order.
+
+| Run | Mode | Score | Minutes | Turns | Output tokens | Max context |
+|---|---|---|---|---|---|---|
+| M1 | off | 29/29 | 8.2 | 25 | 17.6K | 48.5K |
+| M2 | off | 29/29 | 11.9 | 40 | 27.3K | 62.6K |
+| M3 | off | 29/29 | 9.7 | 36 | 21.5K | 58.6K |
+| M1 | only | 29/29 | 16.4 | 42 | 33.5K | 78.5K |
+| M2 | only | 29/29 | 14.4 | 32 | 35.4K | 64.1K |
+| M3 | only | 29/29 | 11.3 | 32 | 27.5K | 52.0K |
+
+- **6/6 perfect scores.** Every run found all four bugs, implemented the extension and left the false ticket alone. The "vicious" task was not vicious enough for this 3B-active model at 2 bits.
+- **Code mode lost here.** The medians were 36 turns and 21.5K output tokens for `off`, against 32 turns and 33.5K tokens for `only` (+56 % tokens, +30 % time). When every ticket needs careful reading and a small edit, scripts add reasoning without saving round-trips.
+- **Real-session speed: 43–46 tok/s** generation during the agent runs, up to 78K context, with zero errors.
 
 ## Repository layout
 

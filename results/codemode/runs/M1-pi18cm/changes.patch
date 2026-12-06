@@ -1,0 +1,219 @@
+diff -ruN -x __pycache__ mdfix/FIXES.md /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/FIXES.md
+--- mdfix/FIXES.md	1970-01-01 01:00:00
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/FIXES.md	2026-12-06 02:06:34
+@@ -0,0 +1,95 @@
++# FIXES
++
++Fixes for the tickets in `ISSUES.md`. Each claim was reproduced/verified against the library
++source before changing anything. Only real bugs were changed; fixes are minimal.
++
++## DOC-101: Widgets disappear at the bottom of long pages — FIXED (real bug)
++
++**Found:** Raw HTML (inline HTML spans, block divs, etc.) is stashed during parsing and replaced
++by placeholders like `\x02wzxhzdk:<n>\x03`, which a postprocessor swaps back for the real HTML
++at the end. In `markdown/postprocessors.py`, `RawHtmlPostprocessor.run()` built its matching
++regex with `util.HTML_PLACEHOLDER % r'([0-9])'` — a **single digit**. Any placeholder with an
++index of 10 or more (i.e. any document that stashes 10+ HTML blocks, which long pages do) was
++never matched and stayed in the output as the "random letters and a number" the team saw
++(reproduced: 15 stashed spans left `wzxhzdk:10`-style garbage in the output).
++
++**Changed:** `markdown/postprocessors.py`, `RawHtmlPostprocessor.run()`:
++regex pattern `r'([0-9])'` → `r'([0-9]+)'` (matches the upstream implementation).
++
++## DOC-102: The build crashes on the French docs — FIXED (real bug)
++
++**Found:** With `markdown.extensions.toc` enabled, any heading containing non-ASCII characters
++crashed with `UnicodeEncodeError: 'ascii' codec can't encode character '\u0301'`. The default
++`slugify()` in `markdown/extensions/toc.py` normalizes the heading with NFKD (which splits
++`é` into `e` + combining accent) and then called `value.encode('ascii')` **without** the
++`'ignore'` error handler, so the combining marks raised. English headings are pure ASCII,
++which is why only French pages crashed.
++
++**Changed:** `markdown/extensions/toc.py`, `slugify()`:
++`value.encode('ascii').decode('ascii')` → `value.encode('ascii', 'ignore').decode('ascii')`
++(combining marks are dropped, `Café` → `cafe`, matching upstream).
++
++## DOC-103: Table of contents links jump to the wrong place — FIXED (real bug)
++
++**Found:** `unique()` in `markdown/extensions/toc.py` (which assigns unique heading ids like
++`foo`, `foo_1`, `foo_2`…) used an `if` where a loop is needed: when a generated id was already
++taken, it appended the suffix only **once**. Reproduced with `# Foo / # Foo / # Foo_1 / # Foo`:
++the fourth heading got id `foo_1` — a duplicate of the second heading — so its TOC entry jumped
++to the wrong section. (This was only observable once DOC-102 was fixed.)
++
++**Changed:** `markdown/extensions/toc.py`, `unique()`: `if id in ids or not id:` →
++`while id in ids or not id:` so suffixes are appended until the id is unique (matches upstream).
++
++## DOC-104: Line breaks are ignored — NOT A BUG (no change)
++
++**Found:** Verified the library behaves correctly and exactly as standard Markdown specifies:
++
++- `a  \nb` (two trailing spaces) → `<p>a<br />\nb</p>` — a hard break works.
++- `a\nb` (single newline) → `<p>a\nb</p>` — a soft break, i.e. one line of text. This is
++  Gruber's Markdown spec and is why the docs team's two-lines-in-a-paragraph source renders
++  on one line.
++
++Making single newlines render as `<br>` would change the meaning of every existing document
++(paragraphs would no longer wrap as prose), so this is correct behaviour that must not be
++changed. The reporter should end lines with two spaces (or use a blank line for a new
++paragraph) — or enable the bundled `nl2br` extension if they truly want every newline to
++become `<br>`.
++
++**Changed:** nothing.
++
++## DOC-105: Some tables lost their alignment — FIXED (real bug)
++
++**Found:** In `markdown/extensions/tables.py`, `TableProcessor.run()` computed each column's
++alignment from the separator row with `c = c.lstrip(' ')`, which only removed **leading**
++spaces. For a separator cell like `' :---: '` (spaces around the colons — very common, e.g.
++`| :--- | :---: | ---: |`), the trailing space made `endswith(':')` fail, so centered columns
++fell through to `left` and right-aligned columns (`' ---: '`) got **no** alignment at all —
++exactly the reported symptom. Tables written without spaces around the colons were unaffected,
++which is why the team saw "no pattern". Reproduced before the fix: all columns came out
++left-aligned; after: correct left/center/right.
++
++**Changed:** `markdown/extensions/tables.py`, `TableProcessor.run()`:
++`c = c.lstrip(' ')` → `c = c.strip(' ')` (matches upstream).
++
++## DOC-106: Feature request: strikethrough — IMPLEMENTED
++
++**Added:** new extension module `markdown/extensions/strikethrough.py`:
++
++- `STRIKETHROUGH_RE = r'~~(.+?)~~'` and `StrikethroughInlineProcessor`, an
++  `InlineProcessor` that returns a `<del>` element whose text is the matched content.
++- `StrikethroughExtension.extendMarkdown()` registers it in `md.inlinePatterns` under the
++  name `strikethrough` at priority 65 — after the backtick/link/autolink/inline-HTML
++  processors (which must run first) and before the emphasis processors, so the inline tree
++  processor recursively processes the content of the `<del>` element like any other inline
++  element.
++- Also registered the `strikethrough` entry point in `pyproject.toml`
++  (`[project.entry-points.'markdown.extensions']`), like the other extensions.
++
++Enable with `extensions=["markdown.extensions.strikethrough"]`. Verified GitHub-like behaviour:
++
++- `~~deleted~~` → `<del>deleted</del>`
++- `~~**bold**~~` → `<del><strong>bold</strong></del>`, `~~*em*~~` → `<del><em>em</em></del>`
++- `~~`code`` → `<del><code>code</code></del>`
++- `~~[link](url)~~` → `<del><a href="url">link</a></del>`
++- `**~~both~~**` → `<strong><del>both</del></strong>`; multiple spans per line work;
++  without the extension `~~` stays literal.
+diff -ruN -x __pycache__ mdfix/markdown/extensions/strikethrough.py /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/strikethrough.py
+--- mdfix/markdown/extensions/strikethrough.py	1970-01-01 01:00:00
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/strikethrough.py	2026-12-06 02:03:16
+@@ -0,0 +1,60 @@
++# Strikethrough Extension for Python-Markdown
++# =========================================
++
++# License: [BSD](https://opensource.org/licenses/bsd-license.php)
++
++"""
++Add support for strikethrough text.
++
++Text may be wrapped in double tildes (``~~like this~~``), which is rendered as
++a `del` element (`<del>like this</del>`), matching the behavior of GitHub.
++"""
++
++from __future__ import annotations
++
++from . import Extension
++from ..inlinepatterns import InlineProcessor
++import re
++import xml.etree.ElementTree as etree
++from typing import TYPE_CHECKING, Any
++
++if TYPE_CHECKING:  # pragma: no cover
++    from markdown import Markdown
++
++
++STRIKETHROUGH_RE = r'~~(.+?)~~'
++''' Match strikethrough text (`~~deleted text~~`). '''
++
++
++class StrikethroughInlineProcessor(InlineProcessor):
++    ''' Return a `del` element with the matched text as content.
++
++    The content is processed recursively by the inline tree processor like the
++    content of any other inline element, so nested markup (bold, italic, links,
++    inline code, ...) works the same way it does on GitHub.
++    '''
++
++    def handleMatch(self, m: re.Match[str], data: str) -> tuple[etree.Element, int, int]:
++        ''' Return a `del` `Element` containing the text between the tildes. '''
++        el = etree.Element('del')
++        el.text = m.group(1)
++        return el, m.start(0), m.end(0)
++
++
++class StrikethroughExtension(Extension):
++    ''' Add strikethrough (`~~deleted text~~`) support to inline patterns. '''
++
++    def extendMarkdown(self, md: Markdown) -> None:
++        ''' Register the strikethrough inline processor.
++
++        The processor is registered after the link, autolink and inline HTML
++        processors (which must run first) and before the emphasis processors,
++        so that markup nested inside `~~...~~` is still processed.
++        '''
++        md.inlinePatterns.register(
++            StrikethroughInlineProcessor(STRIKETHROUGH_RE, md), 'strikethrough', 65
++        )
++
++
++def makeExtension(**kwargs: Any) -> StrikethroughExtension:  # pragma: no cover
++    return StrikethroughExtension(**kwargs)
+diff -ruN -x __pycache__ mdfix/markdown/extensions/tables.py /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/tables.py
+--- mdfix/markdown/extensions/tables.py	2026-12-05 22:32:52
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/tables.py	2026-12-06 02:00:34
+@@ -93,7 +93,7 @@
+         # Get alignment of columns
+         align: list[str | None] = []
+         for c in self.separator:
+-            c = c.lstrip(' ')
++            c = c.strip(' ')
+             if c.startswith(':') and c.endswith(':'):
+                 align.append('center')
+             elif c.startswith(':'):
+diff -ruN -x __pycache__ mdfix/markdown/extensions/toc.py /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/toc.py
+--- mdfix/markdown/extensions/toc.py	2026-12-05 22:32:52
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/extensions/toc.py	2026-12-06 02:00:34
+@@ -40,7 +40,7 @@
+     if not unicode:
+         # Replace Extended Latin characters with ASCII, i.e. `žlutý` => `zluty`
+         value = unicodedata.normalize('NFKD', value)
+-        value = value.encode('ascii').decode('ascii')
++        value = value.encode('ascii', 'ignore').decode('ascii')
+     value = re.sub(r'[^\w\s-]', '', value).strip().lower()
+     return re.sub(r'[{}\s]+'.format(separator), separator, value)
+ 
+@@ -55,7 +55,7 @@
+ 
+ def unique(id: str, ids: MutableSet[str]) -> str:
+     """ Ensure id is unique in set of ids. Append '_1', '_2'... if not """
+-    if id in ids or not id:
++    while id in ids or not id:
+         m = IDCOUNT_RE.match(id)
+         if m:
+             id = '%s_%d' % (m.group(1), int(m.group(2))+1)
+diff -ruN -x __pycache__ mdfix/markdown/postprocessors.py /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/postprocessors.py
+--- mdfix/markdown/postprocessors.py	2026-12-05 22:32:52
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/markdown/postprocessors.py	2026-12-06 02:00:34
+@@ -93,7 +93,7 @@
+             return replacements[key]
+ 
+         if replacements:
+-            base_placeholder = util.HTML_PLACEHOLDER % r'([0-9])'
++            base_placeholder = util.HTML_PLACEHOLDER % r'([0-9]+)'
+             pattern = re.compile(f'<p>{ base_placeholder }</p>|{ base_placeholder }')
+             processed_text = pattern.sub(substitute_match, text)
+         else:
+diff -ruN -x __pycache__ mdfix/pyproject.toml /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/pyproject.toml
+--- mdfix/pyproject.toml	2026-12-05 22:32:52
++++ /Users/you/Documents/bench-harness/runs/M1-pi18cm/work/pyproject.toml	2026-12-06 02:03:26
+@@ -86,6 +86,7 @@
+ nl2br = 'markdown.extensions.nl2br:Nl2BrExtension'
+ sane_lists = 'markdown.extensions.sane_lists:SaneListExtension'
+ smarty = 'markdown.extensions.smarty:SmartyExtension'
++strikethrough = 'markdown.extensions.strikethrough:StrikethroughExtension'
+ tables = 'markdown.extensions.tables:TableExtension'
+ toc = 'markdown.extensions.toc:TocExtension'
+ wikilinks = 'markdown.extensions.wikilinks:WikiLinkExtension'

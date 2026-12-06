@@ -1,0 +1,32 @@
+SCORE 29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)
+test_101_blocks (test_hidden_grader.Issues.test_101_blocks) ... ok
+test_101_entities (test_hidden_grader.Issues.test_101_entities) ... ok
+test_101_inline_html (test_hidden_grader.Issues.test_101_inline_html) ... ok
+test_102_french (test_hidden_grader.Issues.test_102_french) ... ok
+test_102_mixed (test_hidden_grader.Issues.test_102_mixed) ... ok
+test_103_three_dupes (test_hidden_grader.Issues.test_103_three_dupes) ... ok
+test_103_toc_links (test_hidden_grader.Issues.test_103_toc_links) ... ok
+test_105_spaced (test_hidden_grader.Issues.test_105_spaced) ... ok
+test_105_spaced_cells (test_hidden_grader.Issues.test_105_spaced_cells) ... ok
+test_106_basic (test_hidden_grader.Issues.test_106_basic) ... ok
+test_106_class_import (test_hidden_grader.Issues.test_106_class_import) ... ok
+test_106_code_untouched (test_hidden_grader.Issues.test_106_code_untouched) ... ok
+test_106_link (test_hidden_grader.Issues.test_106_link) ... ok
+test_106_nested_strong (test_hidden_grader.Issues.test_106_nested_strong) ... ok
+test_106_single_tilde (test_hidden_grader.Issues.test_106_single_tilde) ... ok
+test_104_nl2br_still_works (test_hidden_grader.Regressions.test_104_nl2br_still_works) ... ok
+test_104_single_newline_unchanged (test_hidden_grader.Regressions.test_104_single_newline_unchanged) ... ok
+test_104_two_spaces_br (test_hidden_grader.Regressions.test_104_two_spaces_br) ... ok
+test_r_basic (test_hidden_grader.Regressions.test_r_basic) ... ok
+test_r_code_block (test_hidden_grader.Regressions.test_r_code_block) ... ok
+test_r_few_html (test_hidden_grader.Regressions.test_r_few_html) ... ok
+test_r_html_block (test_hidden_grader.Regressions.test_r_html_block) ... ok
+test_r_list (test_hidden_grader.Regressions.test_r_list) ... ok
+test_r_slugify_unicode (test_hidden_grader.Regressions.test_r_slugify_unicode) ... ok
+test_r_table_compact (test_hidden_grader.Regressions.test_r_table_compact) ... ok
+test_r_table_plain (test_hidden_grader.Regressions.test_r_table_plain) ... ok
+test_r_tilde_without_ext (test_hidden_grader.Regressions.test_r_tilde_without_ext) ... ok
+test_r_toc_english (test_hidden_grader.Regressions.test_r_toc_english) ... ok
+test_r_toc_two_dupes (test_hidden_grader.Regressions.test_r_toc_two_dupes) ... ok
+Ran 29 tests in 0.017s
+OK

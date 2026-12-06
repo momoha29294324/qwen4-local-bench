@@ -38,3 +38,9 @@ T2-pi18on,tomlfix,on,"13/26 (bugs 0/13, non-régression 13/13)",231,53568,119250
 T3-pi18,tomlfix,off,"26/26 (bugs 13/13, non-régression 13/13)",33,15430,72674,562225,35938,35,0,0,0,9.9
 T3-pi18cm,tomlfix,only,"26/26 (bugs 13/13, non-régression 13/13)",43,28705,21424,1055026,50045,42,42,64,0,13.8
 T3-pi18on,tomlfix,on,"13/26 (bugs 0/13, non-régression 13/13)",261,53434,81992,13367783,96835,262,0,0,1,31.8
+M1-pi18,mdfix,off,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",25,17587,33068,638191,48503,29,0,0,0,8.2
+M1-pi18cm,mdfix,only,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",42,33527,44995,2153673,78461,41,41,66,0,16.4
+M2-pi18cm,mdfix,only,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",32,35380,30431,1168724,64121,31,31,37,0,14.4
+M2-pi18,mdfix,off,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",40,27317,38045,1415795,62558,44,0,0,0,11.9
+M3-pi18,mdfix,off,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",36,21528,37120,1235197,58625,42,0,0,0,9.7
+M3-pi18cm,mdfix,only,"29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)",32,27490,26099,917000,51991,31,31,43,0,11.3

@@ -1,0 +1,38 @@
+id                       M2-pi18
+harness                  pi18
+task                     mdfix
+temp                     0.6
+effort                   high
+minutes                  11.9
+exit                     0
+timeout                  0
+requests                 40
+generated_tokens         27317
+gen_tps                  45.7
+prompt_tokens_processed  38045
+prefill_minutes          1.7
+prefill_tps              379.1
+gen_minutes              10.0
+outside_model_minutes    0.2
+max_prefill_seconds      25.4
+prompt_tokens_total      1453819
+cache_reuse_pct          97.4
+speed_by_context         {'0-16K': {'requests': 7, 'gen_tps': 46.3, 'prefill_tps': 404.1}, '16-48K': {'requests': 17, 'gen_tps': 45.8, 'prefill_tps': 388.3}, '48-96K': {'requests': 16, 'gen_tps': 45.4, 'prefill_tps': 359.1}}
+first_prompt_tokens      1403
+max_context              62558
+harness_tools            4
+harness_system_chars     2342
+harness_tools_chars      2841
+client_params_first      {'max_completion_tokens': 65536, 'reasoning_effort': 'medium'}
+proxy_requests           40
+proxy_errors             0
+mem_samples              47
+mem_min_free_pct         8.0
+mem_max_swap_mb          1510.0
+mem_max_compressed_mb    3041.0
+mem_max_wired_mb         18993.0
+mem_max_server_mb        3742.0
+mem_max_harness_mb       100.0
+thermal_events           0
+agenda_score             SCORE 29/29 (tickets 15/15, non-régression 14/14 dont faux ticket 3/3)
+files [('LICENSE.md', 1650), ('README.md', 2603), ('FIXES.md', 5863), ('ISSUES.md', 2075), ('TASK.md', 755), ('docs/authors.md', 2252), ('docs/reference.md', 10268), ('docs/cli.md', 6249), ('docs/changelog.md', 34563), ('docs/mkdocstrings.css', 2207), ('docs/install.md', 991), ('docs/custom.css', 121), ('docs/test_tools.md', 7926), ('docs/index.md', 5367), ('docs/contributing.md', 26270), ('docs/change_log/release-2.0.md', 3288), ('docs/change_log/release-2.4.md', 3083), ('docs/change_log/release-2.5.md', 8307), ('docs/change_log/release-2.1.md', 6444), ('docs/change_log/release-2.6.md', 11513), ('docs/change_log/release-2.2.md', 3118), ('docs/change_log/index.md', 8709), ('docs/change_log/release-2.3.md', 4431), ('docs/extensions/nl2br.md', 781), ('docs/extensions/code_hilite.md', 10283), ('docs/extensions/attr_list.md', 7099), ('docs/extensions/tables.md', 1819), ('docs/extensions/api.md', 42394), ('docs/extensions/footnotes.md', 4317), ('docs/extensions/definition_lists.md', 1145), ('docs/extensions/md_in_html.md', 7050), ('docs/extensions/sane_lists.md', 2016), ('docs/extensions/meta_data.md', 3487), ('docs/extensions/legacy_em.md', 979), ('docs/extensions/index.md', 3944), ('docs/extensions/toc.md', 8300), ('docs/extensions/extra.md', 1944), ('docs/extensions/legacy_attrs.md', 1500), ('docs/extensions/admonition.md', 2356), ('docs/extensions/wikilinks.md', 3798), ('docs/extensions/smarty.md', 2920), ('docs/extensions/fenced_code_blocks.md', 9626), ('docs/extensions/abbreviations.md', 1703), ('docs/templates/python/nature/module.html', 277), ('docs/templates/python/nature/class.html', 295), ('docs/templates/python/nature/attribute.html', 906), ('docs/templates/python/nature/function.html', 386), ('docs/templates/python/nature/docstring/admonition.html', 286)]
