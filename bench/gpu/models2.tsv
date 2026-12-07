@@ -1,0 +1,19 @@
+# Session 2 (2026-12-07) : référence BF16 + courbe des cœurs. Révision figée : HF_REVISION=85a51187d937d87d799be9a10fa30732ee31432c
+# nom<TAB>dépôt<TAB>fichiers (motifs --include)<TAB>taille Go
+# Chaque cœur est pris SANS sa partie 2 (sa table PLE) : la table vient de --ple (README engram d'Unsloth).
+# --- référence : cœur BF16 (parties 1 et 2 sur 3) + table BF16. La partie 3 (= la table BF16) n'est prise qu'en secours (bf16_part3).
+bf16_core	unsloth/Qwen4-35B-A3B-GGUF	BF16/*-00001-of-00003.gguf BF16/*-00002-of-00003.gguf	71.8
+ple_bf16	unsloth/Qwen4-35B-A3B-GGUF	engram/*BF16*	41.0
+bf16_part3	unsloth/Qwen4-35B-A3B-GGUF	BF16/*-00003-of-00003.gguf	41.0
+# --- tables et yeux
+ple_iq4nl	unsloth/Qwen4-35B-A3B-GGUF	engram/*IQ4_NL*	11.5
+mmproj	unsloth/Qwen4-35B-A3B-GGUF	mmproj-F16.gguf	0.9
+# --- cœurs (partie 1 seule)
+q8_core	unsloth/Qwen4-35B-A3B-GGUF	Q8_0/*-00001-of-00002.gguf	38.2
+ud_iq2_xxs	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ2_XXS/*-00001-of-00002.gguf	11.9
+ud_iq2_m	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ2_M/*-00001-of-00002.gguf	15.1
+ud_iq3_xxs	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ3_XXS/*-00001-of-00002.gguf	17.2
+ud_q3_k_xl	unsloth/Qwen4-35B-A3B-GGUF	UD-Q3_K_XL/*-00001-of-00002.gguf	19.4
+ud_iq4_xs	unsloth/Qwen4-35B-A3B-GGUF	UD-IQ4_XS/*-00001-of-00002.gguf	20.5
+ud_q4_k_xl	unsloth/Qwen4-35B-A3B-GGUF	UD-Q4_K_XL/*-00001-of-00002.gguf	24.7
+ud_q5_k_xl	unsloth/Qwen4-35B-A3B-GGUF	UD-Q5_K_XL/*-00001-of-00002.gguf	27.8

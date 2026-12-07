@@ -2,11 +2,23 @@
 # Télécharge un modèle de models.tsv dans models/NOM (reprend si interrompu). Usage : download.sh NOM
 set -u
 G="$(cd "$(dirname "$0")" && pwd)"; NAME="$1"
-LINE=$(awk -F'\t' -v n="$NAME" '$1==n' "$G/models.tsv")
+TSV="${MODELS_TSV:-$G/models.tsv}"   # session 2 : MODELS_TSV=models2.tsv
+LINE=$(awk -F'\t' -v n="$NAME" '$1==n' "$TSV")
 [ -n "$LINE" ] || { echo "inconnu : $NAME"; exit 2; }
-REPO=$(echo "$LINE" | cut -f2); INC=$(echo "$LINE" | cut -f3)
+REPO=$(echo "$LINE" | cut -f2); INC=$(echo "$LINE" | cut -f3); SIZE=$(echo "$LINE" | cut -f4)
 [ -e "$G/models/$NAME/.DONE" ] && exit 0
 ARGS=(); for p in $INC; do ARGS+=(--include "$p"); done
+[ -n "${HF_REVISION:-}" ] && ARGS+=(--revision "$HF_REVISION")   # révision figée : mêmes fichiers que les mesures passées
+mkdir -p "$G/models"
+# place libre : taille du modèle + 25 Go de marge, sinon on attend (2 h max) qu'une étape libère de la place
+if [ "${DRY:-0}" != 1 ] && [ -n "$SIZE" ]; then
+  for i in $(seq 1 720); do
+    FREE=$(df -BG --output=avail "$G/models" | tail -1 | tr -dc 0-9)
+    python3 -c "import sys; sys.exit(0 if $FREE >= float('$SIZE') + 25 else 1)" && break
+    [ "$i" = 1 ] && echo "$(date '+%T') $NAME attend de la place (libre : ${FREE} Go, besoin : $SIZE + 25)"
+    sleep 10
+  done
+fi
 if [ "${DRY:-0}" = 1 ]; then   # répétition : fichiers vides aux vrais noms, sans rien télécharger
   python3 - "$REPO" "$G/models/$NAME" $INC <<'EOF'
 import json, sys, os, fnmatch, urllib.request

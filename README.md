@@ -44,6 +44,8 @@ Files verified against HF revision `85a51187d937d87d799be9a10fa30732ee31432c` (S
 
 ## 1. Which quant? (GPU, ~6 h on 2× RTX PRO 6000)
 
+> **Update (session 2):** this stage used a Q8_0 trunk + BF16 PLE as the reference, which turned out not to be lossless (KLD 0.029 vs the real BF16). The ranking holds against BF16; see [section 8](#8-against-the-real-bf16-session-2) for the BF16-referenced curve and BF16 benchmark scores.
+
 **Stage 1 — fidelity.** Mean KL-divergence vs a Q8_0 trunk + BF16 PLE reference, over 7 text types (FR wiki, FR business, Python, web code, agent traffic, 32K long FR, 32K long code). Lower is better. Selected rows ([full table](results/quants/kld-table.md)):
 
 | Version | Trunk | Mean KLD | Same top-1 |
@@ -162,6 +164,62 @@ The 98K passage is repetitive and favorable to speculative decoding. At 49K, the
 
 [Raw speed measurements](results/splash/mac-speed.csv) · [Qwen discussion #96](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96) · [Unsloth discussion #44](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/44#6b155bb993520a3c6db4e5a3)
 
+## 8. Against the real BF16 (session 2)
+
+One RTX PRO 6000, llama.cpp b13005, same repo revision. Reference = BF16 trunk + BF16 engram (`--ple`, `-ot per_layer_token_embd=CPU`), f16 KV. Quants use the IQ4_NL engram and KV `q4_0`. Same 7-text corpus as stage 1. Scripts: [`session2.sh`](bench/gpu/session2.sh), [`candidates2.tsv`](bench/gpu/kld/candidates2.tsv).
+
+**Controls**
+
+| Run vs BF16 | Mean KLD |
+|---|---|
+| BF16 again | 0.0000 (deterministic) |
+| BF16 + KV `q4_0` | 0.031 (0.108 on agent traffic) |
+| Q8_0 trunk + BF16 engram, f16 KV (stage 1 reference) | 0.029 |
+
+The errors don't add up: KV `q4_0` costs 0.031 on clean BF16 weights but only +0.003 on top of UD-IQ3_XXS (stage 1).
+
+**The curve** ([full table](results/quants-bf16/kld-table.md))
+
+| Quant | Trunk | Mean KLD | Same top-1 |
+|---|---|---|---|
+| Q8_0 | 38.2 GB | 0.043 | 95.3 % |
+| UD-Q5_K_XL | 27.8 GB | 0.045 | 95.1 % |
+| UD-Q4_K_XL | 24.7 GB | 0.050 | 94.6 % |
+| UD-IQ4_XS | 20.5 GB | 0.063 | 93.9 % |
+| UD-Q3_K_XL | 19.4 GB | 0.067 | 93.4 % |
+| UD-IQ3_XXS | 17.2 GB | 0.080 | 92.8 % |
+| **UD-IQ2_M** | **15.1 GB** | **0.110** | **91.1 %** |
+| UD-IQ2_XXS | 11.9 GB | 0.198 | 88.0 % |
+
+**BF16 on real tasks** (same questions and settings as stage 2; [table](results/quants-bf16/bench2-table.md), [raw answers](results/quants-bf16/bench2-raw/bf16.jsonl))
+
+| | BF16 | UD-IQ2_M | UD-IQ3_XXS |
+|---|---|---|---|
+| Long context (16 × 99–111K) | 100 | 100 | 98.8 |
+| MMLU-Pro EN (280) | 83.9 | 82.9 | 85.0 |
+| MMLU-ProX FR (280) | 82.5 | 80.4 | 79.6 |
+| AIME 24+25 (60) | 80.0 | 78.3 | 81.7 |
+| HumanEval+ (164) | 90.2 | 92.1 | 90.2 |
+| IFEval (300) | 81.0 | 80.0 | 83.0 |
+| VisualWebBench (120) | 95.0 | 95.8 | 94.2 |
+| MMStar (60) | 88.3 | 86.7 | 88.3 |
+| **Average** | **87.6** | **87.0** | **87.6** |
+
+UD-IQ2_M lands 0.6 points under BF16 on average, every difference inside the ~±5-point CIs. A 1–2 point loss would be invisible at this n, and long agentic sessions could still show something these short tasks don't. The Q3/Q4 benchmarks were skipped: they could only land inside the same margin.
+
+**Speed of each trunk on the Mac under Splash 1.7.7 + DFlash2** (128K, int8 KV, experts streamed from SSD; one run per point, [raw](results/splash/quant-speed.jsonl), [script](bench/splash/bench-quants.py))
+
+| Trunk | Experts resident | Decode, avg of 2K/2K/48K/96K | Prefill |
+|---|---|---|---|
+| **UD-IQ2_M** | 74 % | **~69 tok/s** | 1,100–1,280 tok/s |
+| UD-Q3_K_XL | 52 % | ~52 tok/s | 1,100–1,240 tok/s |
+| UD-IQ4_XS | 53 % | ~45 tok/s | 790–1,060 tok/s |
+| UD-Q4_K_XL | 41 % | ~42 tok/s | 860–1,220 tok/s |
+
+DFlash2 acceptance swung from 19 % to 73 % between prompts: treat ±5 tok/s as noise. IQ4_XS was no faster than Q4_K_XL. On macOS the first Splash launch of a new quant can fail with `resolved model file changed: config.json` (macOS adds `com.apple.provenance` a few seconds after the metadata is written); a second launch works, and the script retries.
+
+**Verdict:** on 24 GB, UD-IQ2_M + Splash + DFlash2 stays the daily driver: no measurable task loss vs BF16, ~65 % faster than Q4_K_XL. With more RAM, Q4_K_XL (the KLD knee) is the pick. [Unsloth discussion #65](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/65)
+
 ## Repository layout
 
 ```
@@ -170,7 +228,9 @@ bench/agents/    agent-harness runner: isolated HOME, sandbox profile, logging p
 tasks/           what the agent sees (smoke, agenda, bugfix, clickfix, tomlfix, mdfix)
 graders/         what the agent never sees: hidden tests and grading scripts
 results/quants/  KLD + benchmark tables, Mac speed CSV, dashboard
-results/splash/   paired Mac engine speed measurements
+results/splash/   paired Mac engine speed measurements, speed of each trunk under Splash
+results/quants-bf16/ KLD and benchmarks against the real BF16 (session 2)
+bench/splash/    Splash speed script for several trunks
 results/codemode/ per-run metadata, grades, patches, server logs
 docs/fr/         reports (French), proposals, multi-model analyses of the results
 docs/community-posts/  what was posted to the Unsloth HF discussions and llama.cpp Show and tell

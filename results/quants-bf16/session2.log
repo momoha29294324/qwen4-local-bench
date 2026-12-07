@@ -1,0 +1,218 @@
+2026-12-07 08:19:59 === session 2 : budget 4.5 h ===
+/dev/vda1       484G   15G  420G   4% /
+08:22:41 téléchargé : ple_iq4nl (11G)
+08:22:57 téléchargé : mmproj (858M)
+08:27:48 téléchargé : bf16_core (67G)
+08:28:48 téléchargé : ple_bf16 (39G)
+2026-12-07 08:29:11 référence BF16 : chargement OK sans la partie 3
+2026-12-07 08:29:12 étage 1 (KLD contre le BF16)
+08:29:12 === ref ===
+{"name": "ref", "cat": "fr_wiki", "mode": "base", "exit": 0, "seconds": 9, "ppl": 8.0791, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+{"name": "ref", "cat": "fr_pro", "mode": "base", "exit": 0, "seconds": 6, "ppl": 2.5851, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+{"name": "ref", "cat": "code_py", "mode": "base", "exit": 0, "seconds": 9, "ppl": 1.5155, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+{"name": "ref", "cat": "code_web", "mode": "base", "exit": 0, "seconds": 11, "ppl": 1.264, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+{"name": "ref", "cat": "agent", "mode": "base", "exit": 0, "seconds": 16, "ppl": 2.0834, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+08:30:31 téléchargé : ud_iq2_m (15G)
+08:30:37 téléchargé : q8_core (36G)
+{"name": "ref", "cat": "long_fr", "mode": "base", "exit": 0, "seconds": 42, "ppl": 6.6944, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+{"name": "ref", "cat": "long_code", "mode": "base", "exit": 0, "seconds": 55, "ppl": 1.5158, "ppl_base": null, "kld_mean": null, "kld_99": null, "kld_max": null, "same_top_p": null, "delta_p_mean": null, "tokens": null}
+08:31:41 === bf16 ===
+{"name": "bf16", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 20, "ppl": 8.079132, "ppl_base": 8.063756, "kld_mean": 0.0, "kld_99": 3.7e-05, "kld_max": 6.1e-05, "same_top_p": 100.0, "delta_p_mean": -0.0, "tokens": null}
+{"name": "bf16", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 2.585056, "ppl_base": 2.584292, "kld_mean": 0.0, "kld_99": 3.6e-05, "kld_max": 6e-05, "same_top_p": 100.0, "delta_p_mean": -0.0, "tokens": null}
+08:32:11 téléchargé : ud_iq4_xs (20G)
+{"name": "bf16", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 10, "ppl": 1.515528, "ppl_base": 1.515528, "kld_mean": -0.0, "kld_99": 3.1e-05, "kld_max": 6.1e-05, "same_top_p": 100.0, "delta_p_mean": -0.0, "tokens": null}
+{"name": "bf16", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 13, "ppl": 1.26402, "ppl_base": 1.26402, "kld_mean": -0.0, "kld_99": 3e-05, "kld_max": 6.1e-05, "same_top_p": 100.0, "delta_p_mean": 0.0, "tokens": null}
+{"name": "bf16", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 17, "ppl": 2.083401, "ppl_base": 2.081664, "kld_mean": 0.0, "kld_99": 3.4e-05, "kld_max": 6.6e-05, "same_top_p": 100.0, "delta_p_mean": -0.0, "tokens": null}
+{"name": "bf16", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 48, "ppl": 6.694442, "ppl_base": 6.687099, "kld_mean": 0.0, "kld_99": 3.7e-05, "kld_max": 6.4e-05, "same_top_p": 99.994, "delta_p_mean": -0.0, "tokens": null}
+08:33:50 téléchargé : ud_iq3_xxs (17G)
+{"name": "bf16", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 56, "ppl": 1.515779, "ppl_base": 1.515024, "kld_mean": 0.0, "kld_99": 2.9e-05, "kld_max": 6.2e-05, "same_top_p": 100.0, "delta_p_mean": -0.0, "tokens": null}
+08:34:31 === bf16_kvq4 ===
+{"name": "bf16_kvq4", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 18, "ppl": 8.061, "ppl_base": 8.063756, "kld_mean": 0.023506, "kld_99": 0.226972, "kld_max": 2.081397, "same_top_p": 93.617, "delta_p_mean": -0.012, "tokens": null}
+{"name": "bf16_kvq4", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 5, "ppl": 2.602826, "ppl_base": 2.584292, "kld_mean": 0.023764, "kld_99": 0.29972, "kld_max": 1.954771, "same_top_p": 95.015, "delta_p_mean": -0.094, "tokens": null}
+08:34:58 téléchargé : ud_q4_k_xl (24G)
+{"name": "bf16_kvq4", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 10, "ppl": 1.514895, "ppl_base": 1.515528, "kld_mean": 0.018058, "kld_99": 0.342339, "kld_max": 1.919193, "same_top_p": 97.704, "delta_p_mean": 0.003, "tokens": null}
+{"name": "bf16_kvq4", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 12, "ppl": 1.266366, "ppl_base": 1.26402, "kld_mean": 0.006411, "kld_99": 0.120189, "kld_max": 1.297172, "same_top_p": 98.596, "delta_p_mean": -0.012, "tokens": null}
+08:35:30 téléchargé : ud_q3_k_xl (19G)
+{"name": "bf16_kvq4", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 16, "ppl": 2.073986, "ppl_base": 2.081664, "kld_mean": 0.108033, "kld_99": 2.849888, "kld_max": 15.455934, "same_top_p": 95.359, "delta_p_mean": -0.101, "tokens": null}
+08:35:47 téléchargé : ud_iq2_xxs (12G)
+{"name": "bf16_kvq4", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 45, "ppl": 6.694989, "ppl_base": 6.687099, "kld_mean": 0.020399, "kld_99": 0.229937, "kld_max": 2.951027, "same_top_p": 94.47, "delta_p_mean": -0.001, "tokens": null}
+{"name": "bf16_kvq4", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 51, "ppl": 1.518754, "ppl_base": 1.515024, "kld_mean": 0.015226, "kld_99": 0.290413, "kld_max": 4.176772, "same_top_p": 97.796, "delta_p_mean": -0.029, "tokens": null}
+08:37:09 === q8_bf16ple ===
+08:37:23 téléchargé : ud_q5_k_xl (26G)
+2026-12-07 08:37:23 téléchargements finis
+/dev/vda1       484G  341G   94G  79% /
+{"name": "q8_bf16ple", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 21, "ppl": 8.073879, "ppl_base": 8.063756, "kld_mean": 0.022561, "kld_99": 0.252399, "kld_max": 2.962872, "same_top_p": 93.682, "delta_p_mean": 0.098, "tokens": null}
+{"name": "q8_bf16ple", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 4, "ppl": 2.570325, "ppl_base": 2.584292, "kld_mean": 0.019744, "kld_99": 0.242176, "kld_max": 1.427989, "same_top_p": 95.829, "delta_p_mean": -0.013, "tokens": null}
+{"name": "q8_bf16ple", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 9, "ppl": 1.506753, "ppl_base": 1.515528, "kld_mean": 0.017362, "kld_99": 0.354955, "kld_max": 2.97629, "same_top_p": 97.818, "delta_p_mean": -0.044, "tokens": null}
+{"name": "q8_bf16ple", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 12, "ppl": 1.265673, "ppl_base": 1.26402, "kld_mean": 0.005666, "kld_99": 0.11309, "kld_max": 1.019913, "same_top_p": 98.705, "delta_p_mean": -0.016, "tokens": null}
+{"name": "q8_bf16ple", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 15, "ppl": 2.078601, "ppl_base": 2.081664, "kld_mean": 0.102578, "kld_99": 3.10587, "kld_max": 14.642501, "same_top_p": 95.652, "delta_p_mean": -0.04, "tokens": null}
+{"name": "q8_bf16ple", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 36, "ppl": 6.702653, "ppl_base": 6.687099, "kld_mean": 0.020217, "kld_99": 0.226481, "kld_max": 3.041538, "same_top_p": 94.684, "delta_p_mean": -0.034, "tokens": null}
+{"name": "q8_bf16ple", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 31, "ppl": 1.5153, "ppl_base": 1.515024, "kld_mean": 0.015197, "kld_99": 0.301806, "kld_max": 3.594632, "same_top_p": 97.696, "delta_p_mean": -0.052, "tokens": null}
+08:39:17 === q8_core ===
+{"name": "q8_core", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 8.061752, "ppl_base": 8.063756, "kld_mean": 0.032236, "kld_99": 0.325071, "kld_max": 2.71028, "same_top_p": 91.988, "delta_p_mean": -0.084, "tokens": null}
+{"name": "q8_core", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 4, "ppl": 2.582101, "ppl_base": 2.584292, "kld_mean": 0.029959, "kld_99": 0.392563, "kld_max": 3.152704, "same_top_p": 94.819, "delta_p_mean": -0.045, "tokens": null}
+{"name": "q8_core", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.517741, "ppl_base": 1.515528, "kld_mean": 0.040685, "kld_99": 0.716032, "kld_max": 8.52645, "same_top_p": 96.548, "delta_p_mean": -0.33, "tokens": null}
+{"name": "q8_core", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 1.265022, "ppl_base": 1.26402, "kld_mean": 0.007299, "kld_99": 0.137367, "kld_max": 1.255309, "same_top_p": 98.412, "delta_p_mean": -0.061, "tokens": null}
+{"name": "q8_core", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 10, "ppl": 2.080592, "ppl_base": 2.081664, "kld_mean": 0.127409, "kld_99": 3.588719, "kld_max": 17.50342, "same_top_p": 94.83, "delta_p_mean": -0.008, "tokens": null}
+{"name": "q8_core", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 29, "ppl": 6.698146, "ppl_base": 6.687099, "kld_mean": 0.028725, "kld_99": 0.318918, "kld_max": 3.32346, "same_top_p": 93.658, "delta_p_mean": -0.032, "tokens": null}
+{"name": "q8_core", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 26, "ppl": 1.522153, "ppl_base": 1.515024, "kld_mean": 0.031872, "kld_99": 0.619445, "kld_max": 8.727941, "same_top_p": 96.832, "delta_p_mean": -0.305, "tokens": null}
+08:40:48 === ud_iq2_xxs ===
+2026-12-07 08:40:52 effacé après KLD : q8_core
+{"name": "ud_iq2_xxs", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 9, "ppl": 7.601632, "ppl_base": 8.063756, "kld_mean": 0.244416, "kld_99": 2.099109, "kld_max": 8.520255, "same_top_p": 79.222, "delta_p_mean": -1.489, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 3, "ppl": 2.718914, "ppl_base": 2.584292, "kld_mean": 0.194474, "kld_99": 2.064555, "kld_max": 4.193242, "same_top_p": 85.859, "delta_p_mean": -3.229, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.501468, "ppl_base": 1.515528, "kld_mean": 0.164094, "kld_99": 2.648901, "kld_max": 9.495934, "same_top_p": 92.298, "delta_p_mean": -3.194, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 7, "ppl": 1.288937, "ppl_base": 1.26402, "kld_mean": 0.064937, "kld_99": 1.097758, "kld_max": 5.111219, "same_top_p": 94.614, "delta_p_mean": -1.617, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 1.684543, "ppl_base": 2.081664, "kld_mean": 0.353001, "kld_99": 9.468303, "kld_max": 19.730057, "same_top_p": 90.083, "delta_p_mean": 1.194, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 28, "ppl": 6.299998, "ppl_base": 6.687099, "kld_mean": 0.227526, "kld_99": 2.168844, "kld_max": 10.056499, "same_top_p": 81.218, "delta_p_mean": -1.517, "tokens": null}
+{"name": "ud_iq2_xxs", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 27, "ppl": 1.534135, "ppl_base": 1.515024, "kld_mean": 0.140113, "kld_99": 2.408336, "kld_max": 11.327194, "same_top_p": 92.919, "delta_p_mean": -2.703, "tokens": null}
+08:42:17 === ud_iq2_m ===
+{"name": "ud_iq2_m", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 11, "ppl": 7.656074, "ppl_base": 8.063756, "kld_mean": 0.128465, "kld_99": 1.081967, "kld_max": 6.033628, "same_top_p": 84.319, "delta_p_mean": -0.556, "tokens": null}
+{"name": "ud_iq2_m", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 4, "ppl": 2.581696, "ppl_base": 2.584292, "kld_mean": 0.095759, "kld_99": 1.01672, "kld_max": 3.317111, "same_top_p": 89.606, "delta_p_mean": -1.275, "tokens": null}
+2026-12-07 08:42:32 effacé après KLD : ud_iq2_xxs
+{"name": "ud_iq2_m", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 4, "ppl": 1.463341, "ppl_base": 1.515528, "kld_mean": 0.105572, "kld_99": 1.816508, "kld_max": 9.141528, "same_top_p": 94.138, "delta_p_mean": -1.46, "tokens": null}
+{"name": "ud_iq2_m", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.261114, "ppl_base": 1.26402, "kld_mean": 0.033114, "kld_99": 0.620839, "kld_max": 2.725321, "same_top_p": 96.434, "delta_p_mean": -0.47, "tokens": null}
+{"name": "ud_iq2_m", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 7, "ppl": 1.884648, "ppl_base": 2.081664, "kld_mean": 0.191149, "kld_99": 4.889012, "kld_max": 18.815735, "same_top_p": 92.314, "delta_p_mean": 0.312, "tokens": null}
+{"name": "ud_iq2_m", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 20, "ppl": 6.28479, "ppl_base": 6.687099, "kld_mean": 0.124747, "kld_99": 1.280654, "kld_max": 8.256179, "same_top_p": 86.083, "delta_p_mean": -0.583, "tokens": null}
+{"name": "ud_iq2_m", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 20, "ppl": 1.502298, "ppl_base": 1.515024, "kld_mean": 0.08907, "kld_99": 1.757164, "kld_max": 10.050032, "same_top_p": 94.479, "delta_p_mean": -1.336, "tokens": null}
+08:43:29 === ud_iq3_xxs ===
+2026-12-07 08:43:32 effacé après KLD : ud_iq2_m
+{"name": "ud_iq3_xxs", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 9, "ppl": 7.653499, "ppl_base": 8.063756, "kld_mean": 0.08963, "kld_99": 0.818857, "kld_max": 5.273463, "same_top_p": 87.184, "delta_p_mean": -0.41, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 3, "ppl": 2.5268, "ppl_base": 2.584292, "kld_mean": 0.070696, "kld_99": 0.801702, "kld_max": 4.320514, "same_top_p": 92.05, "delta_p_mean": -0.455, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.458551, "ppl_base": 1.515528, "kld_mean": 0.074568, "kld_99": 1.316991, "kld_max": 7.782868, "same_top_p": 95.359, "delta_p_mean": -0.784, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 7, "ppl": 1.250491, "ppl_base": 1.26402, "kld_mean": 0.021915, "kld_99": 0.431229, "kld_max": 4.711097, "same_top_p": 97.362, "delta_p_mean": -0.168, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 1.934559, "ppl_base": 2.081664, "kld_mean": 0.161797, "kld_99": 4.214768, "kld_max": 18.674685, "same_top_p": 93.291, "delta_p_mean": 0.087, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 29, "ppl": 6.343076, "ppl_base": 6.687099, "kld_mean": 0.084165, "kld_99": 0.860127, "kld_max": 8.335474, "same_top_p": 88.622, "delta_p_mean": -0.372, "tokens": null}
+{"name": "ud_iq3_xxs", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 27, "ppl": 1.487299, "ppl_base": 1.515024, "kld_mean": 0.059233, "kld_99": 1.133645, "kld_max": 9.707082, "same_top_p": 95.511, "delta_p_mean": -0.794, "tokens": null}
+08:44:58 === ud_q3_k_xl ===
+2026-12-07 08:45:12 effacé après KLD : ud_iq3_xxs
+{"name": "ud_q3_k_xl", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 20, "ppl": 7.720263, "ppl_base": 8.063756, "kld_mean": 0.067328, "kld_99": 0.669491, "kld_max": 3.340452, "same_top_p": 88.569, "delta_p_mean": -0.083, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 5, "ppl": 2.57631, "ppl_base": 2.584292, "kld_mean": 0.056166, "kld_99": 0.678503, "kld_max": 5.865534, "same_top_p": 92.147, "delta_p_mean": -0.6, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 4, "ppl": 1.470175, "ppl_base": 1.515528, "kld_mean": 0.060201, "kld_99": 1.122517, "kld_max": 11.15614, "same_top_p": 95.554, "delta_p_mean": -0.437, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.259982, "ppl_base": 1.26402, "kld_mean": 0.01632, "kld_99": 0.329484, "kld_max": 2.131647, "same_top_p": 97.594, "delta_p_mean": -0.219, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 10, "ppl": 1.89264, "ppl_base": 2.081664, "kld_mean": 0.161866, "kld_99": 4.658843, "kld_max": 17.331739, "same_top_p": 94.032, "delta_p_mean": 0.562, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 33, "ppl": 6.408069, "ppl_base": 6.687099, "kld_mean": 0.061982, "kld_99": 0.666299, "kld_max": 8.477067, "same_top_p": 90.069, "delta_p_mean": -0.224, "tokens": null}
+{"name": "ud_q3_k_xl", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 33, "ppl": 1.487638, "ppl_base": 1.515024, "kld_mean": 0.046794, "kld_99": 0.885662, "kld_max": 7.085549, "same_top_p": 96.057, "delta_p_mean": -0.581, "tokens": null}
+08:46:49 === ud_iq4_xs ===
+2026-12-07 08:46:52 effacé après KLD : ud_q3_k_xl
+{"name": "ud_iq4_xs", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 14, "ppl": 8.118513, "ppl_base": 8.063756, "kld_mean": 0.06092, "kld_99": 0.594355, "kld_max": 3.235995, "same_top_p": 89.236, "delta_p_mean": -0.03, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 3, "ppl": 2.588074, "ppl_base": 2.584292, "kld_mean": 0.051076, "kld_99": 0.604227, "kld_max": 3.648918, "same_top_p": 92.864, "delta_p_mean": 0.073, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.532416, "ppl_base": 1.515528, "kld_mean": 0.065608, "kld_99": 1.254841, "kld_max": 8.56988, "same_top_p": 95.766, "delta_p_mean": -0.475, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 1.269092, "ppl_base": 1.26402, "kld_mean": 0.014946, "kld_99": 0.279429, "kld_max": 2.507674, "same_top_p": 97.863, "delta_p_mean": -0.174, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 2.080251, "ppl_base": 2.081664, "kld_mean": 0.140275, "kld_99": 3.811181, "kld_max": 18.657925, "same_top_p": 94.333, "delta_p_mean": -0.101, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 30, "ppl": 6.708834, "ppl_base": 6.687099, "kld_mean": 0.056843, "kld_99": 0.621928, "kld_max": 6.023295, "same_top_p": 90.783, "delta_p_mean": 0.029, "tokens": null}
+{"name": "ud_iq4_xs", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 33, "ppl": 1.531701, "ppl_base": 1.515024, "kld_mean": 0.049355, "kld_99": 0.973649, "kld_max": 10.056238, "same_top_p": 96.158, "delta_p_mean": -0.373, "tokens": null}
+08:48:31 === ud_q4_k_xl ===
+{"name": "ud_q4_k_xl", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 14, "ppl": 8.064057, "ppl_base": 8.063756, "kld_mean": 0.04149, "kld_99": 0.377881, "kld_max": 1.52938, "same_top_p": 91.093, "delta_p_mean": 0.143, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 3, "ppl": 2.611238, "ppl_base": 2.584292, "kld_mean": 0.04139, "kld_99": 0.576203, "kld_max": 1.806876, "same_top_p": 93.483, "delta_p_mean": -0.085, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 6, "ppl": 1.529939, "ppl_base": 1.515528, "kld_mean": 0.049384, "kld_99": 0.993908, "kld_max": 8.399387, "same_top_p": 96.173, "delta_p_mean": -0.427, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 8, "ppl": 1.269415, "ppl_base": 1.26402, "kld_mean": 0.011191, "kld_99": 0.207186, "kld_max": 2.779667, "same_top_p": 97.997, "delta_p_mean": -0.099, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 9, "ppl": 2.123539, "ppl_base": 2.081664, "kld_mean": 0.128781, "kld_99": 3.617635, "kld_max": 17.088207, "same_top_p": 94.488, "delta_p_mean": -0.399, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 27, "ppl": 6.720145, "ppl_base": 6.687099, "kld_mean": 0.038993, "kld_99": 0.427935, "kld_max": 5.472421, "same_top_p": 92.315, "delta_p_mean": -0.032, "tokens": null}
+{"name": "ud_q4_k_xl", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 27, "ppl": 1.526251, "ppl_base": 1.515024, "kld_mean": 0.036764, "kld_99": 0.70211, "kld_max": 13.540632, "same_top_p": 96.579, "delta_p_mean": -0.36, "tokens": null}
+08:50:05 === ud_q5_k_xl ===
+{"name": "ud_q5_k_xl", "cat": "fr_wiki", "mode": "eval", "exit": 0, "seconds": 14, "ppl": 8.114548, "ppl_base": 8.063756, "kld_mean": 0.034022, "kld_99": 0.327174, "kld_max": 2.037499, "same_top_p": 92.167, "delta_p_mean": -0.042, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "fr_pro", "mode": "eval", "exit": 0, "seconds": 3, "ppl": 2.575722, "ppl_base": 2.584292, "kld_mean": 0.031394, "kld_99": 0.386698, "kld_max": 1.729442, "same_top_p": 94.33, "delta_p_mean": -0.034, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "code_py", "mode": "eval", "exit": 0, "seconds": 7, "ppl": 1.516427, "ppl_base": 1.515528, "kld_mean": 0.042719, "kld_99": 0.8116, "kld_max": 8.104705, "same_top_p": 96.369, "delta_p_mean": -0.397, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "code_web", "mode": "eval", "exit": 0, "seconds": 7, "ppl": 1.269234, "ppl_base": 1.26402, "kld_mean": 0.007976, "kld_99": 0.165201, "kld_max": 0.991114, "same_top_p": 98.18, "delta_p_mean": -0.09, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "agent", "mode": "eval", "exit": 0, "seconds": 10, "ppl": 2.047081, "ppl_base": 2.081664, "kld_mean": 0.136423, "kld_99": 3.839726, "kld_max": 15.936492, "same_top_p": 94.74, "delta_p_mean": -0.004, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "long_fr", "mode": "eval", "exit": 0, "seconds": 28, "ppl": 6.717306, "ppl_base": 6.687099, "kld_mean": 0.031685, "kld_99": 0.362905, "kld_max": 3.986154, "same_top_p": 93.06, "delta_p_mean": -0.044, "tokens": null}
+{"name": "ud_q5_k_xl", "cat": "long_code", "mode": "eval", "exit": 0, "seconds": 26, "ppl": 1.524291, "ppl_base": 1.515024, "kld_mean": 0.032756, "kld_99": 0.643407, "kld_max": 7.316631, "same_top_p": 96.713, "delta_p_mean": -0.336, "tokens": null}
+| version | fr_wiki | fr_pro | code_py | code_web | agent | long_fr | long_code | moyenne KLD | top-1 identique (moy.) |
+|---|---|---|---|---|---|---|---|---|---|
+| q8_bf16ple | 0.0226 | 0.0197 | 0.0174 | 0.0057 | 0.1026 | 0.0202 | 0.0152 | 0.0290 | 96.30 % |
+| bf16_kvq4 | 0.0235 | 0.0238 | 0.0181 | 0.0064 | 0.1080 | 0.0204 | 0.0152 | 0.0308 | 96.08 % |
+| q8_core | 0.0322 | 0.0300 | 0.0407 | 0.0073 | 0.1274 | 0.0287 | 0.0319 | 0.0426 | 95.30 % |
+| ud_q5_k_xl | 0.0340 | 0.0314 | 0.0427 | 0.0080 | 0.1364 | 0.0317 | 0.0328 | 0.0453 | 95.08 % |
+| ud_q4_k_xl | 0.0415 | 0.0414 | 0.0494 | 0.0112 | 0.1288 | 0.0390 | 0.0368 | 0.0497 | 94.59 % |
+| ud_iq4_xs | 0.0609 | 0.0511 | 0.0656 | 0.0149 | 0.1403 | 0.0568 | 0.0494 | 0.0627 | 93.86 % |
+| ud_q3_k_xl | 0.0673 | 0.0562 | 0.0602 | 0.0163 | 0.1619 | 0.0620 | 0.0468 | 0.0672 | 93.43 % |
+| ud_iq3_xxs | 0.0896 | 0.0707 | 0.0746 | 0.0219 | 0.1618 | 0.0842 | 0.0592 | 0.0803 | 92.77 % |
+| ud_iq2_m | 0.1285 | 0.0958 | 0.1056 | 0.0331 | 0.1911 | 0.1247 | 0.0891 | 0.1097 | 91.05 % |
+| ud_iq2_xxs | 0.2444 | 0.1945 | 0.1641 | 0.0649 | 0.3530 | 0.2275 | 0.1401 | 0.1984 | 88.03 % |
+| bf16 | 0.0000 | 0.0000 | -0.0000 | -0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 100.00 % |
+2026-12-07 08:51:40 étage 1 fini
+| version | fr_wiki | fr_pro | code_py | code_web | agent | long_fr | long_code | moyenne KLD | top-1 identique (moy.) |
+|---|---|---|---|---|---|---|---|---|---|
+| q8_bf16ple | 0.0226 | 0.0197 | 0.0174 | 0.0057 | 0.1026 | 0.0202 | 0.0152 | 0.0290 | 96.30 % |
+| bf16_kvq4 | 0.0235 | 0.0238 | 0.0181 | 0.0064 | 0.1080 | 0.0204 | 0.0152 | 0.0308 | 96.08 % |
+| q8_core | 0.0322 | 0.0300 | 0.0407 | 0.0073 | 0.1274 | 0.0287 | 0.0319 | 0.0426 | 95.30 % |
+| ud_q5_k_xl | 0.0340 | 0.0314 | 0.0427 | 0.0080 | 0.1364 | 0.0317 | 0.0328 | 0.0453 | 95.08 % |
+| ud_q4_k_xl | 0.0415 | 0.0414 | 0.0494 | 0.0112 | 0.1288 | 0.0390 | 0.0368 | 0.0497 | 94.59 % |
+| ud_iq4_xs | 0.0609 | 0.0511 | 0.0656 | 0.0149 | 0.1403 | 0.0568 | 0.0494 | 0.0627 | 93.86 % |
+| ud_q3_k_xl | 0.0673 | 0.0562 | 0.0602 | 0.0163 | 0.1619 | 0.0620 | 0.0468 | 0.0672 | 93.43 % |
+| ud_iq3_xxs | 0.0896 | 0.0707 | 0.0746 | 0.0219 | 0.1618 | 0.0842 | 0.0592 | 0.0803 | 92.77 % |
+| ud_iq2_m | 0.1285 | 0.0958 | 0.1056 | 0.0331 | 0.1911 | 0.1247 | 0.0891 | 0.1097 | 91.05 % |
+| ud_iq2_xxs | 0.2444 | 0.1945 | 0.1641 | 0.0649 | 0.3530 | 0.2275 | 0.1401 | 0.1984 | 88.03 % |
+| bf16 | 0.0000 | 0.0000 | -0.0000 | -0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 100.00 % |
+2026-12-07 08:51:40 ordre des Q4 : ud_q4_k_xl ud_iq4_xs
+2026-12-07 08:51:40 contexte long (~110K) : bf16 (reste 3.97 h)
+bf16 : 16 questions à poser (0 déjà faites)
+  16/16 en 1189 s
+2026-12-07 09:11:52 étage 2 : bf16 (reste 3.64 h)
+bf16 : 1264 questions à poser (16 déjà faites)
+  20/1264 en 26 s
+  40/1264 en 45 s
+  60/1264 en 78 s
+  80/1264 en 110 s
+  100/1264 en 148 s
+  120/1264 en 194 s
+  140/1264 en 244 s
+  160/1264 en 298 s
+  180/1264 en 339 s
+  200/1264 en 368 s
+  220/1264 en 421 s
+  240/1264 en 459 s
+  260/1264 en 514 s
+  280/1264 en 561 s
+  300/1264 en 609 s
+  320/1264 en 654 s
+  340/1264 en 724 s
+  360/1264 en 784 s
+  380/1264 en 896 s
+  400/1264 en 960 s
+  420/1264 en 1049 s
+  440/1264 en 1136 s
+  460/1264 en 1173 s
+  480/1264 en 1210 s
+  500/1264 en 1274 s
+  520/1264 en 1327 s
+  540/1264 en 1377 s
+  560/1264 en 1476 s
+  580/1264 en 1699 s
+  600/1264 en 1840 s
+  620/1264 en 1886 s
+  640/1264 en 1932 s
+  660/1264 en 1988 s
+  680/1264 en 2029 s
+  700/1264 en 2076 s
+  720/1264 en 2113 s
+  740/1264 en 2154 s
+  760/1264 en 2200 s
+  780/1264 en 2324 s
+  800/1264 en 2493 s
+  820/1264 en 2588 s
+  840/1264 en 2714 s
+  860/1264 en 2816 s
+  880/1264 en 2899 s
+  900/1264 en 2989 s
+  920/1264 en 3078 s
+  940/1264 en 3170 s
+  960/1264 en 3231 s
+  980/1264 en 3284 s
+  1000/1264 en 3373 s
+  1020/1264 en 3447 s
+  1040/1264 en 3494 s
+  1060/1264 en 3551 s
+  1080/1264 en 3582 s
+  1100/1264 en 3613 s
+  1120/1264 en 3638 s
+  1140/1264 en 3662 s
+  1160/1264 en 3684 s
+  1180/1264 en 3703 s
+  1200/1264 en 3720 s
+  1220/1264 en 3744 s
+  1240/1264 en 3788 s
+  1260/1264 en 3992 s
+  1264/1264 en 4243 s
+2026-12-07 10:22:40 contexte long (~110K) : ud_q4_k_xl (reste 2.46 h)
+ud_q4_k_xl : 16 questions à poser (0 déjà faites)

@@ -1,0 +1,17 @@
+# Session 2 (2026-12-07) : KLD contre le BF16. nom<TAB>modèle (dans models/)<TAB>options llama ; {bf16} / {e_iq4nl} = tables PLE (resolve.py, run_kld.sh)
+# Table PLE toujours en RAM système (-ot per_layer_token_embd=CPU) : simple lecture de lignes, ne change aucun calcul, et le cœur BF16 (71,8 Go) tient seul sur la carte.
+# La référence garde le cache f16 ; les cœurs ont le cache 4 bits du réglage 128K de Mohamed, comme en session 1 (bf16_kvq4 mesure ce que coûte ce cache seul).
+ref	bf16_core/BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf	--ple {bf16} -ot per_layer_token_embd=CPU
+# --- contrôles : bruit de la mesure, coût du cache 4 bits, ancienne référence de la session 1 (cœur Q8_0 + table BF16)
+bf16	bf16_core/BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf	--ple {bf16} -ot per_layer_token_embd=CPU
+bf16_kvq4	bf16_core/BF16/Qwen4-35B-A3B-BF16-00001-of-00003.gguf	--ple {bf16} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+q8_bf16ple	q8_core/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {bf16} -ot per_layer_token_embd=CPU
+# --- courbe des cœurs, tous avec la table IQ4_NL (celle du Mac, partagée par toutes les UD jusqu'au Q4) et le cache 4 bits
+q8_core	q8_core/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_iq2_xxs	ud_iq2_xxs/UD-IQ2_XXS/Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_iq2_m	ud_iq2_m/UD-IQ2_M/Qwen4-35B-A3B-UD-IQ2_M-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_iq3_xxs	ud_iq3_xxs/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_q3_k_xl	ud_q3_k_xl/UD-Q3_K_XL/Qwen4-35B-A3B-UD-Q3_K_XL-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_iq4_xs	ud_iq4_xs/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_q4_k_xl	ud_q4_k_xl/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
+ud_q5_k_xl	ud_q5_k_xl/UD-Q5_K_XL/Qwen4-35B-A3B-UD-Q5_K_XL-00001-of-00002.gguf	--ple {e_iq4nl} -ot per_layer_token_embd=CPU -ctk q4_0 -ctv q4_0
