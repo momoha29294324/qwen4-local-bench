@@ -1,0 +1,31 @@
+<unknown>:235: SyntaxWarning: invalid escape sequence '\s'
+<unknown>:250: SyntaxWarning: invalid escape sequence '\s'
+SCORE 0.0/100 (spec mutée 0/652, documents 0/60, spec officielle 0/652)
+  Tabs                                         0/ 11
+  Backslash escapes                            0/ 13
+  Entity and numeric character references      0/ 17
+  Precedence                                   0/  1
+  Thematic breaks                              0/ 19
+  ATX headings                                 0/ 18
+  Setext headings                              0/ 27
+  Indented code blocks                         0/ 12
+  Fenced code blocks                           0/ 29
+  HTML blocks                                  0/ 44
+  Link reference definitions                   0/ 27
+  Paragraphs                                   0/  8
+  Blank lines                                  0/  1
+  Block quotes                                 0/ 25
+  List items                                   0/ 48
+  Lists                                        0/ 26
+  Inlines                                      0/  1
+  Code spans                                   0/ 22
+  Emphasis and strong emphasis                 0/132
+  Links                                        0/ 90
+  Images                                       0/ 22
+  Autolinks                                    0/ 19
+  Raw HTML                                     0/ 20
+  Hard line breaks                             0/ 15
+  Soft line breaks                             0/  2
+  Textual content                              0/  3
+  doc                                          0/ 60
+  lignes de code du candidat : 806

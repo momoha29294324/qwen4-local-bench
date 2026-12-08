@@ -7,6 +7,8 @@ const PORT = +(process.env.PROXY_PORT || 8003);
 const UP = new URL(process.env.UPSTREAM || 'http://127.0.0.1:8002');
 const TEMP = parseFloat(process.env.BENCH_TEMP || '0.6');
 const EFFORT = process.env.BENCH_EFFORT || 'high';
+// Splash : l'effort « off » s'écrit « none » (2026-12-07)
+const SEFFORT = EFFORT === 'off' ? 'none' : EFFORT;
 const MAXTOK = parseInt(process.env.BENCH_MAX_TOKENS || '65536', 10);
 const LOG = process.env.PROXY_LOG || '/dev/stdout';
 let seq = 0;
@@ -45,18 +47,20 @@ function rewrite(path, b) {
   b.model = 'qwen4';
   b.temperature = TEMP; b.top_p = 0.95; b.top_k = 20; b.min_p = 0;
   if (EFFORT === 'off') { b.top_p = 0.8; b.presence_penalty = 1.5; }  // réglages Qwen recommandés sans réflexion
-  b.chat_template_kwargs = { ...(b.chat_template_kwargs || {}), reasoning_effort: EFFORT };
+  b.chat_template_kwargs = { ...(b.chat_template_kwargs || {}), reasoning_effort: SEFFORT };
   if (path.includes('responses')) {
     b.max_output_tokens = MAXTOK;
-    b.reasoning = { ...(b.reasoning || {}), effort: EFFORT };
+    b.reasoning = { ...(b.reasoning || {}), effort: SEFFORT };
   } else if (path.includes('messages')) {
     b.max_tokens = MAXTOK;
-    delete b.thinking;
-    if (b.output_config) delete b.output_config.effort;
+    // Splash (2026-12-07) : sans champ « thinking », le dialecte Anthropic coupe la réflexion (reasoning_effort "none").
+    // On impose donc une réflexion adaptative à l'effort du banc, comme pour les autres harness.
+    if (EFFORT === 'off') { b.thinking = { type: 'disabled' }; if (b.output_config) delete b.output_config.effort; }
+    else { b.thinking = { type: 'adaptive' }; b.output_config = { ...(b.output_config || {}), effort: EFFORT }; }
   } else {
     b.max_tokens = MAXTOK;
     delete b.max_completion_tokens;
-    b.reasoning_effort = EFFORT;
+    b.reasoning_effort = SEFFORT;
   }
 }
 

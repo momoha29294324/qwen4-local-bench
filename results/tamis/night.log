@@ -1,0 +1,87 @@
+2026-12-07 23:49:51 === début : file /Users/you/Documents/bench-harness/queue-tamis.txt, heure limite 08:45 ===
+2026-12-07 23:49:53 [N-R0] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-07 23:50:01 [N-R0] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 00:30:04 [N-R0] temps max atteint, arrêt du harness
+2026-12-08 00:30:15 [N-R0] <unknown>:235: SyntaxWarning: invalid escape sequence '\s'
+2026-12-08 00:30:15 [N-R0]  mémoire libre : min 10 % · moyenne 14 % · swap max 0 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 67.5 tok/s · pic 118.0 (tour 28, 2558 jetons) · creux 56.9 · pondérée 70.2 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.70 (≈ 67 %) · creux 2.30 
+2026-12-08 00:30:15 [N-R0] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 00:30:17 [N-B1] démarrage du serveur Qwen4 128K (température 1.0, effort low)
+2026-12-08 00:30:25 [N-B1] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 01:10:29 [N-B1] temps max atteint, arrêt du harness
+2026-12-08 01:10:39 [N-B1] SCORE 0.0/100 (spec mutée 0/652, documents 0/60, spec officielle 0/652)
+2026-12-08 01:10:39 [N-B1]  mémoire libre : min 9 % · moyenne 15 % · swap max 10 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 70.6 tok/s · pic 107.0 (tour 3, 95 jetons) · creux 57.3 · pondérée 66.6 tok/s  DFlash : médiane 2.90 tok/cycle (≈ 27 % du brouillon accepté) · pic 4.90 (≈ 56 %) · creux 2.40 
+2026-12-08 01:10:39 [N-B1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 01:10:41 [N-C1] démarrage du serveur Qwen4 128K (température 0.7, effort off)
+2026-12-08 01:10:49 [N-C1] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 01:27:36 [N-C1] coupé à la main par Claude : boucle — même écriture de 1 103 jetons (cmark.py cassé, SyntaxError) répétée ~120 fois toutes les 7 s depuis 01:17
+2026-12-08 01:27:41 [N-C1] SCORE 0.0/100 (spec mutée 0/652, documents 0/60, spec officielle 0/652)  ALERTE : cmark.py ne s'importe pas : import: SyntaxError('invalid syntax', ('/var/folders/zf/jtztwhpx4wz5_k9dmwz3y4940000gn/T/cmark-grade-iajt_hwe/src/cmark.py', 5, 4, 're import re\n', 5, 10))
+2026-12-08 01:27:41 [N-C1]  mémoire libre : min 16 % · moyenne 17 % · swap max 10 Mo · serveur (empreinte) pic 16.5 Go  écriture : médiane 167.7 tok/s · pic 178.8 (tour 132, 1103 jetons) · creux 74.2 · pondérée 164.1 tok/s  DFlash : médiane 8.00 tok/cycle (≈ 100 % du brouillon accepté) · pic 8.00 (≈ 100 %) · creux 3.10 
+2026-12-08 01:27:41 [N-C1] fini en 16 min (code 143, temps max dépassé : 0)
+2026-12-08 01:27:41 [N-T1] extras : budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+2026-12-08 01:27:43 [N-T1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 01:27:51 [N-T1] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 02:07:05 [N-T1] SCORE 60.9/100 (spec mutée 529/652, documents 0/60, spec officielle 529/652)
+2026-12-08 02:07:05 [N-T1]  mémoire libre : min 15 % · moyenne 18 % · swap max 10 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 76.0 tok/s · pic 141.3 (tour 19, 932 jetons) · creux 61.2 · pondérée 77.1 tok/s  DFlash : médiane 3.10 tok/cycle (≈ 30 % du brouillon accepté) · pic 7.10 (≈ 87 %) · creux 2.40 
+2026-12-08 02:07:05 [N-T1] fini en 39 min (code 0, temps max dépassé : 0)
+2026-12-08 02:07:07 [N-D1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 02:07:15 [N-D1] lancement de pi18 sur la tâche cmark (max 40 min)
+2026-12-08 02:35:56 [N-D1] Claude a tué un test de Qwen (python -c 'import cmark…', PID 7428) qui tournait en boucle depuis 3 min et gonflait la mémoire (~1 Go, swap à 4 Go). Le run continue.
+2026-12-08 02:47:19 [N-D1] temps max atteint, arrêt du harness
+2026-12-08 02:47:29 [N-D1] SCORE 58.4/100 (spec mutée 508/652, documents 0/60, spec officielle 507/652)
+2026-12-08 02:47:29 [N-D1]  mémoire libre : min 10 % · moyenne 19 % · swap max 4408 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 71.3 tok/s · pic 133.9 (tour 23, 63 jetons) · creux 58.0 · pondérée 69.7 tok/s  DFlash : médiane 2.90 tok/cycle (≈ 27 % du brouillon accepté) · pic 7.80 (≈ 97 %) · creux 2.30 
+2026-12-08 02:47:29 [N-D1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 02:47:31 [N-K1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 02:47:39 [N-K1] lancement de claude sur la tâche cmark (max 40 min)
+2026-12-08 03:27:43 [N-K1] temps max atteint, arrêt du harness
+2026-12-08 03:28:14 [N-K1] SCORE 34.7/100 (spec mutée 302/652, documents 0/60, spec officielle 302/652)
+2026-12-08 03:28:14 [N-K1]  mémoire libre : min 19 % · moyenne 20 % · swap max 1169 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 71.3 tok/s · pic 89.6 (tour 3, 147 jetons) · creux 55.3 · pondérée 73.4 tok/s  DFlash : médiane 2.80 tok/cycle (≈ 26 % du brouillon accepté) · pic 3.80 (≈ 40 %) · creux 2.60 
+2026-12-08 03:28:14 [N-K1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 03:28:16 [N-Q1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 03:28:24 [N-Q1] lancement de qwen sur la tâche cmark (max 40 min)
+2026-12-08 04:08:27 [N-Q1] temps max atteint, arrêt du harness
+2026-12-08 04:08:37 [N-Q1] SCORE 0.0/100 (spec mutée 0/652, documents 0/60, spec officielle 0/652)
+2026-12-08 04:08:37 [N-Q1]  mémoire libre : min 18 % · moyenne 20 % · swap max 835 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 73.0 tok/s · pic 137.9 (tour 14, 65536 jetons) · creux 62.9 · pondérée 86.2 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 6.00 (≈ 71 %) · creux 2.60 
+2026-12-08 04:08:37 [N-Q1] fini en 40 min (code 130, temps max dépassé : 1)
+2026-12-08 04:08:39 [N-X1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 04:08:47 [N-X1] lancement de codex sur la tâche cmark (max 40 min)
+2026-12-08 04:48:51 [N-X1] temps max atteint, arrêt du harness
+2026-12-08 04:49:09 [N-X1] SCORE 40.4/100 (spec mutée 351/652, documents 0/60, spec officielle 350/652)
+2026-12-08 04:49:09 [N-X1]  mémoire libre : min 17 % · moyenne 20 % · swap max 795 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 74.1 tok/s · pic 140.3 (tour 33, 164 jetons) · creux 54.2 · pondérée 74.6 tok/s  DFlash : médiane 3.10 tok/cycle (≈ 30 % du brouillon accepté) · pic 6.80 (≈ 83 %) · creux 2.50 
+2026-12-08 04:49:09 [N-X1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 04:49:09 [N-T2] extras : budget=4096;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+2026-12-08 04:49:11 [N-T2] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 04:49:19 [N-T2] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 05:29:23 [N-T2] temps max atteint, arrêt du harness
+2026-12-08 05:29:33 [N-T2] SCORE 0.0/100 (spec mutée 0/652, documents 0/60, spec officielle 0/652)
+2026-12-08 05:29:33 [N-T2]  mémoire libre : min 18 % · moyenne 19 % · swap max 763 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 77.8 tok/s · pic 127.8 (tour 69, 788 jetons) · creux 58.5 · pondérée 82.5 tok/s  DFlash : médiane 3.30 tok/cycle (≈ 33 % du brouillon accepté) · pic 6.70 (≈ 81 %) · creux 2.40 
+2026-12-08 05:29:33 [N-T2] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 05:29:35 [N-D2] démarrage du serveur Qwen4 128K (température 1.0, effort low)
+2026-12-08 05:29:45 [N-D2] lancement de pi18 sur la tâche cmark (max 40 min)
+2026-12-08 05:34:51 ['N-D2'] garde-fou Claude : test de Qwen tué (PID '26045', 2218 Mo, '00:46') : '/opt/homebrew/Cellar/python@3.13/3.13.14_1/Frameworks/Python.framework/Versions/'
+2026-12-08 05:35:52 ['N-D2'] garde-fou Claude : test de Qwen tué (PID '26542', 1963 Mo, '00:59') : '/opt/homebrew/Cellar/python@3.13/3.13.14_1/Frameworks/Python.framework/Versions/'
+2026-12-08 05:37:22 ['N-D2'] garde-fou Claude : test de Qwen tué (PID '27616', 1789 Mo, '00:55') : '/opt/homebrew/Cellar/python@3.13/3.13.14_1/Frameworks/Python.framework/Versions/'
+2026-12-08 05:40:22 ['N-D2'] garde-fou Claude : test de Qwen tué (PID '29598', 1590 Mo, '00:54') : '/opt/homebrew/Cellar/python@3.13/3.13.14_1/Frameworks/Python.framework/Versions/'
+2026-12-08 05:41:23 ['N-D2'] garde-fou Claude : test de Qwen tué (PID '30498', 1553 Mo, '00:32') : '/opt/homebrew/Cellar/python@3.13/3.13.14_1/Frameworks/Python.framework/Versions/'
+2026-12-08 06:09:49 [N-D2] temps max atteint, arrêt du harness
+2026-12-08 06:09:59 [N-D2] SCORE 57.7/100 (spec mutée 502/652, documents 0/60, spec officielle 502/652)
+2026-12-08 06:09:59 [N-D2]  mémoire libre : min 18 % · moyenne 20 % · swap max 763 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 74.4 tok/s · pic 122.6 (tour 114, 1993 jetons) · creux 51.9 · pondérée 77.3 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.50 (≈ 64 %) · creux 2.20 
+2026-12-08 06:09:59 [N-D2] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 06:10:01 [N-K2] démarrage du serveur Qwen4 128K (température 1.0, effort low)
+2026-12-08 06:10:09 [N-K2] lancement de claude sur la tâche cmark (max 40 min)
+2026-12-08 06:50:13 [N-K2] temps max atteint, arrêt du harness
+2026-12-08 06:55:52 [N-K2] SCORE 34.4/100 (spec mutée 299/652, documents 0/60, spec officielle 299/652)
+2026-12-08 06:55:52 [N-K2]  mémoire libre : min 16 % · moyenne 18 % · swap max 755 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 72.3 tok/s · pic 117.0 (tour 26, 444 jetons) · creux 52.2 · pondérée 75.1 tok/s  DFlash : médiane 3.10 tok/cycle (≈ 30 % du brouillon accepté) · pic 6.10 (≈ 73 %) · creux 2.40 
+2026-12-08 06:55:52 [N-K2] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 06:55:54 [N-E1] démarrage du serveur Qwen4 128K (température 0.8, effort high)
+2026-12-08 06:56:02 [N-E1] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 07:36:21 [N-E1] SCORE 53.6/100 (spec mutée 466/652, documents 0/60, spec officielle 466/652)
+2026-12-08 07:36:21 [N-E1]  mémoire libre : min 15 % · moyenne 18 % · swap max 356 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 76.1 tok/s · pic 151.0 (tour 63, 65536 jetons) · creux 55.6 · pondérée 94.5 tok/s  DFlash : médiane 3.20 tok/cycle (≈ 31 % du brouillon accepté) · pic 6.90 (≈ 84 %) · creux 2.60 
+2026-12-08 07:36:21 [N-E1] fini en 39 min (code 0, temps max dépassé : 0)
+2026-12-08 07:36:21 [N-T1b] extras : budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+2026-12-08 07:36:23 [N-T1b] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-08 07:36:31 [N-T1b] lancement de pi18cm sur la tâche cmark (max 40 min)
+2026-12-08 08:16:35 [N-T1b] temps max atteint, arrêt du harness
+2026-12-08 08:17:12 [N-T1b] SCORE 47.7/100 (spec mutée 415/652, documents 0/60, spec officielle 416/652)
+2026-12-08 08:17:12 [N-T1b]  mémoire libre : min 14 % · moyenne 18 % · swap max 348 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 71.8 tok/s · pic 105.5 (tour 43, 810 jetons) · creux 58.5 · pondérée 69.4 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.00 (≈ 57 %) · creux 2.40 
+2026-12-08 08:17:12 [N-T1b] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-08 08:17:12 === fin de la file /Users/you/Documents/bench-harness/queue-tamis.txt, serveur arrêté ===

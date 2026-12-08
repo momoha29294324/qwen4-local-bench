@@ -10,7 +10,7 @@ Everything here was measured, not guessed: KL-divergence against a Q8/BF16 refer
 
 ## Current setup — Splash + DFlash2
 
-**Splash 1.7.7 is now my default for Qwen4 UD-IQ2_M on the 24 GB M5 MacBook.** With a 128K window and vision loaded, the 98,304-token request went from **255.5 s to 104.27 s**. Prefill rose from **394 to 976 tok/s**. See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
+**Splash 1.7.7 is now my default for Qwen4 UD-IQ2_M on the 24 GB M5 MacBook.** With a 128K window and vision loaded, the 98,304-token request went from **255.5 s to 104.27 s**. Prefill rose from **394 to 976 tok/s**. **Since the cmark "sieve" night, the agent is Pi 1.8 without code mode, at temperature 1.0** ([section 9](#9-the-sieve-night--cmark-one-run-per-setting-splash-mac)). See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
 
 ## Original llama.cpp baseline
 
@@ -219,6 +219,41 @@ UD-IQ2_M lands 0.6 points under BF16 on average, every difference inside the ~±
 DFlash2 acceptance swung from 19 % to 73 % between prompts: treat ±5 tok/s as noise. IQ4_XS was no faster than Q4_K_XL. On macOS the first Splash launch of a new quant can fail with `resolved model file changed: config.json` (macOS adds `com.apple.provenance` a few seconds after the metadata is written); a second launch works, and the script retries.
 
 **Verdict:** on 24 GB, UD-IQ2_M + Splash + DFlash2 stays the daily driver: no measurable task loss vs BF16, ~65 % faster than Q4_K_XL. With more RAM, Q4_K_XL (the KLD knee) is the pick. [Unsloth discussion #65](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/discussions/65)
+
+## 9. The "sieve" night — cmark, one run per setting (Splash, Mac)
+
+**Task:** write a CommonMark 0.31.2 → HTML converter from scratch in pure Python (`cmark`), 40 minutes, graded on hidden tests (the spec examples with mutated text, 652 cases). Same model and quant as the daily setup: UD-IQ2_M + IQ3_XXS PLE, Splash 1.7.7 + DFlash2, 128K, temperature 1.0 unless noted. Haiku 5.5 (Claude Code) scores 100 on this task in 7 min, and the day-before Qwen4 reference run scored 52.3.
+
+| Run | Setting | Score |
+|---|---|---|
+| N-R0 | Pi code mode, high (reference, re-run) | **0** |
+| N-B1 | Pi code mode, low | **0** |
+| N-C1 | Pi code mode, thinking off (t=0.7) | **0** |
+| N-T1 | Pi code mode, high, thinking budget 8192 | **60.9** |
+| N-T1b | same, repeated | 47.7 |
+| N-T2 | Pi code mode, high, thinking budget 4096 | **0** |
+| N-E1 | Pi code mode, high, t=0.8 | 53.6 |
+| **N-D1** | **Pi without code mode, high** | **58.4** |
+| **N-D2** | **Pi without code mode, low** | **57.7** |
+| N-K1 / N-K2 | Claude Code, high / low | 34.7 / 34.4 |
+| N-X1 | Codex, high | 40.4 |
+| N-Q1 | Qwen Code, high | **0** |
+
+Speed was flat across settings: **70–78 tok/s median decode, 105–151 peaks, ~3 tokens accepted per DFlash cycle (~30 %)** over 8 hours ([runs.csv](results/tamis/runs.csv), [night.log](results/tamis/night.log)). N-C1's 168 tok/s is a loop (the same 1,103-token write repeated ~120 times), not real speed.
+
+**Why runs failed** (from the logs):
+- **Code mode `only`:** Pi has to push every file through a JS script, so 40 KB of Python ends up inside JS strings. Up to 8 scripts per run died on `expecting ';' at codemode.js`. The model also split the parser into `_part2.py`, `_part3.py`, `patch2.py`… and never wired them back into `to_html` (N-R0, N-T2), or never wrote `cmark.py` at all (N-B1).
+- **Over-planning:** Qwen Code read 26 files, then spent one request thinking up to the 65,536-token cap and never wrote a line (N-Q1).
+- **Thinking off:** broken code (`re import re`), rewritten identically in a loop (N-C1).
+- **Heavier harnesses** (Claude Code, Codex) produced working code but ran the tests only 29–40 times. They used a few 30–48K-token rewrites instead of small fixes. Pi without code mode ran the tests 200–300 times.
+
+**What helped:** plain tools (Pi without code mode was the only setting with no zero), and forcing the model to write early (an 8192-token thinking budget; 4096 was too short). Effort `low` cost almost nothing without code mode.
+
+**Caveat:** mostly one run per setting, and the same config scored 60.9 then 47.7. A follow-up night repeats Pi without code mode × {high, low, high+8192, low+8192} × 3 ([queue-tri.txt](bench/agents/queue-tri.txt)).
+
+**Splash gotchas found along the way:** Qwen4 has no `medium` effort, and Splash silently serves it as `high` ([incoai/splash#1067](https://github.com/incoai/splash/issues/1067)). `--thinking-end-text` must end with `</think>`. Temperature 0.6 produced a reasoning loop in agent use, while 0.8–1.0 were fine.
+
+**Decision:** the daily agent is now **Pi without code mode** at **temperature 1.0**. Code mode is kept for pure exploration tasks only.
 
 ## Repository layout
 

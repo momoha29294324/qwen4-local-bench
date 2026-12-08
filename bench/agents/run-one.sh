@@ -14,15 +14,17 @@ cleanup
 sleep 2
 rm -rf "$R" "$X"; mkdir -p "$R" "$W"
 cp -cR "$B/tasks/$TASK/." "$W/"
+# AGENTS.md en plus, seulement si demandé (pilotes « Pi réglé », 2026-12-07)
+[ -n "${EXTRA_AGENTS_MD:-}" ] && cp "$EXTRA_AGENTS_MD" "$W/AGENTS.md" && log "AGENTS.md ajouté : $EXTRA_AGENTS_MD"
 HH="$X/home"; cp -cR "$B/templates/$H" "$HH"
 case "$TASK" in
   site)   P="Lis PROMPT.md et fais exactement ce qui est demandé." ;;
   bugfix) P="Lis BUGFIX.md et fais exactement ce qui est demandé." ;;
-  agenda|clickfix|tomlfix|mdfix) P="Read TASK.md and do exactly what it asks." ;;
+  agenda|clickfix|tomlfix|mdfix|cmark|devfix|devrules|minisql) P="Read TASK.md and do exactly what it asks." ;;
   smoke)  P="Crée un fichier hello.txt qui contient exactement le mot bonjour, puis relis-le pour vérifier." ;;
 esac
 log "démarrage du serveur Qwen4 128K (température $TEMP, effort $EFFORT)"
-if ! QWEN4_VISION=0 QWEN4_TEMP="$TEMP" /Users/you/.local/bin/qwen4-128k "$EFFORT" > "$R/server-start.txt" 2>&1; then
+if ! QWEN4_TEMP="$TEMP" /Users/you/.local/bin/qwen4-128k "$EFFORT" > "$R/server-start.txt" 2>&1; then
   log "ÉCHEC du démarrage du serveur"; cat "$R/server-start.txt" >> "$B/night.log"; touch "$R/FAILED"; exit 1
 fi
 SLOG=$(ls -t /Users/you/llm-models/logs/qwen4-128k-*.log | head -1)
@@ -71,8 +73,14 @@ cat > "$R/meta.json" <<EOF
 {"id":"$ID","task":"$TASK","harness":"$H","temp":"$TEMP","effort":"$EFFORT","start":$START,"end":$END,"seconds":$((END-START)),"exit":$EXIT,"timeout":$TIMEOUT}
 EOF
 if [ "$TASK" = agenda ]; then "$B/hidden/agenda/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; fi
+[ "$TASK" = minisql ] && { "$B/hidden/minisql/grade.sh" "$R/work" "$R/harness.out" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; }
+[ "$TASK" = cmark ] && { "$B/hidden/cmark/grade.sh" "$R/work" "$R/harness.out" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; }
+for T in devfix devrules; do [ "$TASK" = $T ] && { "$B/hidden/$T/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; }; done
 for T in clickfix tomlfix mdfix; do [ "$TASK" = $T ] && { "$B/hidden/$T/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; }; done
 if [ "$TASK" = bugfix ]; then /usr/bin/perl -e 'alarm 300; exec @ARGV' /opt/homebrew/bin/node "$B/hidden/bugfix/grade.mjs" "$R/work" > "$R/grade.txt" 2>&1; log "$(head -1 "$R/grade.txt")"; fi
 /opt/homebrew/bin/python3 "$B/summarize.py" "$R" > "$R/summary.txt" 2>&1
+# Mémoire, vitesse et acceptation DFlash, par run et par tour (ajouté le 2026-12-07)
+/opt/homebrew/bin/python3 "$B/stats-run.py" "$R" --tours > "$R/stats.txt" 2>&1
+log "$(sed -n 2,4p "$R/stats.txt" | tr -s ' ' | tr '\n' ' ')"
 log "fini en $(( (END-START)/60 )) min (code $EXIT, temps max dépassé : $TIMEOUT)"
 touch "$R/DONE"

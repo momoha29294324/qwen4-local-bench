@@ -1,0 +1,17 @@
+# Nuit « tamis » (2026-12-07, décidée avec Mohamed) : cmark, IQ2_M, 1 essai par combinaison, pour repérer les pistes à confirmer sur GPU.
+# 2026-12-07 23 h 50 (Claude) : « medium » remplacé par « low » : Qwen4 ne connaît que low/high/xhigh/off ; Splash transformait medium en high sans rien dire et profile.py le refusait.
+# id|tâche|harness|température|effort|minutes|extras (agents=FICHIER;budget=N;endtext=TEXTE)
+N-R0|cmark|pi18cm|1.0|high|40
+N-B1|cmark|pi18cm|1.0|low|40
+N-C1|cmark|pi18cm|0.7|off|40
+N-T1|cmark|pi18cm|1.0|high|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+N-D1|cmark|pi18|1.0|high|40
+N-K1|cmark|claude|1.0|high|40
+N-Q1|cmark|qwen|1.0|high|40
+N-X1|cmark|codex|1.0|high|40
+N-T2|cmark|pi18cm|1.0|high|40|budget=4096;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+N-D2|cmark|pi18|1.0|low|40
+N-K2|cmark|claude|1.0|low|40
+N-E1|cmark|pi18cm|0.8|high|40
+# Ajouté par Claude le 2026-12-08 à 02 h 25 : N-T1 (budget 8192) a fait 60,9, mieux que la référence ; on le refait une fois pour voir si c'est stable (N-R0 a fait 0 cette nuit).
+N-T1b|cmark|pi18cm|1.0|high|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.

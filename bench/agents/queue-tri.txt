@@ -1,0 +1,14 @@
+# Nuit « tri » (préparée le 2026-12-08) : Pi SANS codemode (pi18), cmark, t=1.0, 3 essais par réglage, ordre mélangé (pour que l'heure ou la chaleur ne favorisent pas un réglage).
+# id|tâche|harness|température|effort|minutes|extras
+S-A1|cmark|pi18|1.0|high|40
+S-B1|cmark|pi18|1.0|low|40
+S-C1|cmark|pi18|1.0|high|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+S-D1|cmark|pi18|1.0|low|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+S-A2|cmark|pi18|1.0|high|40
+S-B2|cmark|pi18|1.0|low|40
+S-C2|cmark|pi18|1.0|high|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+S-D2|cmark|pi18|1.0|low|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+S-A3|cmark|pi18|1.0|high|40
+S-B3|cmark|pi18|1.0|low|40
+S-C3|cmark|pi18|1.0|high|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.
+S-D3|cmark|pi18|1.0|low|40|budget=8192;endtext=OK, enough planning. I will now write the code into the file and run the tests.

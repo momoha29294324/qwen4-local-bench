@@ -1,0 +1,14 @@
+id,setting,score,decode_tps_median,decode_tps_peak,dflash_tok_per_cycle,draft_accept_pct,max_swap_mb
+N-R0,"Pi code mode, high (reference)",0.0,67.5,118.0,3.00,29,0
+N-B1,"Pi code mode, low",0.0,70.6,107.0,2.90,27,10
+N-C1,"Pi code mode, thinking off (t=0.7)",0.0,167.7,178.8,8.00,100,10
+N-T1,"Pi code mode, high, thinking budget 8192",60.9,76.0,141.3,3.10,30,10
+N-D1,"Pi (no code mode), high",58.4,71.3,133.9,2.90,27,4408
+N-K1,"Claude Code, high",34.7,71.3,89.6,2.80,26,1169
+N-Q1,"Qwen Code, high",0.0,73.0,137.9,3.00,29,835
+N-X1,"Codex, high",40.4,74.1,140.3,3.10,30,795
+N-T2,"Pi code mode, high, thinking budget 4096",0.0,77.8,127.8,3.30,33,763
+N-D2,"Pi (no code mode), low",57.7,74.4,122.6,3.00,29,763
+N-K2,"Claude Code, low",34.4,72.3,117.0,3.10,30,755
+N-E1,"Pi code mode, high, t=0.8",53.6,76.1,151.0,3.20,31,356
+N-T1b,"Pi code mode, high, thinking budget 8192 (repeat)",47.7,71.8,105.5,3.00,29,348
