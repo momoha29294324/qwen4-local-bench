@@ -30,7 +30,7 @@ case "$H" in
     exec env "${COMMON[@]}" PI_OFFLINE=1 PI_SKIP_VERSION_CHECK=1 PI_TELEMETRY=0 \
       "${SBX[@]}" /Users/you/.local/bin/pi -p --model local/qwen4 --mode json \
       --session-dir "$HH/pi-sessions" "$P" ;;
-  pi18|pi18cm|pi18on)
+  pi18|pi18cm|pi18on|pi18pc)
     # Pi 1.8.0 installé à part (~/.local/pi18) ; pi18cm = même chose + codemode « only » (réglé dans le modèle de HOME)
     exec env "${COMMON[@]}" PI_OFFLINE=1 PI_SKIP_VERSION_CHECK=1 \
       "${SBX[@]}" /Users/you/.local/pi18/node_modules/.bin/pi -p --model local/qwen4 --mode json \
@@ -42,7 +42,8 @@ case "$H" in
       --yolo --ignore-rules --format stream-json --max-turns 300 ;;
   codex)
     exec env "${COMMON[@]}" CODEX_HOME="$HH/.codex" \
-      /Users/you/.local/bin/codex exec --skip-git-repo-check -s workspace-write --json \
+      "${SBX[@]}" /Users/you/.local/bin/codex exec --skip-git-repo-check \
+      --dangerously-bypass-approvals-and-sandbox --json \
       -c model_reasoning_effort="\"$EFFORT\"" "$P" < /dev/null ;;
   *) echo "harness inconnu : $H"; exit 91 ;;
 esac

@@ -15,10 +15,12 @@ HH="$X/home"; cp -cR "$B/templates/$H" "$HH"
 sed -i '' "s#http://127.0.0.1:8003/v1#http://127.0.0.1:$PORT/v1#" "$HH/.pi/agent/models.json"
 case "$TASK" in
   bugfix) P="Lis BUGFIX.md et fais exactement ce qui est demandé." ;;
-  agenda|clickfix|tomlfix) P="Read TASK.md and do exactly what it asks." ;;
+  agenda|clickfix|tomlfix|mdfix|cmark|devfix|devrules|minisql) P="Read TASK.md and do exactly what it asks." ;;
   smoke)  P="Crée un fichier hello.txt qui contient exactement le mot bonjour, puis relis-le pour vérifier." ;;
 esac
-PROXY_PORT="$PORT" UPSTREAM=http://127.0.0.1:18002 PROXY_LOG="$R/proxy.jsonl" BENCH_TEMP="$TEMP" BENCH_EFFORT="$EFFORT" \
+# MAC_CLOCK=1 (2026-12-08) : la limite de temps suit l'horloge Mac simulée par le proxy, pas l'horloge réelle
+CLOCKF=""; [ "${MAC_CLOCK:-0}" = 1 ] && CLOCKF="$R/mac-clock"
+MAC_CLOCK_FILE="$CLOCKF" PROXY_PORT="$PORT" UPSTREAM="${UPSTREAM:-http://127.0.0.1:18002}" PROXY_LOG="$R/proxy.jsonl" BENCH_TEMP="$TEMP" BENCH_EFFORT="$EFFORT" \
   /opt/homebrew/bin/node "$B/proxy.mjs" > "$R/proxy.out" 2>&1 &
 PROXY=$!
 sleep 1
@@ -30,7 +32,10 @@ TIMEOUT=0; LIM=$((TMIN*60))
 while kill -0 $HP 2>/dev/null; do
   sleep 10
   NOW=$(date +%s)
-  if [ $((NOW - START)) -ge $LIM ]; then
+  ELAPSED=$((NOW - START)); [ -n "$CLOCKF" ] && ELAPSED=$(cat "$CLOCKF" 2>/dev/null || echo 0)
+  # garde-fou (2026-12-08) : avec l'horloge Mac, jamais plus de 2 × la limite en temps réel
+  [ -n "$CLOCKF" ] && [ $((NOW - START)) -ge $((LIM * 2)) ] && ELAPSED=$LIM
+  if [ "$ELAPSED" -ge $LIM ]; then
     TIMEOUT=1; log "temps max atteint"; kill -TERM -$HP 2>/dev/null; sleep 10; kill -KILL -$HP 2>/dev/null; break
   fi
   # activité = sortie du harness (flux JSON) : plus fiable que le journal du proxy, écrit en fin de requête
@@ -45,12 +50,15 @@ for pid in $(ps -axeww -o pid,command | grep -F "$HH" | grep -v grep | awk '{pri
 kill $PROXY 2>/dev/null
 cp -cR "$W" "$R/work"
 cat > "$R/meta.json" <<EOF
-{"id":"$ID","task":"$TASK","harness":"$H","temp":"$TEMP","effort":"$EFFORT","start":$START,"end":$END,"seconds":$((END-START)),"exit":$EXIT,"timeout":$TIMEOUT}
+{"id":"$ID","task":"$TASK","harness":"$H","temp":"$TEMP","effort":"$EFFORT","start":$START,"end":$END,"seconds":$((END-START)),"mac_seconds":$(cat "$CLOCKF" 2>/dev/null || echo null),"exit":$EXIT,"timeout":$TIMEOUT}
 EOF
 if [ "$TASK" = agenda ]; then "$B/hidden/agenda/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; fi
 if [ "$TASK" = clickfix ]; then "$B/hidden/clickfix/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; fi
 if [ "$TASK" = tomlfix ]; then "$B/hidden/tomlfix/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; fi
-# le correcteur du bugfix utilise des ports fixes (8765 et un Chrome headless distant) : un seul à la fois
+[ "$TASK" = cmark ] && "$B/hidden/cmark/grade.sh" "$R/work" "$R/harness.out" > "$R/grade.txt" 2>&1
+[ "$TASK" = minisql ] && "$B/hidden/minisql/grade.sh" "$R/work" "$R/harness.out" > "$R/grade.txt" 2>&1
+for T in devfix devrules mdfix; do [ "$TASK" = $T ] && "$B/hidden/$T/grade.sh" "$R/work" > "$R/grade.txt" 2>&1; done
+# le correcteur du bugfix utilise des ports fixes (8765 et le Chrome de MoServer) : un seul à la fois
 if [ "$TASK" = bugfix ]; then /usr/bin/lockf -k "$B/runs-gpu/.grade.lock" /usr/bin/perl -e 'alarm 300; exec @ARGV' /opt/homebrew/bin/node "$B/hidden/bugfix/grade.mjs" "$R/work" > "$R/grade.txt" 2>&1; fi
 [ -f "$R/grade.txt" ] && log "$(head -1 "$R/grade.txt")"
 /opt/homebrew/bin/python3 "$B/summarize.py" "$R" > "$R/summary.txt" 2>&1

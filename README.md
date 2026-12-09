@@ -10,7 +10,7 @@ Everything here was measured, not guessed: KL-divergence against a Q8/BF16 refer
 
 ## Current setup — Splash + DFlash2
 
-**Splash 1.7.7 is now my default for Qwen4 UD-IQ2_M on the 24 GB M5 MacBook.** With a 128K window and vision loaded, the 98,304-token request went from **255.5 s to 104.27 s**. Prefill rose from **394 to 976 tok/s**. **Since the cmark "sieve" night, the agent is Pi 1.8 without code mode, at temperature 1.0** ([section 9](#9-the-sieve-night--cmark-one-run-per-setting-splash-mac)). See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
+**Since 2026-12-08 the daily trunk is ISTA-DASLab's GSQ-RCO-IQ3_XXS on Splash 1.7.8 + DFlash2** (128K, vision off by default, temperature 1.0, `--strict-thinking`), with **Pi 1.8 without code mode** and two small extensions (syntax check after every write/edit, 120 s default bash timeout). GSQ runs as fast as UD-IQ2_M on the 24 GB M5 (~60–66 tok/s) and is far stronger on long agentic work ([section 10](#10-long-agentic-task-across-quants-gpu-sessions-34)). The earlier switch from llama.cpp to Splash took the 98,304-token request from **255.5 s to 104.27 s** (prefill **394 → 976 tok/s**). See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
 
 ## Original llama.cpp baseline
 
@@ -255,6 +255,52 @@ Speed was flat across settings: **70–78 tok/s median decode, 105–151 peaks, 
 
 **Decision:** the daily agent is now **Pi without code mode** at **temperature 1.0**. Code mode is kept for pure exploration tasks only.
 
+## 10. Long agentic task across quants (GPU, sessions 3–4)
+
+Same cmark task as section 9 (CommonMark → HTML in pure Python, hidden mutated spec tests, 0–100), **6 runs per config** on an RTX PRO 6000 with llama.cpp b13005, Pi 1.8 without code mode, temperature 1.0, thinking high, 128K, the same IQ4_NL PLE table for every trunk. The 40-minute budget is simulated Mac time: the proxy converts each request's tokens into what the M5 would have taken (prefill 1,100 tok/s, reasoning 68 tok/s, other output 105 tok/s) and stops the run when the Mac clock reaches 40 min ([proxy.mjs](bench/agents/proxy.mjs), `MAC_CLOCK_FILE`).
+
+| Config | KLD vs BF16 | Mean | Runs > 0 | Scores |
+|---|---|---|---|---|
+| BF16 | 0 | **43.1** | 4/6 | 0 · 60.7 · 70.7 · 67.4 · 0 · 59.7 |
+| GSQ-RCO-IQ3_XXS | 0.129 | 35.2 | 4/6 | 58.9 · 0 · 47.3 · 0 · 64.2 · 41.1 |
+| UD-Q4_K_XL | 0.050 | 33.7 | 4/6 | 47.2 · 27.7 · 0 · 60.0 · 0 · 67.2 |
+| UD-IQ2_M + Pi-LoRA | — | 23.8 | 4/6 | 35.8 · 29.7 · 0 · 0 · 20.6 · 56.8 |
+| UD-IQ2_M | 0.110 | **6.6** | 2/6 | 0 · 0 · 30.3 · 0 · 0 · 9.4 |
+
+Per-run turns, edits and reasoning share: [results/gpu-cmark/runs.csv](results/gpu-cmark/runs.csv). (GSQ + Pi-LoRA scored 9.3 but ran with MTP on, so it is left out.)
+
+- **Short benchmarks hide the 2-bit cliff.** IQ2_M was 0.6 points under BF16 on MMLU-Pro / HumanEval+ ([section 8](#8-against-the-real-bf16-session-2)), but collapses on a 40-minute task.
+- **KLD does not predict it.** IQ2_M has a lower KLD than the GSQ IQ3_XXS and scores 6.6 vs 35.2. The IQ format itself is not the problem: GSQ IQ3_XXS ≈ Q4_K_XL.
+- **What the logs show:** IQ2_M never made a single `edit` call in 6 runs. It writes ~1,500 lines in one go and never fixes them, so one syntax error means 0. With the [AtomicChat Pi-LoRA](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Pi-LoRA) the same trunk iterates (edits in 3/6 runs, several writes, reasoning 73–84 % instead of 87–96 %): the LoRA teaches the workflow, not knowledge.
+- **Two failure modes in every config, BF16 included:** planning until the budget runs out without writing the file (1–2 runs in 6), and a big file never imported that fails on a syntax error. Reasoning is 70–99 % of output tokens everywhere. The best runs all make ~10–20 targeted edits.
+- **Variance is huge** (same config: 0 to 71). Treat differences under ~10 points as noise.
+
+## 11. Terminal-Bench pilot, temperature 0.8 and a syntax-check extension (Mac, night of 2026-12-08)
+
+All on the daily setup (GSQ, Splash 1.7.8, Pi without code mode) on the 24 GB M5. Log: [results/night-2026-12-08/night.log](results/night-2026-12-08/night.log). Scripts: [bench/tbench/](bench/tbench/).
+
+**cmark, 40 min each** ([cmark-runs.csv](results/night-2026-12-08/cmark-runs.csv)):
+
+| Setting | Scores | Mean | Weighted decode |
+|---|---|---|---|
+| temp 1.0 (reference runs) | 51.6 · 72.2 | 61.9 | 70–72 tok/s |
+| temp 0.8 | 43.8 · 50.0 · 64.5 | 52.8 | 78–83 tok/s |
+| temp 1.0 + syntax check after each write/edit | **74.7** · 61.0 | **67.9** | 76–78 tok/s |
+
+- **Temperature 0.8 is not worth it.** A short speed test had shown +24 %, but on real runs the temp 1.0 runs of the same night were just as fast, and scores dropped. No loops, though.
+- **The syntax check caught 12 syntax errors** (8 + 4) that the model fixed on the spot, and gave the best Mac cmark score so far. It is [verif-python.ts](bench/agents/templates/pi18pc/.pi/agent/extensions/verif-python.ts) (Python only); the daily Pi already had the broader [verif-auto.ts](pi/extensions/verif-auto.ts). **Lesson: earlier bench templates ran a bare Pi without the daily extensions.**
+
+**Terminal-Bench 2.0, 20 of the 89 tasks** via [Harbor](https://github.com/harbor-framework/harbor) 0.28 with its Pi adapter, Qwen served from the Mac, Docker Desktop on the same Mac (x86 images emulated), **agent timeout × 2** ([terminal-bench-20-tasks.csv](results/night-2026-12-08/terminal-bench-20-tasks.csv)):
+
+| | Score |
+|---|---|
+| With timeout × 2 | **16/20** |
+| Within the official timeout | **14/20** |
+
+⚠️ **This is not a Terminal-Bench score.** The 20 tasks were all 4 "easy" ones and 16 lighter "medium" ones; none of the 30 "hard" tasks ran. Many wins took under a minute with little reasoning (e.g. recovering an XOR-scrambled SQLite WAL, extracting a secret from a binary, a Coq proof). **Two of the four failures were false claims of verification:** the model reported the nginx and OpenSSL setups as "verified", and the official tests disagreed.
+
+**Next:** a full run of the 87 tasks that fit in 7 GB (the two 8 GB tasks are skipped), Docker on a separate x86 Linux box and Qwen on the Mac over Tailscale, with the official timeout and the daily Pi extensions loaded through a small Harbor agent subclass ([pi_maison.py](bench/tbench/pi_maison.py), [lancer.sh](bench/tbench/lancer.sh), [nuit-tb-moserver.sh](bench/tbench/nuit-tb-moserver.sh)).
+
 ## Repository layout
 
 ```
@@ -266,6 +312,10 @@ results/quants/  KLD + benchmark tables, Mac speed CSV, dashboard
 results/splash/   paired Mac engine speed measurements, speed of each trunk under Splash
 results/quants-bf16/ KLD and benchmarks against the real BF16 (session 2)
 bench/splash/    Splash speed script for several trunks
+bench/tbench/    Terminal-Bench via Harbor: night scripts, Pi agent subclass with the daily extensions
+results/gpu-cmark/  cmark × 6 per quant on GPU (sessions 3–4)
+results/night-2026-12-08/  cmark temp 0.8 / syntax check, Terminal-Bench 20-task pilot
+pi/extensions/   Pi extensions used daily (MTP stats, syntax check, bash timeout)
 results/codemode/ per-run metadata, grades, patches, server logs
 docs/fr/         reports (French), proposals, multi-model analyses of the results
 docs/community-posts/  what was posted to the Unsloth HF discussions and llama.cpp Show and tell

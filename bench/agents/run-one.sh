@@ -23,6 +23,8 @@ case "$TASK" in
   agenda|clickfix|tomlfix|mdfix|cmark|devfix|devrules|minisql) P="Read TASK.md and do exactly what it asks." ;;
   smoke)  P="Crée un fichier hello.txt qui contient exactement le mot bonjour, puis relis-le pour vérifier." ;;
 esac
+# consigne en plus dans le prompt, seulement si demandé (2026-12-08)
+[ -n "${EXTRA_PROMPT:-}" ] && P="$P $(cat "$EXTRA_PROMPT")" && log "consigne ajoutée au prompt : $EXTRA_PROMPT"
 log "démarrage du serveur Qwen4 128K (température $TEMP, effort $EFFORT)"
 if ! QWEN4_TEMP="$TEMP" /Users/you/.local/bin/qwen4-128k "$EFFORT" > "$R/server-start.txt" 2>&1; then
   log "ÉCHEC du démarrage du serveur"; cat "$R/server-start.txt" >> "$B/night.log"; touch "$R/FAILED"; exit 1

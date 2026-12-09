@@ -1,0 +1,37 @@
+2026-12-08 23:57:25 [nuit] phase A : cmark (temp 0,8 ×3, verif-python ×2), Docker arrêté
+2026-12-08 23:57:38 === début : file /Users/you/Documents/bench-harness/queue-nuit-2026-12-08.txt, heure limite 04:00 ===
+2026-12-08 23:57:40 [N8-T08-1] démarrage du serveur Qwen4 128K (température 0.8, effort high)
+2026-12-08 23:57:48 [N8-T08-1] lancement de pi18 sur la tâche cmark (max 40 min)
+2026-12-09 00:37:51 [N8-T08-1] temps max atteint, arrêt du harness
+2026-12-09 00:45:18 [N8-T08-1] SCORE 43.8/100 (spec mutée 381/652, documents 0/60, spec officielle 380/652)
+2026-12-09 00:45:18 [N8-T08-1]  mémoire libre : min 11 % · moyenne 17 % · swap max 1531 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 75.4 tok/s · pic 110.7 (tour 21, 12158 jetons) · creux 54.6 · pondérée 77.6 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.10 (≈ 59 %) · creux 2.30 
+2026-12-09 00:45:18 [N8-T08-1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-09 00:45:20 [N8-T08-2] démarrage du serveur Qwen4 128K (température 0.8, effort high)
+2026-12-09 00:45:27 [N8-T08-2] lancement de pi18 sur la tâche cmark (max 40 min)
+2026-12-09 01:25:31 [N8-T08-2] temps max atteint, arrêt du harness
+2026-12-09 01:33:04 [N8-T08-2] SCORE 50.0/100 (spec mutée 435/652, documents 0/60, spec officielle 436/652)
+2026-12-09 01:33:04 [N8-T08-2]  mémoire libre : min 13 % · moyenne 17 % · swap max 821 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 73.2 tok/s · pic 122.1 (tour 28, 12774 jetons) · creux 44.5 · pondérée 79.4 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.40 (≈ 63 %) · creux 1.90 
+2026-12-09 01:33:04 [N8-T08-2] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-09 01:33:06 [N8-T08-3] démarrage du serveur Qwen4 128K (température 0.8, effort high)
+2026-12-09 01:33:14 [N8-T08-3] lancement de pi18 sur la tâche cmark (max 40 min)
+2026-12-09 02:13:18 [N8-T08-3] temps max atteint, arrêt du harness
+2026-12-09 02:13:28 [N8-T08-3] SCORE 64.5/100 (spec mutée 561/652, documents 0/60, spec officielle 561/652)
+2026-12-09 02:13:28 [N8-T08-3]  mémoire libre : min 15 % · moyenne 18 % · swap max 757 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 76.8 tok/s · pic 140.4 (tour 56, 1284 jetons) · creux 56.9 · pondérée 82.5 tok/s  DFlash : médiane 3.10 tok/cycle (≈ 30 % du brouillon accepté) · pic 6.90 (≈ 84 %) · creux 2.20 
+2026-12-09 02:13:28 [N8-T08-3] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-09 02:13:30 [N8-PC-1] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-09 02:13:38 [N8-PC-1] lancement de pi18pc sur la tâche cmark (max 40 min)
+2026-12-09 02:53:42 [N8-PC-1] temps max atteint, arrêt du harness
+2026-12-09 02:53:52 [N8-PC-1] SCORE 74.7/100 (spec mutée 646/652, documents 1/60, spec officielle 646/652)
+2026-12-09 02:53:52 [N8-PC-1]  mémoire libre : min 16 % · moyenne 18 % · swap max 709 Mo · serveur (empreinte) pic 16.4 Go  écriture : médiane 81.3 tok/s · pic 144.2 (tour 116, 61 jetons) · creux 61.6 · pondérée 76.4 tok/s  DFlash : médiane 3.40 tok/cycle (≈ 34 % du brouillon accepté) · pic 7.50 (≈ 93 %) · creux 2.50 
+2026-12-09 02:53:52 [N8-PC-1] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-09 02:53:54 [N8-PC-2] démarrage du serveur Qwen4 128K (température 1.0, effort high)
+2026-12-09 02:54:02 [N8-PC-2] lancement de pi18pc sur la tâche cmark (max 40 min)
+2026-12-09 03:34:06 [N8-PC-2] temps max atteint, arrêt du harness
+2026-12-09 03:34:48 [N8-PC-2] SCORE 61.0/100 (spec mutée 530/652, documents 0/60, spec officielle 530/652)
+2026-12-09 03:34:48 [N8-PC-2]  mémoire libre : min 15 % · moyenne 18 % · swap max 701 Mo · serveur (empreinte) pic 16.3 Go  écriture : médiane 73.5 tok/s · pic 115.7 (tour 12, 9837 jetons) · creux 55.0 · pondérée 78.4 tok/s  DFlash : médiane 3.00 tok/cycle (≈ 29 % du brouillon accepté) · pic 5.00 (≈ 57 %) · creux 2.30 
+2026-12-09 03:34:48 [N8-PC-2] fini en 40 min (code 143, temps max dépassé : 1)
+2026-12-09 03:34:49 === fin de la file /Users/you/Documents/bench-harness/queue-nuit-2026-12-08.txt, serveur arrêté ===
+2026-12-09 03:34:49 [nuit] phase B : Terminal-Bench, démarrage de Docker
+2026-12-09 03:35:01 [nuit] Harbor lancé (      19 tâches, délai agent ×2)
+2026-12-09 05:48:05 [nuit] Harbor terminé :  19/19 Mean: 0.789 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2:12:34 0:00:00 ┃ Trials ┃ Exceptions ┃ Mean ┃ 
+2026-12-09 05:48:18 [nuit] === nuit finie : serveur arrêté, Docker arrêté, services relancés ===
