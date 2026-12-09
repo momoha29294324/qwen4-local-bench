@@ -1,0 +1,8 @@
+# Nuit du 2026-12-08 : GSQ quotidien (Splash 1.7.8), Pi 1.8 sans codemode. Référence à temp 1,0 : G-D1 51,6 et G-D1b 72,2
+# Bloc 1 : température 0,8 (+24 % de vitesse mesurée) : boucles ? score ?
+N8-T08-1|cmark|pi18|0.8|high|40
+N8-T08-2|cmark|pi18|0.8|high|40
+N8-T08-3|cmark|pi18|0.8|high|40
+# Bloc 2 : temp 1,0 + extension verif-python (ast.parse après chaque write/edit .py)
+N8-PC-1|cmark|pi18pc|1.0|high|40
+N8-PC-2|cmark|pi18pc|1.0|high|40

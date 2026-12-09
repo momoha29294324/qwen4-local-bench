@@ -1,0 +1,8 @@
+run,setting,score,weighted_decode_tok_s,edit_calls,syntax_errors_caught
+G-D1,temp 1.0 (reference, 2026-12-08 day),51.6,70.3,9,0
+G-D1b,temp 1.0 (reference, 2026-12-08 day),72.2,72.1,7,0
+N8-T08-1,temp 0.8,43.8,77.6,11,0
+N8-T08-2,temp 0.8,50,79.4,6,0
+N8-T08-3,temp 0.8,64.5,82.5,10,0
+N8-PC-1,temp 1.0 + syntax-check extension,74.7,76.4,20,8
+N8-PC-2,temp 1.0 + syntax-check extension,61,78.4,9,4

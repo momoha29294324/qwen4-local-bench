@@ -17,6 +17,25 @@ const log = (o) => fs.appendFileSync(LOG, JSON.stringify(o) + '\n');
 const len = (x) => (x == null ? 0 : typeof x === 'string' ? x.length : JSON.stringify(x).length);
 const GEN = /^\/(v1\/)?(chat\/completions|messages|responses)$/;
 
+// Horloge Mac simulée (2026-12-08) : pour les runs sur GPU, compte le temps que chaque requête aurait pris
+// sur le Mac (relecture du prompt neuf + écriture, réflexion plus lente que code/outils) + le vrai temps
+// entre deux requêtes (outils, tests). Écrit le total en secondes dans MAC_CLOCK_FILE. Inactif sans cette variable.
+const CLOCK_FILE = process.env.MAC_CLOCK_FILE || '';
+const R_PREFILL = parseFloat(process.env.MAC_PREFILL_TPS || '1100');
+const R_REASON = parseFloat(process.env.MAC_REASON_TPS || '68');
+const R_OTHER = parseFloat(process.env.MAC_OTHER_TPS || '105');
+const clock = { base: 0, lastEnd: Date.now() };
+let lastWrite = 0;
+function writeClock(v, force) {
+  if (!CLOCK_FILE) return;
+  const now = Date.now();
+  if (!force && now - lastWrite < 2000) return;
+  lastWrite = now;
+  fs.writeFileSync(CLOCK_FILE + '.tmp', String(Math.round(v)));
+  fs.renameSync(CLOCK_FILE + '.tmp', CLOCK_FILE);
+}
+if (CLOCK_FILE) writeClock(0, true);
+
 function inspect(path, b) {
   const info = { model: b.model, stream: b.stream,
     client: { temperature: b.temperature, top_p: b.top_p, top_k: b.top_k, max_tokens: b.max_tokens,
@@ -61,6 +80,7 @@ function rewrite(path, b) {
     b.max_tokens = MAXTOK;
     delete b.max_completion_tokens;
     b.reasoning_effort = SEFFORT;
+    if (CLOCK_FILE && b.stream) b.stream_options = { ...(b.stream_options || {}), include_usage: true };
   }
 }
 
@@ -82,11 +102,49 @@ http.createServer((req, res) => {
     }
     const headers = { ...req.headers, host: UP.host, 'content-length': String(body.length) };
     delete headers['accept-encoding'];
+    const timed = CLOCK_FILE && GEN.test(path);
+    if (timed) clock.base += Math.max(0, t0 - clock.lastEnd) / 1000;   // temps réel hors modèle (outils, tests)
+    const sse = { buf: '', rC: 0, oC: 0, usage: null, timings: null, raw: [] };
+    const scan = (line) => {
+      if (!line.startsWith('data:')) return;
+      const s = line.slice(5).trim();
+      if (!s || s === '[DONE]') return;
+      try {
+        const j = JSON.parse(s);
+        const d = j.choices && j.choices[0] && j.choices[0].delta;
+        if (d) { if (d.reasoning_content || d.reasoning) sse.rC++; else if (d.content || d.tool_calls) sse.oC++; }
+        if (j.usage) sse.usage = j.usage;
+        if (j.timings) sse.timings = j.timings;
+      } catch {}
+    };
     const up = http.request({ hostname: UP.hostname, port: UP.port, path: req.url, method: req.method, headers }, (ur) => {
       let outBytes = 0;
       res.writeHead(ur.statusCode, ur.headers);
-      ur.on('data', (c) => { outBytes += c.length; res.write(c); });
-      ur.on('end', () => { res.end(); log({ ...entry, status: ur.statusCode, ms: Date.now() - t0, outBytes }); });
+      ur.on('data', (c) => {
+        outBytes += c.length; res.write(c);
+        if (!timed) return;
+        sse.buf += c.toString('utf8');
+        const lines = sse.buf.split('\n'); sse.buf = lines.pop();
+        lines.forEach(scan);
+        if (sse.rC + sse.oC === 0 && !sse.buf.startsWith('data:')) sse.raw.push(c);
+        writeClock(clock.base + sse.rC / R_REASON + sse.oC / R_OTHER);
+      });
+      ur.on('end', () => {
+        res.end();
+        const out = { ...entry, status: ur.statusCode, ms: Date.now() - t0, outBytes };
+        if (timed) {
+          scan(sse.buf);
+          if (!sse.usage && sse.raw.length) { try { const j = JSON.parse(Buffer.concat(sse.raw).toString('utf8')); sse.usage = j.usage; sse.timings = j.timings; } catch {} }
+          const u = sse.usage || {}, t = sse.timings || {};
+          const promptNew = t.prompt_n ?? Math.max(0, (u.prompt_tokens || 0) - ((u.prompt_tokens_details && u.prompt_tokens_details.cached_tokens) || 0));
+          const comp = u.completion_tokens ?? t.predicted_n ?? (sse.rC + sse.oC);
+          const share = sse.rC + sse.oC > 0 ? sse.rC / (sse.rC + sse.oC) : 0;
+          const sec = promptNew / R_PREFILL + (comp * share) / R_REASON + (comp * (1 - share)) / R_OTHER;
+          clock.base += sec; clock.lastEnd = Date.now(); writeClock(clock.base, true);
+          out.mac = { sec: Math.round(sec * 10) / 10, promptNew, comp, reasonShare: Math.round(share * 100) / 100, clock: Math.round(clock.base) };
+        }
+        log(out);
+      });
     });
     up.on('error', (e) => {
       log({ ...entry, status: 502, ms: Date.now() - t0, error: String(e) });
@@ -96,4 +154,4 @@ http.createServer((req, res) => {
     up.setTimeout(0);
     up.end(body);
   });
-}).listen(PORT, '127.0.0.1', () => log({ start: new Date().toISOString(), port: PORT, upstream: UP.href, TEMP, EFFORT, MAXTOK }));
+}).listen(PORT, process.env.PROXY_HOST || '127.0.0.1', () => log({ start: new Date().toISOString(), port: PORT, upstream: UP.href, TEMP, EFFORT, MAXTOK }));
