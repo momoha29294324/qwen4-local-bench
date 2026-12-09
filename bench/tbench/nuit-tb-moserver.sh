@@ -14,7 +14,7 @@ PROXY_HOST=MAC_TAILSCALE_IP PROXY_PORT=18003 PROXY_LOG="$TB/$JOB/proxy.jsonl" BE
   /opt/homebrew/bin/node "$B/proxy.mjs" > "$TB/$JOB/proxy.out" 2>&1 &
 PX=$!; sleep 2
 curl -s -m 10 -o /dev/null http://MAC_TAILSCALE_IP:18003/v1/models || { log "proxy injoignable sur Tailscale"; }
-ssh -o BatchMode=yes moserver "systemd-run --user --unit=tb-$JOB --collect \$HOME/tbench/lancer.sh $JOB" >> "$B/night.log" 2>&1 || { log "ÉCHEC du lancement sur MoServer"; }
+ssh -o BatchMode=yes moserver "systemd-run --user --unit=tb-$JOB --collect /home/you/tbench/lancer.sh $JOB" >> "$B/night.log" 2>&1 || { log "ÉCHEC du lancement sur MoServer"; }
 sleep 30
 while :; do
   ST=$(ssh -o BatchMode=yes -o ConnectTimeout=20 moserver "systemctl --user is-active tb-$JOB 2>/dev/null; cat ~/tbench/jobs/$JOB.FINI 2>/dev/null" 2>/dev/null)
