@@ -13,3 +13,9 @@
 | MTP acceptance | — | 86 % |
 
 One run each, so treat it as a signal, not a measurement. The browser failure was partly infrastructure (an IPv4/IPv6 tunnel mismatch, since fixed).
+
+## Swift trials on macOS
+
+The benchmark copies `delai-bash.ts` into the isolated Pi home. Bash calls default to 120 seconds, with explicit timeouts capped at 1,800 seconds. For cmark it also copies [ram-bash.ts](extensions/ram-bash.ts). The latter requires Pi 1.8, macOS and Homebrew Python at `/opt/homebrew/bin/python3`. Installing it directly in your daily Pi extensions applies the monitor to all Pi Bash calls.
+
+The monitor samples the combined physical footprint of the command and its children approximately every 75 ms and terminates the command group above 2 GiB. Fast allocations can overshoot. Detached jobs may escape observation. This is a best-effort limit, and large builds can legitimately exceed it. The model server runs separately.

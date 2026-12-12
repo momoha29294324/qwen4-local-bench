@@ -8,6 +8,15 @@ URL="http://127.0.0.1:8003"
 SBX=(/usr/bin/sandbox-exec -f "$B/sandbox.sb" -D "WORK=$WORK" -D "HHOME=$HH")
 COMMON=(HOME="$HH" TMPDIR="$HH/tmp" NO_COLOR=1 CI=1 GIT_CEILING_DIRECTORIES="$(dirname "$WORK")")
 mkdir -p "$HH/tmp"
+case "$H" in
+  pi|pi18|pi18cm|pi18on|pi18pc)
+    ext="$HH/.pi/agent/extensions"
+    mkdir -p "$ext" || exit 98
+    cp "$B/../../pi/extensions/delai-bash.ts" "$ext/" || exit 98
+    if [[ -f "$WORK/cmark.py" && -f "$WORK/run_spec.py" ]]; then
+      cp "$B/../../pi/extensions/ram-bash.ts" "$ext/" || exit 98
+    fi ;;
+esac
 cd "$WORK" || exit 90
 case "$H" in
   claude)

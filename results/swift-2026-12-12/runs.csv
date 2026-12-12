@@ -1,0 +1,4 @@
+run,effort,seconds,score,mutated_652,docs_60,official_652,first_write_s,first_public_summary_s,peak_public,max_input_tokens,compactions,mean_server_cpu_pct,peak_server_mib,peak_swap_mib
+SWIFT-XH-256K-01,xhigh,2400,37.4,325,0,324,847.21,2322,324,197887,0,97.9,16912,1662
+SWIFT-H-256K-01,high,2400,64.6,554,2,554,461.13,623,622,208749,0,97.6,16851,1486
+SWIFT-H-256K-02,high,2400,77.6,606,19,606,541.47,819,606,200322,0,96.7,16723,1462

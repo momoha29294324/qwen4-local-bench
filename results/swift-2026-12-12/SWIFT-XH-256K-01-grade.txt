@@ -1,0 +1,29 @@
+SCORE 37.4/100 (spec mutée 325/652, documents 0/60, spec officielle 324/652)
+  Tabs                                         7/ 11
+  Backslash escapes                            7/ 13
+  Entity and numeric character references      9/ 17
+  Precedence                                   1/  1
+  Thematic breaks                             12/ 19
+  ATX headings                                17/ 18
+  Setext headings                              6/ 27
+  Indented code blocks                         7/ 12
+  Fenced code blocks                          25/ 29
+  HTML blocks                                 36/ 44
+  Link reference definitions                   4/ 27
+  Paragraphs                                   3/  8
+  Blank lines                                  1/  1
+  Block quotes                                12/ 25
+  List items                                  11/ 48
+  Lists                                        5/ 26
+  Inlines                                      1/  1
+  Code spans                                  18/ 22
+  Emphasis and strong emphasis                97/132
+  Links                                       13/ 90
+  Images                                       1/ 22
+  Autolinks                                   18/ 19
+  Raw HTML                                     5/ 20
+  Hard line breaks                             5/ 15
+  Soft line breaks                             1/  2
+  Textual content                              3/  3
+  doc                                          0/ 60
+  lignes de code du candidat : 1447

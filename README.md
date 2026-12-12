@@ -10,7 +10,11 @@ Everything here was measured, not guessed: KL-divergence against a Q8/BF16 refer
 
 ## Current setup — Splash + DFlash2
 
-**Since 2026-12-08 the daily trunk is ISTA-DASLab's GSQ-RCO-IQ3_XXS on Splash 1.7.8 + DFlash2** (128K, vision off by default, temperature 1.0, `--strict-thinking`), with **Pi 1.8 without code mode** and two small extensions (syntax check after every write/edit, 120 s default bash timeout). GSQ runs as fast as UD-IQ2_M on the 24 GB M5 (~60–66 tok/s) and is far stronger on long agentic work ([section 10](#10-long-agentic-task-across-quants-gpu-sessions-34)). The earlier switch from llama.cpp to Splash took the 98,304-token request from **255.5 s to 104.27 s** (prefill **394 → 976 tok/s**). See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
+On 2026-12-12 we switched to [Swift Qwen4](https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B) GSQ-RCO-IQ3_XXS on Splash 1.8.0 with Inco DFlash2 and an SSD-backed Q8 n-gram table. The daily context remains configurable. At **256K** on the 24 GB M5, Swift scored **64.6 and 77.6** on cmark with high effort, versus **37.4** in one xhigh run. [Protocol, limitations and per-run data](results/swift-2026-12-12/).
+
+### Previous setup
+
+**On 2026-12-08 the daily trunk was ISTA-DASLab's GSQ-RCO-IQ3_XXS on Splash 1.7.8 + DFlash2** (128K, vision off by default, temperature 1.0, `--strict-thinking`), with **Pi 1.8 without code mode** and two small extensions (syntax check after every write/edit, 120 s default bash timeout). GSQ runs as fast as UD-IQ2_M on the 24 GB M5 (~60–66 tok/s) and is far stronger on long agentic work ([section 10](#10-long-agentic-task-across-quants-gpu-sessions-34)). The earlier switch from llama.cpp to Splash took the 98,304-token request from **255.5 s to 104.27 s** (prefill **394 → 976 tok/s**). See the [full engine comparison](#7-splash--dflash2-vs-llamacpp--mtp) and the [Hugging Face discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/96).
 
 ## Original llama.cpp baseline
 
